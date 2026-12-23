@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.8.0 · 网页体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.8.1 · 网页体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -636,6 +636,20 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
  #room .tgStage span{font-size:12px}
  #room .atlasStops{padding:5px 0}
 }
+
+.options381{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.options381 select{margin:0;min-width:0;max-width:100%;flex:1 1 200px;font-size:14px}
+.flow381{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:#82928f;font-size:12px}
+#room .flow381 button{background:#eaf5f1;color:#075e53;border:0;font-size:13px;padding:7px 10px;border-radius:9px;text-align:left}
+.map38.pending381{display:grid;place-items:center;padding:18px}
+#room .legend38{flex-wrap:wrap;gap:4px 12px}
+#room .legend38 span{flex:1 1 210px}
+#room .legend38 a{white-space:nowrap}
+#room .map38{background:#edf5f3}
+#room .map38 .amapFrame{position:absolute;inset:0;transform-origin:top left;max-width:none;max-height:none;border-radius:0}
+#room .drawer38 .tgRun{max-height:none}
+#room .atlas .map38{height:auto;aspect-ratio:1.88}
+#room .map38:has(iframe[style*="visibility: hidden"]):before{content:'正在加载高德路线…';position:absolute;inset:0;display:grid;place-items:center;color:#28665b;font-size:13px}
 </style><main>
 <header>
 <div class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path fill="#13635e" d="M1 22 46 2 33 40 20 29l14-17-18 14z"/><path fill="#429789" d="m16 28 14-11-10 13-4 10z"/><circle cx="9" cy="9" r="4.5" fill="#ec8b4c"/></svg>一起出发 <span>TogetherGo</span></div>
@@ -677,7 +691,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V3.8.0　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<footer>一起出发　·　V3.8.1　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>只调整本次路线，未选地点仍保留在成员清单中。</p>
@@ -1674,28 +1688,6 @@ function showFullJourney(keys,parts){
  display(0)
 }
 
-let sdk38
-function loadAtlas(){
- if(window.AMap?.Map)return Promise.resolve(window.AMap)
- if(!sdk38)sdk38=planAPI({kind:'sdk'}).then(({map})=>new Promise((resolve,reject)=>{
-  if(!map)return reject(Error())
-  window._AMapSecurityConfig={serviceHost:new URL('/_AMapService',tgService).href}
-  const script=document.createElement('script'),cb='tgInit'+Date.now()
-  const timeout=setTimeout(()=>reject(Error()),14000)
-  window[cb]=()=>{clearTimeout(timeout);resolve(window.AMap);delete window[cb]}
-  script.onerror=()=>{clearTimeout(timeout);delete window[cb];reject(Error())}
-  script.src='https://webapi.amap.com/maps?'+new URLSearchParams({v:'2.0',key:map,callback:cb})
-  document.head.append(script)
- })).catch(e=>{sdk38=null;throw e})
- return sdk38
-}
-const atlasInstances=new Map()
-function cleanAtlas(){
- for(const [el,m] of atlasInstances)if(!el.isConnected){m.destroy();atlasInstances.delete(el)}
-}
-if(document.body&&typeof MutationObserver!=='undefined')new MutationObserver(cleanAtlas).observe(document.body,{childList:true,subtree:true})
-
-
 function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  if(!stops.length)return
  const inline=!!notify
@@ -1794,7 +1786,8 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
    const t=travelTime(item,how,policy)
    const current=rows.find(x=>x.leg===item)
    const from=item.person?startMin:current?.from
-   add('strong',item.label,'',stageInfo)
+   const legName=key=>getPin(key)?.[1]||placeName(key)
+   add('strong',item.person?item.label:item.via?item.label:'第 '+(item.index+1)+' 段 · '+legName(item.start)+' → '+legName(item.end),'',stageInfo)
    add('span',travelNames[how]+' · '+t.source+(Number.isFinite(t.min)?' '+t.min+' 分钟':'')+(commute&&Number.isFinite(from+t.min)?' · '+clock(from)+' → '+clock(from+t.min):''),'',stageInfo)
    for(const [k,b] of Object.entries(buttons)){
     b.replaceChildren(node('span',travelNames[k]))
@@ -1818,7 +1811,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
    for(const {leg,method,t,from,at} of rows){
     const b=add('button','','',run);b.onclick=()=>choose(leg);b.setAttribute('aria-pressed',String(item===leg))
     add('strong',(Number.isFinite(at)?clock(from)+' → '+clock(at):'时间待定')+' · '+travelNames[method],'',b)
-    add('span',leg.label+' · '+minutesLabel(t),'',b)
+    add('span','第 '+(leg.index+1)+' 段 · '+(getPin(leg.start)?.[1]||placeName(leg.start))+' → '+(getPin(leg.end)?.[1]||placeName(leg.end))+' · '+minutesLabel(t),'',b)
    }
   }
   const arrive=focus===0?(rows.length?rows[0].from-(room.pauseMinutes??60):at):rows[focus-1]?.at
@@ -1831,7 +1824,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  function refreshTimes(){
   const token=++reqNo
   drawTimes()
-  if(!mapsOn||!item.end||item.via)return
+  if(showAll||!mapsOn||!item.end||item.via)return
   const t=travelTime(item,how,policy)
   if(!t.data)return
   const tip=add('small','正在核对本段高德用时…','',stageInfo)
@@ -1849,48 +1842,6 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  const view=add('div','','atlasView')
  const meta=add('div','','atlasMeta')
  const locate=add('div','','locate')
- function schematic(){
-  canvas.replaceChildren()
-  const points=[...originPairs.map((p,i)=>({xy:coord(p.start),name:p.person.name,i,p})),...stops38()].filter(s=>s.xy)
-  if(!points.length)return
-  const w=Math.max(260,canvas.clientWidth),h=Math.max(300,canvas.clientHeight)
-  const xs=points.map(x=>x.xy[0]),ys=points.map(x=>x.xy[1])
-  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cos=Math.cos((y0+y1)*Math.PI/360)
-  const scale=Math.min((w-112)/Math.max(.00001,(x1-x0)*cos),(h-108)/Math.max(.00001,y1-y0))
-  const xy=([x,y])=>[w/2+(x-(x0+x1)/2)*scale*cos,h/2-((y-(y0+y1)/2)*scale)]
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  svg.setAttribute('viewBox','0 0 '+w+' '+h)
-  canvas.append(svg)
-  for(const p of edges){
-   const a=coord(p.start),b=coord(p.end)
-   if(!a||!b)continue
-   const path=document.createElementNS(svg.namespaceURI,'polyline')
-   const line=tgCache.get(JSON.stringify(data38(p)))?.line
-   path.setAttribute('points',(line?.length>1?line:[a,b]).map(pt=>xy(pt).join(',')).join(' '))
-   path.setAttribute('fill','none');path.setAttribute('stroke',p.person?colors[originPairs.indexOf(p)%colors.length]:'#007866')
-   path.setAttribute('stroke-width',p===item?5:3);if(!(line?.length>1))path.setAttribute('stroke-dasharray','7 5')
-   svg.append(path)
-  }
-  const used=[]
-  for(const {name,i,p,xy:location} of points){
-   const [x,y]=xy(location)
-   let top=y
-   for(let k=1;k<points.length&&used.some(([u,v])=>Math.abs(u-x)<88&&Math.abs(v-top)<49);k++)top=Math.max(26,Math.min(h-44,y+(k%2?1:-1)*Math.ceil(k/2)*50))
-   if(top!==y){
-    const link=document.createElementNS(svg.namespaceURI,'line')
-    for(const [key,val] of Object.entries({x1:x,x2:x,y1:y,y2:top,stroke:'#859890'}))link.setAttribute(key,val)
-    svg.append(link)
-   }
-   used.push([x,top])
-   const b=add('button','','marker38',canvas)
-   b.style.cssText='left:'+x+'px;top:'+top+'px;background:'+(p?colors[i%colors.length]:'#006855')
-   b.append(node('b',p?'起':i+1),node('span',name))
-   b.onclick=()=>p?choose(p):chips[i].click()
-  }
-  badge.textContent='位置示意 · 虚线不代表实际道路'
-  const n=edges.filter(available).length;calc.hidden=!n;calc.textContent='核对 '+Math.min(n,5)+' 段用时'
- }
-
  const rail=add('div','','rail38'),panel=add('div','','panel38')
  if(commute)rail.append(commute)
  const drawer=add('details','','drawer38',rail)
@@ -1908,96 +1859,117 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  detail.setAttribute('aria-live','polite')
  panel.append(view,stageInfo,controls,meta,locate)
  root.append(rail,panel)
- let showAll=false,map38,fit38=true,version38=0,broken=false,ready38=false
+ let showAll=false,version38=0,first381=0
  const originPairs=pairs.filter(p=>p.person),edges=[...originPairs,...legs]
- const colors=['#7954c9','#df6a32','#296bc0','#b54877','#887217']
- const coord=k=>getPin(k)?.[0]?.split(',').map(Number)
- const stops38=()=>stops.map((key,i)=>({name:placeName(key),xy:coord(key),i}))
- const data38=p=>({kind:'time',city:cityOf(p.start),mode:p===item?how:selectedMode(p),points:[getPin(p.start)?.[0],getPin(p.end)?.[0]],policy:p===item?policy:''})
  function available(p){return travelTime(p,p===item?how:selectedMode(p),p===item?policy:'').data}
+ const options381=add('div','','options381',panel)
+ canvas.before(options381)
+ const from381=add('select','','',options381)
+ from381.setAttribute('aria-label','全景起点')
+ from381.add(new Option('从第一站出发 · '+placeName(stops[0]),''))
+ originPairs.forEach((p,i)=>{
+  const opt=new Option(p.person.name+' · '+p.person.origin+(getPin(p.start)?'':'（待定位）'),String(i))
+  opt.disabled=!getPin(p.start);from381.add(opt)
+ })
+ from381.value=''
+ const part381=add('select','','',options381)
+ part381.setAttribute('aria-label','全景路线分段')
+ const flow381=add('div','','flow381',options381)
+ const route381=add('iframe','','amapFrame',canvas)
+ route381.referrerPolicy='strict-origin-when-cross-origin';route381.allowFullscreen=true
+ const full381=add('a','打开高德地图 ↗','quiet',legend)
+ full381.target='_blank';full381.rel='noopener noreferrer'
+ const notice381=add('div','','notice381',canvas)
  function draw38(){
-  if(broken&&showAll&&mapsOn){schematic();return}
-  if(!ready38||!showAll||!mapsOn||!canvas.isConnected)return
-  const A=window.AMap,objects=[],marks=[]
-  map38.clearMap()
-  let dashed=0,missing=0
-  function pin(xy,color,label,name,click,idx){
-   if(!xy){missing++;return}
-   const el=node('button','');el.type='button';el.className='marker38';el.style.background=color
-   el.setAttribute('aria-label',label+' '+name);el.title=name
-   el.append(node('b',label),node('span',name))
-   const m=new A.Marker({position:xy,content:el,anchor:'center',zIndex:idx?220:160})
-   m.on('click',click);marks.push(m)
-  }
-  for(const p of edges){
-   const a=coord(p.start),b=coord(p.end)
-   if(!a||!b||a.join()===b.join())continue
-   const cached=tgCache.get(JSON.stringify(data38(p)))
-   const line=cached?.until>Date.now()?cached.line:null
-   const real=line?.length>1
-   if(!real)dashed++
-   const active=p===item,stroke=p.person?colors[originPairs.indexOf(p)%colors.length]:'#007866'
-   const route=new A.Polyline({path:real?line:[a,b],strokeColor:stroke,strokeWeight:active?7:4,strokeOpacity:active?1:.73,strokeStyle:real?'solid':'dashed',isOutline:!!real,outlineColor:'#ffffff',borderWeight:1,showDir:!!real,zIndex:active?90:35})
-   route.on('click',()=>choose(p));objects.push(route)
-  }
-  originPairs.forEach((p,i)=>pin(coord(p.start),colors[i%colors.length],p.person.name.slice(0,2),p.person.origin,()=>choose(p),p===item))
-  for(const {xy,name,i} of stops38())pin(xy,'#006855',String(i+1),name,()=>chips[i].click(),focus===i)
-  map38.add([...objects,...marks])
-  if(fit38&&marks.length){
-   map38.setFitView(marks,true,[58,74,64,74],15);fit38=false
-  }
-  badge.textContent=(originPairs.length?'彩色起点 · 绿色游玩站':'绿色游玩站')+(dashed?' · 虚线仅示意':'')+(missing?' · '+missing+' 处待定位':'')
   const n=edges.filter(available).length
-  calc.hidden=!n;calc.textContent='核对 '+Math.min(n,5)+' 段用时'
+  calc.hidden=!n
+  calc.textContent=calc.disabled?'核对中…':'核对 '+Math.min(n,5)+' 段用时'
  }
+ function overview381(){
+  const origin=from381.value===''?null:originPairs[Number(from381.value)]
+  const include=origin&&getPin(origin.start)?.[0]!==getPin(stops[0])?.[0]
+  const list=include?[origin.start,...stops]:stops.slice()
+  const pins=list.map(getPin)
+  const segments=Math.max(1,Math.ceil((list.length-1)/9))
+  first381=Math.min(segments-1,first381)
+  part381.replaceChildren()
+  for(let i=0;i<segments;i++)part381.add(new Option('第 '+(i+1)+' 段 · '+placeName(list[9*i])+' → '+placeName(list[Math.min(9*i+9,list.length-1)]),String(i)))
+  part381.hidden=segments===1;part381.value=String(first381)
+  from381.hidden=!originPairs.length
+  const offset=first381*9,section=pins.slice(offset,offset+10)
+  flow381.replaceChildren()
+  section.forEach((pin,j)=>{
+   const i=offset+j-(include?1:0)
+   if(j)add('span','→','',flow381)
+   const b=add('button',(i<0?'起点':String(i+1))+' · '+(pin?.[1]||placeName(list[offset+j])),'',flow381)
+   b.onclick=()=>i<0?choose(origin):chips[i].click()
+  })
+  const missing=section.findIndex(p=>!p)
+  route381.hidden=full381.hidden=missing>=0;notice381.hidden=missing<0
+  canvas.classList.toggle('pending381',missing>=0)
+  if(missing>=0){
+   route381.removeAttribute('src');full381.removeAttribute('href')
+   notice381.textContent='请先定位「'+placeName(list[offset+missing])+'」，再看全景。'
+   badge.textContent='点上方站名可核对地点';return
+  }
+  const a=section[0],b=section.at(-1)
+  const url=section.length>1?routeLinks(a,b,'car',section.slice(1,-1)).src+'&zoom=11':amap('ssr/embed/place',{lng:a[0].split(',')[0],lat:a[0].split(',')[1],name:a[1],platform:'pc'})
+  route381.title='高德全景 · '+section.map(p=>p[1]).join(' → ')
+
+  if(route381.src!==url){
+   route381.style.visibility='hidden'
+   route381.style.transform='none'
+   fit381()
+   clearTimeout(timer381)
+   const reveal=()=>{route381.style.visibility='visible';fit381()}
+   route381.onload=()=>{clearTimeout(timer381);timer381=setTimeout(reveal,1350)}
+   timer381=setTimeout(reveal,6500)
+   route381.src=url
+  }
+  full381.href=url
+  badge.textContent=section.length===1?'高德地点':('驾车全景 · '+section.length+' 个点 · 行程用时按各段所选方式计算')
+ }
+ let timer381
+ function fit381(){
+  if(!canvas.clientWidth)return
+  const scale=Math.min(1,canvas.clientWidth/760)
+  route381.style.width=Math.round(canvas.clientWidth/scale)+'px'
+  route381.style.height=Math.round(canvas.clientHeight/scale)+'px'
+  if(route381.style.visibility!=='hidden')route381.style.transform='scale('+scale+')'
+ }
+ if(typeof ResizeObserver!=='undefined'){
+  const ro=new ResizeObserver(()=>{if(!canvas.isConnected)ro.disconnect();else fit381()})
+  ro.observe(canvas)
+ }
+ from381.onchange=()=>{first381=0;overview381()}
+ part381.onchange=()=>{first381=Number(part381.value);overview381()}
  calc.onclick=async()=>{
   if(calc.disabled)return
-  calc.disabled=true
+  calc.disabled=true;draw38()
   const id=version38
   let failed=0
   for(const d of edges.map(available).filter(Boolean).slice(0,5)){
    if(id!==version38||!root.isConnected)break
    try{await refreshDuration(d)}catch{failed++}
   }
-  calc.disabled=false
+  calc.disabled=false;draw38()
   if(id===version38&&root.isConnected){drawTimes();if(failed)badge.textContent+=' · 部分仍为估算'}
  }
  function mapMode(edit=false){
-  const id=++version38
-  const eligible=mapsOn&&!edit&&[...stops,...originPairs.map(p=>p.start)].some(coord)
+  version38++
+  const eligible=mapsOn&&!edit
   switcher.hidden=!eligible
-  const on=showAll&&eligible
-  all.setAttribute('aria-pressed',String(on));one.setAttribute('aria-pressed',String(!on))
-  view.hidden=on;canvas.hidden=legend.hidden=!on
-  detail.hidden=!eligible
-  if(!eligible){if(!mapsOn||edit)showAll=false;return}
-  if(!on){return}
-  if(broken){schematic();return}
-  if(ready38){map38.resize?.();fit38=true;draw38();return}
-  schematic();badge.textContent='正在加载高德地图 · 虚线仅示意';calc.hidden=true
-  const fallback=()=>{
-   if(id!==version38||!root.isConnected||ready38)return
-   broken=true;schematic()
-  }
-  setTimeout(fallback,16000)
-  requestAnimationFrame(async()=>{
-   try{
-    const A=await loadAtlas()
-    if(id!==version38||!root.isConnected)return
-    if(broken)return
-    if(!map38){
-     canvas.replaceChildren()
-     map38=new A.Map(canvas,{center:coord(stops[0])||stops38().find(x=>x.xy)?.xy||coord(originPairs[0].start),zoom:12,viewMode:'2D',resizeEnable:true,showIndoorMap:false})
-     atlasInstances.set(canvas,map38)
-    }
-    ready38=true;broken=false;draw38()
-   }catch{ready38=false;fallback()}
-  })
+  if(!eligible)showAll=false
+  all.setAttribute('aria-pressed',String(showAll));one.setAttribute('aria-pressed',String(!showAll))
+  view.hidden=showAll;canvas.hidden=legend.hidden=options381.hidden=!showAll
+  detail.hidden=!eligible||showAll
+  controls.hidden=showAll||controls.hidden;stageInfo.hidden=showAll
+  meta.hidden=showAll
+  if(showAll)overview381()
+  else route381.removeAttribute('src')
  }
- all.onclick=()=>{showAll=true;fit38=true;paint()}
+ all.onclick=()=>{showAll=true;paint()}
  one.onclick=()=>{showAll=false;paint()}
-
-
  const fit=()=>{const el=chips[focus];if(!el||!strip.isConnected)return
   const a=el.getBoundingClientRect(),b=strip.getBoundingClientRect()
   if(a.left<b.left||a.right>b.right)strip.scrollLeft+=a.left-b.left-(b.width-a.width)/2
@@ -2005,7 +1977,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  function initial(p){return p.via?'car':selectedMode(p)}
  let how=retain?currentLeg.how:initial(item),policy=retain?currentLeg.policy:''
  function choose(next,i=next.index){
-  item=next;focus=i;how=initial(item);policy='';mapsOn=true
+  showAll=false;item=next;focus=i;how=initial(item);policy='';mapsOn=true
   if(inline)notify(focus)
   else{
    selected=routeDays.flat().indexOf(stops[i])
@@ -2159,7 +2131,7 @@ function jumps(){
    const off=add('button','收起地图','quiet',meta)
    off.onclick=()=>{mapsOn=false;paint()}
   }
-  if(edit||missing.length){
+  if(!showAll&&(edit||missing.length)){
    locate.hidden=false
    add('strong',edit?'调整位置':end?'还需定位 '+missing.length+' 处才能显示路线':'核对地点','',locate)
    if(edit){const back=add('button','取消','quiet',locate);back.onclick=()=>paint()}
