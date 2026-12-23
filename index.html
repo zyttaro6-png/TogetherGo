@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.9.0 · 网页体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.0.0 · 网页体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -168,8 +168,7 @@ dialog::backdrop{background:#09262468;backdrop-filter:blur(6px)}
 #form>.row:first-child{position:sticky;top:0;z-index:5;padding:20px 0 14px;background:white;border-bottom:1px solid var(--edge)}
 #form h2{font-size:22px}
 .formGrid{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-bottom:17px}
-#transitPick{font-size:14px;font-weight:550;margin-bottom:16px}
-#transport,#vote{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+#vote{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;font-weight:400;font-size:14px;border:1px solid var(--edge);padding:8px 12px;border-radius:9px;overflow-wrap:anywhere;min-width:0}
 .chip:has(input:checked){color:#0f695d;background:#e7f5ef;border-color:#9fcfc1}
 #transport input{position:absolute;opacity:0;width:1px;height:1px}
@@ -689,6 +688,9 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
  #room .dates label{min-width:0}
  #visual .dates input{min-width:0;width:100%;box-sizing:border-box}
 }
+#host{display:flex;gap:6px;align-items:center}#invite40{padding:9px 13px;font-size:14px}
+.dlg39.inv40{width:min(460px,94vw);overflow-wrap:anywhere}.inv40 textarea{width:100%;font-size:13px;resize:vertical;word-break:break-all}.inv40 button{margin:4px 6px 4px 0}.inv40 label{display:flex;align-items:center;gap:8px}.inv40 input{width:auto}.inv40 p{line-height:1.65;margin:10px 0}.inv40 .bad40{color:#994117}#pool40{font-size:14px}
+@media(max-width:600px){#room .members,#room.planning .members{flex-wrap:wrap;flex-direction:column;align-items:stretch}#room #team{flex:auto;width:100%}#host button{flex:1}}
 </style><main>
 <header>
 <div class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path fill="#13635e" d="M1 22 46 2 33 40 20 29l14-17-18 14z"/><path fill="#429789" d="m16 28 14-11-10 13-4 10z"/><circle cx="9" cy="9" r="4.5" fill="#ec8b4c"/></svg>一起出发 <span>TogetherGo</span></div>
@@ -703,7 +705,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <p id=intro>一起选地点，一起定路线。</p>
 </aside>
 <section id=launch>
-<nav id=modes aria-label="选择出行方式">
+<nav id=modes aria-label="选择行程类型">
 <button class=active id=local><svg class=icon aria-hidden=true viewBox="0 0 24 24"><path d="M3 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M14 10h6a1 1 0 0 1 1 1v10M1 21h22M7 8h3M7 12h3M7 16h3M17.5 14h.5M17.5 17h.5"/></svg>同城约玩</button>
 <button id=away><svg class=icon aria-hidden=true viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M7 7v14M17 7v14"/></svg>异地旅行</button>
 </nav>
@@ -714,7 +716,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 </section></div>
 <section id=archive>
 <div class=row><h2><svg viewBox="0 0 24 24" class=icon aria-hidden=true><path d="M3 4v6h6M3.6 10a9 9 0 1 1 0 5M12 7v5l3.5 2"/></svg>历史行程<span id=count></span></h2><span id=presence></span></div>
-<div id=trips></div>
+<button class=quiet id=receive40>粘贴好友邀请或回传链接</button><div id=trips></div>
 </section>
 <dialog id=help aria-labelledby=helpTitle>
 <div class=row><h2 id=helpTitle>使用指南</h2><button id=helpClose class=quiet>关闭</button></div><p>本页支持行程编排和本机截图识别。地图和导航使用高德嵌入页面与外链，实时路线和用时请在高德核对。若手机内置浏览器无法加载地图，请用系统浏览器打开。</p>
@@ -724,13 +726,13 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <h3>选择地点</h3><p>点「选地点」调整本次停靠的站点，可用上下箭头换序。「按顺路排序」按同城地点间的直线距离估算，尽量减少折返。待定位的地点保留在原位，实际走法请在高德地图核对。</p><h3>在高德看路线</h3><p>站点列表右侧可打开当天全程。三站起显示起点、途经点和终点，地图按驾车串联。超过十站时可切换地图路段。站名旁的「高德到第 2 站」只打开第一站到第二站，沿用所选交通方式。缺少坐标时请先点「补定位」。</p><h3>地图与保存</h3><p>示例自动加载高德地图。查询地点与路线时，站点会向高德转发必要的城市、地名或坐标。服务端仅记录配额计数，不保存行程。个人行程点选地图或路段后，本次查看中会向高德发送所选点位或关键词。可随时收起地图。无坐标时先显示搜索结果，绑定坐标后即可查路线。</p><p id=retention></p></dialog>
 <div id=room hidden>
 <aside><h1 id=title></h1><p id=status></p></aside>
-<div id=flow><div><strong id=guide></strong><p id=guideText></p></div><button class=primary id=confirm></button></div><div id=finish hidden></div><div id=workspace><div class=members><div id=host><button id=proxy>＋ 帮好友填</button></div>
+<div id=flow><div><strong id=guide></strong><p id=guideText></p></div><button class=primary id=confirm></button></div><div id=finish hidden></div><div id=workspace><div class=members><div id=host><button id=invite40 class=primary>邀请好友</button><button id=proxy>＋ 帮好友填</button></div>
 <div id=team></div></div><article id=visual hidden></article><div class=grid>
 <div><article><div class=row><h2>同行成员</h2><button id=edit class=primary>填我的资料</button></div>
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V3.9.0　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<footer>一起出发　·　V4.0.0　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>只调整本次路线，未选地点仍保留在成员清单中。</p>
@@ -743,7 +745,6 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div class=formGrid><label>昵称<input id=name maxlength=14></label>
 <div id=originLabel><span id=originText>出发地</span><div id=fromArea class="fromCityBar"><input id=fromCity list=cityOptions aria-label="出发城市" maxlength=14 placeholder="出发城市"><button type=button id=fromGPS>定位城市</button></div><input aria-label="出发地" id=origin maxlength=36><div id=fromOptions><div class=fromCityBar><button id=fromBind type=button>搜索出发地</button></div><small id=fromHint></small><div id=fromHits></div></div></div>
 </div><datalist id=cityOptions></datalist>
-<div id=transitPick><div>出行方式 · 可多选</div><div id=transport></div></div>
 <details id=lookup><summary id=findLabel>查找地点 · 输入名称或高德链接</summary>
 <button id=faves type=button><span>导入高德收藏</span><small>截图或高德分享文字</small></button>
 <div class=lookup><input id=searchWord placeholder="名称或高德分享链接" aria-label="查找地点" maxlength=3000><input id=searchCity aria-label="查找范围" list=cityOptions maxlength=14 placeholder="城市选填"><button id=find>查找</button></div>
@@ -764,7 +765,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div id=photoLines></div><button id=append class=primary hidden>加入勾选的地点</button></details>
 <label>想去的地点<textarea id=raw rows=3></textarea></label>
 <p id=sample></p><div id=matches></div><button id=example>填入演示地点</button><p id=tip role=alert></p>
-<div id=vote></div><p>只在本机保存已选地点、核对后的地址、坐标及同行资料。不会保存导入的文件。</p>
+<strong id=pool40 hidden>也想去这些地方？</strong><div id=vote></div><p id=privacy40>只在本机保存已选地点、核对后的地址、坐标及同行资料。不会保存导入的文件。</p>
 <button id=save class=primary>保存资料并查看行程</button></dialog>
 <dialog id=feedback role=alertdialog aria-labelledby=feedbackTitle aria-describedby=feedbackMessage>
 <div id=feedbackMark aria-hidden=true>!</div>
@@ -804,9 +805,12 @@ function loadTrips(){
 }
 function saveTrip(){
  if(!room||!draftId)return
+ if(memory.has(draftId)&&persistent){
+  try{if(JSON.parse(localStorage.getItem(prefix+draftId))?.updated!==memory.get(draftId).updated){txt('notice','其他页面已更新或删除此行程。本页暂未保存，请刷新后重新打开。');return}}catch{}
+ }
  if(room.preview&&!finalized){const sample=JSON.stringify([room.people,room.segmentModes,room.startAt,room.pauseMinutes,room.order,room.omit,room.travelMode,room.coordinates,variant,hotel,tripDays,arrival,leave,firstDay,room.manual,room.hotels39,room.dwell39,room.days39]);room.base??=sample;if(room.base===sample)return}
  delete room.preview;delete room.base
- const data={id:draftId,updated:Date.now(),room,plan,variant,focusStop,tripDays,firstDay,hotel,arrival,leave,finalized,selected}
+ const data={id:draftId,updated:Math.max(Date.now(),(memory.get(draftId)?.updated||0)+1),room,plan,variant,focusStop,tripDays,firstDay,hotel,arrival,leave,finalized,selected}
  const raw=JSON.stringify(data)
  memory.set(draftId,JSON.parse(raw))
  try{localStorage.setItem(prefix+draftId,raw)}catch{persistent=false;storageNote()}
@@ -880,8 +884,8 @@ function create(demo){
  if(demo){
   room.preview=true
   const p=mode==='local'?['广州｜东山口','广州｜二沙岛','广州｜广东省博物馆']:['无锡｜南长街','苏州｜平江路','苏州｜拙政园']
-  Object.assign(me,{origin:mode==='local'?'广州东站':'广州',modes:mode==='local'?['地铁','步行']:[],places:p})
-  room.people.push({id:uuid(),role:'proxy',name:'阿晴',modes:mode==='local'?['公交']:[],origin:mode==='local'?'江南西':'上海',places:[p[1],mode==='local'?'广州｜越秀公园':'无锡｜惠山古镇']})
+  Object.assign(me,{origin:mode==='local'?'广州东站':'广州',modes:[],places:p})
+  room.people.push({id:uuid(),role:'proxy',name:'阿晴',modes:[],origin:mode==='local'?'江南西':'上海',places:[p[1],mode==='local'?'广州｜越秀公园':'无锡｜惠山古镇']})
 
  }
  render();window.scrollTo(0,0)
@@ -1100,20 +1104,20 @@ function render(){
  show('finish',finalized);if(!finalized)$('finish').replaceChildren()
  if(!list.length)routeDays=[]
  txt('guide',list.length?'已选 '+list.length+' 站 · 核对游玩顺序':'先添加想去的地方')
- txt('guideText',!list.length?'先填自己的资料，也可以帮同行人添加地点。':mode==='local'?'点「选地点」调整顺序，点站名查看路段。':'点「选地点」调整每日安排，确认后选择城际交通。')
+ txt('guideText',!list.length?'先填自己的资料，也可以邀请好友或帮好友填。':mode==='local'?'点「选地点」调整顺序，点站名查看路段。':'点「选地点」调整每日安排，确认后选择城际交通。')
  txt('confirm',list.length?(mode==='away'?'确认并选交通':'确认行程'):'添加地点')
  for(const k of ['people','team'])$(k).replaceChildren()
  for(const p of d.people){
-  const card=node('div',p.name+(p.id===d.me?' · 我':' · 代填'))
-  card.append(node('small',[p.origin,p.modes.join(' / '),p.places.length+' 个地点'].filter(Boolean).join(' · ')))
-  const edit=()=>openForm(p.role==='proxy',p)
+  const card=node('div',p.name+(p.id===d.me?' · 我':p.remote40?' · 好友填写':' · 代填'))
+  card.append(node('small',[p.origin,p.places.length+' 个地点'].filter(Boolean).join(' · ')))
+  const edit=()=>openForm(p.role!=='host',p)
   if(p.role==='proxy'){const b=node('button','修改代填');b.onclick=edit;card.append(b)}
   $('people').append(card)
-  const chip=node('button',p.name+' · '+(p.modes.join('/')||'编辑资料'));const initial=node('span',Array.from(p.name)[0]);initial.setAttribute('aria-hidden','true');chip.prepend(initial);chip.onclick=edit;$('team').append(chip)
+  const chip=node('button',p.name+' · '+p.places.length+' 站');const initial=node('span',Array.from(p.name)[0]);initial.setAttribute('aria-hidden','true');chip.prepend(initial);chip.onclick=edit;$('team').append(chip)
  }
  drawTrip(d,list,true)
 
- txt('hint','点成员名字可修改起点、出行方式和地点。')
+ txt('hint','点成员名字可修改起点和地点，交通方式在路线中切换。')
  if(finalized)finish()
  saveTrip()
 }
@@ -1213,7 +1217,6 @@ function beginPlaces(p){
  $('origin').placeholder=mode==='away'?'例如广州，可稍后补填':'例如广州东站'
  if(mode==='away')$('origin').setAttribute('list','cityOptions')
  else $('origin').removeAttribute('list')
- show('transitPick',mode==='local')
  const lines=(p.places||[]).map((s,i)=>{const n=placeName(s);choices.set(geoKey(n,i),s.split('｜')[0]);return n})
  $('raw').value=lines.map(quotedPlace).join('\n')
  $('raw').placeholder=mode==='away'?'南长街\n平江路\n拙政园':'二沙岛\n广东省博物馆'
@@ -1641,7 +1644,6 @@ function routeLinks(a,b,how,via=[]){
  return {src:amap('ssr/embed/dir',embedded),href:via.length>1?amap('ssr/embed/dir',embedded):amap('navigation',open)}
 }
 let mapsOn=false, currentLeg=null
-const transitCodes={自驾:'car',打车:'car',地铁:'bus',公交:'bus',骑行:'ride',步行:'walk'}
 function showFullJourney(keys,parts){
  const dlg=node('dialog','')
  dlg.className='journeyMap'
@@ -1775,7 +1777,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  const commute=people.length?add('section','','tgJourney'):null
  const peopleBtns=new Map()
  const segmentKey=p=>JSON.stringify([p.person?.id,p.start,p.end])
- const selectedMode=p=>mode==='away'&&p.end?method39(p.start,p.end):room.segmentModes?.[segmentKey(p)]||(p.person?transitCodes[p.person.modes[0]]||'walk':room.travelMode||'walk')
+ const selectedMode=p=>mode==='away'&&p.end?method39(p.start,p.end):room.segmentModes?.[segmentKey(p)]||(p.person?(coords(p.start)&&coords(p.end)&&distance(coords(p.start),coords(p.end))>2?'bus':'walk'):room.travelMode||'walk')
  const minutesLabel=t=>Number.isFinite(t.min)?t.min+' 分钟'+(t.source==='估算'?' 估':''):'待定位'
  let departure,meeting,stopTime
  if(commute){
@@ -2778,7 +2780,7 @@ function finish(){
  edit.onclick=()=>{finalized=false;visualSig='';render();window.scrollTo(0,0)}
  const copy=node('button','复制行程')
  copy.onclick=async()=>{
-    const message=[...travelSummary(),...routeDays.map((g,i)=>mode==='away'?['第 '+(i+1)+' 天 · '+day39(i)+' '+cityDays39[i],g.map(placeName).join(' → ')||'自由安排',total39(g).label+' · '+total39(g).parts,night39(i).label].join('\n'):cityOf(g[0])+' '+g.map(placeName).join(' → ')),...(mode==='away'?['时间不含酒店往返、城际交通和额外休息。',...room.hotels39.map(b=>'住宿 · '+b.name+'  '+b.start+' 至 '+b.end)]:[])].join('\n')
+    const message=[...travelSummary(),...routeDays.map((g,i)=>mode==='away'?['第 '+(i+1)+' 天 · '+day39(i)+' '+cityDays39[i],g.map(placeName).join(' → ')||'自由安排',total39(g).label+' · '+total39(g).parts,night39(i).label].join('\n'):cityOf(g[0])+' '+g.map(placeName).join(' → ')),...(mode==='away'?['时间不含酒店往返、城际交通和额外休息。']:[])].join('\n')
   try{await navigator.clipboard.writeText(message);copy.textContent='已复制路线'}
   catch{const ta=node('textarea','');ta.readOnly=true;ta.value=message;start.append(ta);ta.select();copy.textContent='请手动复制'}
  }
@@ -2833,12 +2835,17 @@ function box(parent,v,checked){
  const l=node('label',''),c=node('input','');l.className='chip';c.type='checkbox';c.value=v;c.checked=checked;l.append(c,v);$(parent).append(l)
 }
 function openForm(isProxy,p={}){
- proxy=isProxy;who=p;txt('editor',proxy?'帮好友填':'我的出行偏好');$('name').value=p.name||'';$('origin').value=p.origin||''
- $('transport').replaceChildren();$('vote').replaceChildren();txt('tip','')
- for(const m of ['地铁','公交','步行','打车','自驾','骑行'])box('transport',m,p.modes?.includes(m))
+ proxy=isProxy;who=p;txt('editor',proxy?'帮好友填':'我的出行资料');$('name').value=p.name||'';$('origin').value=p.origin||''
+ $('vote').replaceChildren();txt('tip','')
  beginPlaces(p)
  originSetup()
- if(room.role!=='fill')for(const [s] of spots())if(!p.places?.includes(s))box('vote',s,false)
+ const guest=room.role==='fill'
+ if(guest)txt('editor',(mode==='local'?'同城约玩':'异地旅行')+' · '+(room.cities.join(' / ')||'好友邀请'))
+ txt('privacy40',guest?'回传链接含昵称、出发地、所选地点和已绑定坐标。请填公共地标，仅发给发起人。重新打开原邀请可在本浏览器修改。':'资料保存在当前浏览器。不会保存导入的文件。')
+ txt('save',guest?'生成回传链接':'保存资料并查看行程')
+ const pool=(guest?room.pool40:spots().map(x=>x[0])).filter(k=>!p.places?.includes(k))
+ show('pool40',!!pool.length)
+ for(const k of pool)box('vote',k,false)
  $('form').showModal();$('form').scrollTop=0
 }
 
@@ -2865,8 +2872,8 @@ $('save').onclick=()=>act(()=>{
  if(updated.length>5)throw Error('每次旅行最多选择 5 座城市。')
  if(mode==='away'&&/[|｜,，、]/.test($('origin').value))throw Error('每位成员只需填一座出发城市。')
  if(!who.id){if(room.people.length>=16)throw Error('人数已满。');who={id:uuid(),role:'proxy'};room.people.push(who)}
- room.cities=updated;Object.assign(who,{name,originCity:mode==='local'?cityName($('fromCity').value):'',origin:mode==='away'?cityName($('origin').value):$('origin').value.trim(),modes:mode==='away'?[]:checked('transport'),places})
- commitPoints();if(mode==='local')variant=0;mapsOn=false;currentLeg=null;finalized=false;focusStop=0;$('form').close();render();window.scrollTo(0,0)
+ room.cities=updated;Object.assign(who,{name,originCity:mode==='local'?cityName($('fromCity').value):'',origin:mode==='away'?cityName($('origin').value):$('origin').value.trim(),modes:[],places})
+ commitPoints();if(room.role==='fill')return guestResult40();if(who.remote40)who.edited40=true;if(mode==='local')variant=0;mapsOn=false;currentLeg=null;finalized=false;focusStop=0;$('form').close();render();window.scrollTo(0,0)
 })
 let visualSig='',variant=0,focusStop=0,tripDays=0,hotel='',arrival='',leave='',firstDay=''
 
@@ -3332,5 +3339,163 @@ else window.addEventListener('resize',resizeArt)
 $('nick').onfocus=()=>{if($('nick').value==='小禾')$('nick').select()}
 for(const k of ['nick','cities'])$(k).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(k==='cities')$('nick').focus();else $('create').click()}}
 
-loadTrips();home()
+// Invitations and replies stay in the URL fragment. Never send them to the map service.
+const base40=()=>location.origin+location.pathname
+function check40(ok,msg='链接内容不完整，请让对方重新复制。'){if(!ok)throw Error(msg)}
+function pack40(obj){
+ const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ check40(data.length<=24000,'地点过多，请精简后再生成。')
+ return base40()+'#tg40='+data
+}
+function parse40(url){
+ const u=new URL(url.trim()),str=u.hash.slice(6)
+ check40(u.origin+u.pathname===base40()&&u.hash.startsWith('#tg40=')&&str.length<=24000&&/^[\w-]+$/.test(str))
+ const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
+ const id=v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v)
+ const clean=(v,n)=>typeof v==='string'&&v.length<=n&&v===v.trim()&&!/[<>\x00-\x1f|｜]/.test(v)
+ const city=c=>clean(c,14)&&!!c
+ check40(id(x.trip)&&['local','away'].includes(x.mode)&&Array.isArray(x.list)&&x.list.length<=30&&x.list.every(k=>typeof k==='string'&&k.split('｜').length===2&&city(cityOf(k))&&clean(k.split('｜')[1],90)&&k.split('｜')[1]))
+ if(x.type==='ask'){
+  check40(Array.isArray(x.cities)&&x.cities.length<=(x.mode==='local'?1:5)&&x.cities.every(city))
+ }else{
+  check40(x.type==='reply'&&id(x.id)&&Number.isSafeInteger(x.rev)&&x.rev>0&&clean(x.name,14)&&x.name&&clean(x.origin,36)&&clean(x.from,14))
+  check40(Array.isArray(x.pins)&&x.pins.length===x.list.length+1&&x.pins.every(v=>typeof v==='string'&&(!v||point(v))))
+ }
+ return x
+}
+function panel40(title){
+ const d=dialog39(title);d.classList.add('inv40');d.showModal();return d
+}
+function action40(d,label,fn,cls='primary'){
+ const b=el39(d,'button',label,cls)
+ b.onclick=()=>{try{fn()}catch(e){el39(d,'p',e.message,'bad40')}}
+ return b
+}
+function share40(d,url,title){
+ const a=el39(d,'textarea');a.readOnly=true;a.value=url;a.rows=2;a.setAttribute('aria-label',title)
+ const b=action40(d,title,async()=>{
+  try{await navigator.clipboard.writeText(url);b.textContent='已复制，发给对方即可'}
+  catch{a.focus();a.select();b.textContent='请手动复制选中内容'}
+ })
+ if(navigator.share)action40(d,'分享',()=>navigator.share({url}).catch(()=>{}),'quiet')
+ if(url.length>1900)el39(d,'p','链接较长，若被截断，请复制完整文本粘贴。')
+}
+function paste40(){
+ const d=panel40('打开好友链接')
+ el39(d,'p','可粘贴完整邀请链接。接收回传时，请使用创建行程的浏览器。')
+ const a=el39(d,'textarea');a.rows=3;a.placeholder='粘贴邀请或回传链接'
+ action40(d,'查看内容',()=>{const x=parse40(a.value);if(x.type==='ask'){if(room)home();guest40(x)}else preview40(x);d.close()})
+}
+$('receive40').onclick=paste40
+$('invite40').onclick=()=>{
+ const d=panel40('邀请好友一起填')
+ el39(d,'p','① 将同一链接发给多位好友，各自填昵称、出发地和想去的地方。')
+ el39(d,'p','② 好友把回传链接发给你。用当前浏览器打开或粘贴，确认后合并。')
+ el39(d,'p','③ 再次邀请可附最新清单。链接是当时的快照，不会实时同步。')
+ const label=el39(d,'label'),c=el39(label,'input');c.type='checkbox';label.append('附上当前选中的地点（前 30 站）')
+ el39(d,'p','默认仅分享行程类型和城市，不含成员资料和住宿。')
+ const out=el39(d,'div')
+ action40(d,'生成邀请链接',()=>{
+  room.invite40??=crypto.randomUUID()
+  const url=pack40({type:'ask',trip:room.invite40,mode,cities:room.cities,list:c.checked?room.order.slice(0,30):[]})
+  parse40(url);delete room.preview;saveTrip()
+  check40(JSON.parse(localStorage.getItem(prefix+draftId))?.room.invite40===room.invite40,'行程未能保存，请刷新后重试。')
+  out.replaceChildren();share40(out,url,'复制邀请链接')
+ })
+ c.onchange=()=>out.replaceChildren()
+ action40(d,'粘贴好友回传',()=>{d.close();paste40()},'quiet')
+}
+const guestKey40=trip=>'tg40.guest.'+trip
+function guest40(x){
+ let old
+ try{old=JSON.parse(localStorage.getItem(guestKey40(x.trip)))}catch{}
+ const p=old?.person||{id:crypto.randomUUID(),role:'friend',name:'',origin:'',places:[],modes:[]}
+ clearView();mode=x.mode
+ room={mode,role:'fill',people:[p],me:p.id,cities:x.cities,pool40:x.list,invite40:x.trip,rev40:old?.rev||0,coordinates:old?.coordinates||{}}
+ openForm(false,p)
+}
+function guestResult40(){
+ const trip=room.invite40,key=guestKey40(trip),p=room.people[0]
+ const from=p.originCity||room.cities[0]||''
+ check40(mode!=='local'||!room.pool40.length||p.places.every(k=>cityOf(k)===cityOf(room.pool40[0])),'请核对同城地点。')
+ const rev=room.rev40+1
+ const url=pack40({type:'reply',mode,trip,id:p.id,rev,name:p.name,origin:p.origin,from,list:p.places,pins:[...p.places,from+'｜'+p.origin].map(k=>point(room.coordinates[k])||'')})
+ try{parse40(url)}catch{throw Error('请核对昵称、地点与出发地，避免特殊符号或过长文字。')}
+ let saved=false
+ try{
+  const previous=JSON.parse(localStorage.getItem(key))
+  if(previous&&previous.rev>=rev)throw Error('stale')
+  localStorage.setItem(key,JSON.stringify({rev,person:p,coordinates:room.coordinates}));saved=true
+ }catch(e){if(e.message==='stale')throw Error('你已在其他窗口更新，请重新打开邀请。')}
+ room.rev40=rev
+ $('form').close()
+ const d=panel40('还差一步 · 发给邀请人')
+ el39(d,'p',p.name+' · 第 '+rev+' 版 · '+p.places.length+' 个地点')
+ el39(d,'p','复制链接私发给邀请人，对方确认后才会加入行程。持链接者可读取填写内容。')
+ if(!saved)el39(d,'p','浏览器未能保存资料，下次打开邀请可能无法关联本次填写。','bad40')
+ share40(d,url,'复制回传链接')
+ action40(d,'继续修改',()=>{d.close();openForm(false,p)},'quiet')
+}
+function merge40(x){
+ let source
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i)
+  if(!key?.startsWith(prefix))continue
+  try{const item=JSON.parse(localStorage.getItem(key));if(item?.room?.invite40===x.trip&&key===prefix+item.id){source=item;break}}catch{}
+ }
+ check40(source,'找不到对应行程。请在创建行程的浏览器打开，或将链接发给邀请人。')
+ const t=JSON.parse(localStorage.getItem(prefix+source.id))
+ check40(t?.room.invite40===x.trip&&t.room.mode===x.mode,'行程已变更，请重新邀请。')
+ const r=t.room,old=r.people.find(p=>p.remote40===x.id),others=r.people.filter(p=>p!==old)
+ check40(!old||old.rev40<x.rev,'此版本已合并，或已收到更新版本。')
+ check40(others.length<16,'人数已满。')
+ check40(!others.some(p=>p.name===x.name),'已有同名成员，请让好友用原邀请修改昵称后回传。')
+ const list=[...new Set(x.list)],local=r.mode==='local'
+ const cities=[...new Set([...r.cities,...list.map(cityOf),...(local&&x.origin&&x.from?[x.from]:[])])]
+ check40(cities.length<=(local?1:5),'城市和行程不匹配，请核对后再回传。')
+ const p={role:'friend',remote40:x.id,rev40:x.rev,id:old?.id||uuid(),name:x.name,origin:x.origin,originCity:local?x.from:'',places:list,modes:[]}
+ if(old)r.people[r.people.indexOf(old)]=p
+ else r.people.push(p)
+ r.cities=cities;r.coordinates??={}
+ const protectedKeys=new Set(others.flatMap(q=>[...q.places,cities[0]+'｜'+q.origin]))
+ const keys=[...x.list,local&&x.origin?cities[0]+'｜'+x.origin:'']
+ keys.forEach((k,i)=>{if(k&&x.pins[i]&&(!r.coordinates[k]||!protectedKeys.has(k)))r.coordinates[k]=point(x.pins[i])})
+ for(const k of [...(old?.places||[]),cities[0]+'｜'+old?.origin])if(old&&!protectedKeys.has(k)&&!keys.includes(k)){delete r.coordinates[k];if(r.addresses)delete r.addresses[k]}
+ const removed=(old?.places||[]).filter(k=>!list.includes(k))
+ const wasFinal=t.finalized
+ t.finalized=false;t.focusStop=t.selected=t.variant=0
+ return {t,old,removed,wasFinal}
+}
+function preview40(x){
+ const {t,old,removed,wasFinal}=merge40(x)
+ const d=panel40(old?'更新好友资料':'添加好友')
+ el39(d,'p',t.room.cities.join(' / ')+' · '+t.room.people.find(p=>p.id===t.room.me).name+' 的行程')
+ el39(d,'strong',x.name+' · 第 '+x.rev+' 版')
+ el39(d,'p','出发地 · '+(x.origin||'未填'))
+ el39(d,'p','想去 · '+(x.list.join('、')||'暂未选择'))
+ if(removed.length)el39(d,'p','从该好友清单移除 · '+removed.join('、')+'。其他人的选择保留。')
+ if(old?.edited40)el39(d,'p','你曾修改这位好友的资料，合并会覆盖该修改。','bad40')
+ if(wasFinal)el39(d,'p','合并后将回到规划状态，请重新确认路线。')
+ el39(d,'p','仅合并来自认识的好友的链接。请核对地点与地图位置。')
+ action40(d,'确认合并',()=>{
+  check40(JSON.parse(localStorage.getItem(prefix+t.id))?.updated===t.updated,'行程刚有变化，请重新打开回传链接核对。')
+  d.close();loadTrips();openTrip(t)
+  if(JSON.parse(localStorage.getItem(prefix+t.id))?.room.people.some(p=>p.remote40===x.id&&p.rev40===x.rev))txt('notice','已合并 '+x.name+' 的资料。可再次邀请并附上更新后的地点。')
+  else txt('notice','本次合并未能保存，请检查浏览器存储空间后重试。')
+ })
+}
+function read40(){
+ if(!location.hash.startsWith('#tg40='))return
+ const link=location.href
+ history.replaceState(null,'',location.pathname+location.search)
+ try{
+  const x=parse40(link)
+  if(x.type==='ask'){if(room)home();guest40(x)}
+  else preview40(x)
+ }catch(e){el39(panel40('链接暂不可用'),'p',e instanceof SyntaxError?'请复制完整链接。':e.message)}
+}
+window.addEventListener('hashchange',read40)
+
+
+loadTrips();home();if(location.hash.startsWith("#tg40="))read40()
 </script></html>
