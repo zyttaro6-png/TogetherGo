@@ -1,0 +1,2367 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.6.1 · 网页体验版</title>
+<style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
+.liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
+.liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
+.liveInfo .liveChoice{font:inherit;font-weight:650;border:0;margin:0;min-height:0;white-space:nowrap}
+.liveInfo button.liveChoice{border-radius:10px;padding:6px 10px;background:white;color:#184b44;cursor:pointer}
+.liveInfo button[aria-pressed=true]{background:#11685f;color:white}
+.liveInfo .liveSource{margin:0 0 0 auto;color:#475f59;font-size:12px}
+.livePin{width:32px;height:32px;display:grid;place-items:center;border:3px solid white;box-shadow:0 2px 8px #17352c38;border-radius:50% 50% 50% 10%;background:#216db0;color:white;font:700 15px/1 system-ui}
+.startPin{background:#086658}.endPin{background:#bb4d26}.liveName{display:block;padding-right:16px;font-size:14px;color:#163c35}
+#room .atlasView:has(.liveRoute){height:clamp(360px,52vh,550px);padding:0}
+.journeyViewport>.liveRoute{position:absolute;inset:0}
+#room .atlasView .liveInfo small{margin:0 0 0 auto}
+#room .liveStage img,.journeyMap .liveStage img{max-width:none}
+.liveFallback{font-size:12px;color:#875126;line-height:1.5}
+@media(max-width:600px){.liveInfo{padding:7px 9px;gap:6px;font-size:13px}.liveInfo button.liveChoice{padding:6px}.liveInfo .liveSource{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+</style><style>
+#form #faves{display:block;background:#fff;text-align:left;border-radius:12px;border-color:#cce0d9;width:100%;margin:10px 0;color:#07594d;white-space:normal}
+#faves small,.uploadArea small,#proof small{display:block;font-weight:400;font-size:13px}
+#form .uploadArea{position:relative;background:#e2f3ec;overflow:hidden;border:1.5px dashed #69a897;padding:16px 5px;text-align:center;color:#096353;border-radius:14px;margin:8px 0}
+.uploadArea:focus-within{outline:3px solid #da8d3d}
+#form #photo{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#proof,#chooseBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+#proof img{height:56px;width:46px;border-radius:6px;object-fit:cover;object-position:top;background:white}
+#proof div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+#chooseBar label{margin:0;display:flex;align-items:center;gap:6px}
+#chooseBar select{max-width:66%}
+#form .ocrLine{display:grid;grid-template-columns:26px minmax(0,1fr) auto;margin:4px 0;gap:6px;align-items:center}
+#form .ocrLine small{max-width:6em;font-size:12px;overflow-wrap:anywhere}
+#form .ocrLine input[type=text]{min-width:0;width:100%;font-size:16px;padding:9px 6px;margin:0}
+#form .ocrLine input[type=checkbox],#allPlaces{width:21px;height:21px;margin:0;accent-color:#096e5b}
+#form #append{width:100%;min-height:44px}
+#feedback{width:min(91vw,375px);text-align:center;padding:24px 20px 12px;border-radius:22px;box-shadow:0 16px 70px #0d403838}
+#feedbackMark{background:#fff1d9;color:#924e0f;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:24px;font-weight:700;margin:0 auto 12px}
+#feedback h2{font-size:21px}#feedback p{font-size:15px;line-height:1.65;color:#465e58}
+.feedbackActions{display:flex;gap:8px;margin-top:17px}#feedback button{font-size:15px;min-height:44px;padding:9px 8px;flex:1}
+#feedback::backdrop{background:#082a2888}#form #ocrNote{font-weight:500;color:#096353;overflow-wrap:anywhere}
+#form #searchCity{flex:0 0 100px;width:100px;min-width:0}
+.tablePick{display:block;position:relative;background:#096e5b;color:white;font-weight:600;text-align:center;border-radius:12px;padding:11px;margin:10px 0;overflow:hidden}
+#form .tablePick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.tablePick:focus-within{outline:3px solid #db9141}
+#form #howTable{border:none;padding:0 4px;background:none}
+#form #howTable summary{font-weight:500;font-size:14px;min-height:auto;line-height:1.6}
+.routeBox{margin:16px 0 0;border:1px solid #cbded6;border-radius:17px;padding:17px;background:#f6fcf8;min-width:0;overflow-wrap:anywhere}
+.routeBox>.row{margin-bottom:12px}
+.routeBox strong{letter-spacing:.02em;color:#0a6657;font-size:17px}
+.routeBox p{font-size:15px;line-height:1.5;margin:8px 0}
+.routeBox a,.mapActions a{font-size:14px;font-weight:600}
+.routeControls,.pinRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+.routeControls select,.pinRow input{margin:0;min-width:0;width:100%;font-size:16px;border-radius:10px;background:#fff;padding:9px 7px;text-overflow:ellipsis}
+.mapActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0}
+#results .mapActions button{display:inline-block;width:auto}
+.routeBody small{display:block;line-height:1.6;font-size:13px}
+.amapFrame{display:block;width:100%;height:clamp(340px,58vh,500px);margin:12px 0 5px;border:0;border-radius:12px;background:#eef4ef}
+#results .amapFrame{height:360px}
+#photoLines{max-height:42vh;overflow:auto}
+@media(max-width:540px){#form #searchCity{flex-basis:86px}#visual{padding:12px}.routeBox{padding:12px}.routeControls{grid-template-columns:minmax(0,1fr) 104px;gap:5px}.mapActions{gap:10px}.routeBox .mapActions button{padding:9px}.routeBox .mapActions a{font-size:14px}.routeControls select{padding:10px 4px;font-size:15px}}
+
+
+:root{--ink:#152f32;--muted:#587072;--accent:#126a60;--edge:#dce6e4;--wash:#eff6f4;--soft:#f6f9f8;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8faf9;color:var(--ink);font:16px/1.65 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1140px,91%);margin:auto}
+h1,h2,h3,p,ol{margin:0}
+h2{font-size:20px;letter-spacing:.02em;line-height:1.4}
+h3{font-size:16px;margin-top:22px}
+p,small,footer{color:var(--muted);font-size:14px}
+small{font-size:13px}
+a{color:var(--accent);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea,select,.cta{font:inherit;color:inherit;background:white;padding:11px 15px;line-height:1.45;border:1px solid var(--edge);border-radius:11px;transition:background .16s,box-shadow .18s,color .18s,border-color .18s,transform .18s;max-width:100%}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='m2 2 5 5 5-5' stroke='%23475f5e' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 13px) center;padding-right:36px}
+button,.cta{font-size:14px;font-weight:550;cursor:pointer;white-space:normal}
+button:hover,.cta:hover{background:var(--wash);border-color:#b0ccc6;text-decoration:none}
+button:active{transform:scale(.985)}
+button.primary,.cta{background:#11685e;color:#fff;border-color:transparent}
+button.primary:hover,.cta:hover{background:#0e544e;box-shadow:0 5px 16px #0a47481a}
+button.active{color:#0c6056;background:#e1f2ec;border-color:#97c8bd}
+button:disabled{opacity:.54;cursor:default}
+.quiet{background:none;border-color:transparent;color:var(--muted);padding:8px 10px}
+.quiet:hover{background:var(--wash);border-color:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid #338f8270;outline-offset:3px}
+label{display:block;font-size:14px;font-weight:550;margin-top:17px}
+input,textarea{width:100%;min-width:0;margin:7px 0 0;font-weight:400;font-size:16px}
+input::placeholder,textarea::placeholder{color:#83928f}
+input:focus:not([type=checkbox]),textarea:focus,select:focus{outline:none;border-color:#3b9286;box-shadow:0 0 0 3px #16726813}
+textarea{resize:vertical}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0}
+header,.row,.brand,#helpButton,#archive h2,#modes button,#quick,.mapActions,.actions,.stops{display:flex;align-items:center;gap:10px}
+.row,header{justify-content:space-between;flex-wrap:wrap}
+header{height:90px;margin:0 2px}
+.brand{font-size:22px;letter-spacing:.04em;font-weight:720;margin-right:auto;gap:9px}
+.brand>svg{width:38px;height:39px}
+.brand span{font:500 16px/1.1 "Segoe UI",sans-serif;color:#3a635f;letter-spacing:.01em;margin-left:1px}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#helpButton{gap:7px;color:#415e5d;font-weight:450}
+#helpButton .icon,#quick .icon{width:17px;height:17px}
+#notice:not(:empty),#tip:not(:empty){color:#943e1a;background:#fff2e4;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+#notice{position:sticky;top:8px;z-index:6}
+#start{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr clamp(328px,36.6%,424px);padding:clamp(32px,4.25vw,55px);border-radius:26px;overflow:hidden;background:#d9ebe7}
+#landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#start aside{padding:24px 0 0 2.3%}
+#start h1{font:700 clamp(39px,4.7vw,64px)/1.22 var(--serif);letter-spacing:.02em;color:#0f3e3c}
+#intro{color:#335855;margin-top:16px;letter-spacing:.04em;font-size:16px;line-height:1.75;max-width:90%}
+#launch{background:#fffffff7;box-shadow:0 18px 55px #193e3f23,inset 0 0 0 1px #ffffffba;border-radius:21px;padding:28px clamp(24px,2.75vw,37px) 20px}
+#modes{display:flex;gap:12px;margin:0 0 26px;border-bottom:1px solid #dfe7e6}
+#modes button{position:relative;border:none;background:none;border-radius:0;color:#627573;flex:1;justify-content:center;gap:8px;padding:9px 0 17px;font-size:17px;font-weight:500}
+#modes button:hover{color:var(--accent)}
+#modes button.active{font-weight:670;color:#10695f}
+#modes button.active:after{content:"";position:absolute;bottom:-1px;height:3px;background:#14776a;border-radius:3px;left:4%;right:4%}
+#launch label{margin-top:19px;color:#233e3c;font-size:14px}
+#launch label small{margin-left:5px;color:#758885;font-weight:400}
+.field{position:relative;display:block;margin-top:7px}
+.field svg{position:absolute;top:50%;left:15px;transform:translateY(-50%);color:#64817d;pointer-events:none}
+.field input{margin:0;padding-left:46px;height:49px;background:#f8faf9;color:#1e3b38;border-color:#dbe4e1}
+.field input:focus{background:white}
+#create{margin-top:28px;width:100%;height:51px;font-size:16px;letter-spacing:.05em;font-weight:600;box-shadow:0 5px 12px #126a6016}
+#quick{justify-content:center;color:#446462;width:100%;padding:12px 0 8px;font-weight:500;background:transparent;border:none;gap:7px;margin-top:4px}
+#quick:hover{color:#00705d;text-decoration:underline;text-underline-offset:4px}
+#archive{margin:36px 1px 0}
+#archive h2 svg{color:#28635e;width:22px;height:22px}
+#count{font-size:14px;font-weight:500;color:#758481}
+#presence{color:#607573;font-size:13px}
+#trips{margin-top:18px;background:white;border:1px solid var(--edge);border-radius:17px;overflow:hidden}
+#trips>p{padding:25px;text-align:center;font-size:14px}
+.historyRow{display:flex;align-items:center;gap:15px;padding:16px 21px}
+.historyRow:not(:last-child){border-bottom:1px solid var(--edge)}
+.historyRow canvas{width:78px;height:57px;border-radius:9px;flex:none}
+.historyRow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.historyRow strong{font-size:16px;font-weight:600}
+.historyRow small{display:block;margin-top:3px}
+.badge{display:inline-block;vertical-align:2px;font-size:12px;color:#93612b;background:#fff2da;line-height:1.65;padding:1px 8px;border-radius:6px;margin-left:10px}
+.badge.ok{background:#e3f4ee;color:#177268}
+.resume{color:var(--accent);padding:9px 17px}
+.historyRow .quiet{font-size:13px}
+.historyRow .quiet:hover{color:#9e4631;background:#ffede6}
+footer{padding:32px 0 22px;text-align:center;font-size:12px;color:#657976;letter-spacing:.03em}
+dialog{width:min(94vw,564px);color:var(--ink);border:0;border-radius:22px;padding:26px 30px;max-height:91vh;max-height:91dvh;background:#fff;box-shadow:0 26px 90px #0b313139;overscroll-behavior:contain;scroll-padding:70px 0 82px}
+dialog::backdrop{background:#09262468;backdrop-filter:blur(6px)}
+#help p{margin-top:7px;font-size:15px}
+#form{padding-top:0;padding-bottom:0}
+#form>.row:first-child{position:sticky;top:0;z-index:5;padding:20px 0 14px;background:white;border-bottom:1px solid var(--edge)}
+#form h2{font-size:22px}
+.formGrid{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-bottom:17px}
+#transitPick{font-size:14px;font-weight:550;margin-bottom:16px}
+#transport,#vote{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;font-weight:400;font-size:14px;border:1px solid var(--edge);padding:8px 12px;border-radius:9px;overflow-wrap:anywhere;min-width:0}
+.chip:has(input:checked){color:#0f695d;background:#e7f5ef;border-color:#9fcfc1}
+#transport input{position:absolute;opacity:0;width:1px;height:1px}
+#transport .chip:focus-within{outline:2px solid var(--accent)}
+#transport .chip{flex:1;justify-content:center;white-space:nowrap;padding:8px 5px}
+#form details{border:1px solid var(--edge);border-radius:12px;padding:12px 15px;margin-top:10px}
+#form details[open]{background:#f6faf9}
+summary{color:var(--accent);font-size:15px;font-weight:550;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";float:right;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:5px 4px 0 0}
+details[open]>summary:after{transform:rotate(225deg);margin-top:9px}
+#form details p,#matches small,#form>p{font-size:13px;line-height:1.65;margin:7px 0;display:block}
+#matches .match,.lookup{display:flex;align-items:center;gap:8px;margin-top:6px}
+.match span,.lookup input{flex:1;min-width:0;overflow-wrap:anywhere}
+.match input{width:120px}
+.match input,.lookup input,#form select{padding:8px;margin:0;font-size:15px}
+.match input.missing{border-color:#da9958;background:#fffbf4}
+#results button{display:block;width:100%;text-align:left;margin:6px 0}
+#form button:not(#save){padding:8px 10px;font-size:14px}
+#form #append{margin-top:8px}
+#form #example{color:var(--accent);border:none;background:var(--wash);margin-top:6px}
+#tip:not(:empty){position:sticky;bottom:73px;z-index:3}
+#save{position:sticky;bottom:16px;background:#10695f;color:#fff;font-size:16px;display:block;width:100%;margin:16px 0;z-index:2;box-shadow:0 0 0 16px #fff}
+#save:hover{background:#0e514b}
+
+#room{overflow-wrap:anywhere}
+#room>aside{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 22px}
+#title{font-size:clamp(22px,3vw,30px);font-weight:650;line-height:1.35}
+#status{color:var(--accent);white-space:nowrap;font-size:14px;font-weight:550}
+#flow{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:6px;z-index:4;background:#e7f2ef;border:1px solid #d2e6df;border-radius:16px;padding:15px 21px}
+#flow strong{font-size:17px}
+#flow button{flex:none;padding-inline:24px}
+#flow p{font-size:14px;margin-top:2px}
+.members,#team,#team button{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.members{flex-direction:row-reverse;justify-content:space-between;gap:10px;margin:18px 0}
+#team button{min-width:0;padding:6px 12px 6px 7px;border-radius:25px;font-weight:500}
+#team span{display:inline-grid;place-items:center;width:28px;height:28px;background:#cdebe2;color:#12594e;border-radius:50%;font-size:13px;font-weight:600}
+#team button:nth-child(even) span{background:#ffe0c7;color:#824525}
+#proxy{color:var(--accent);border-style:dashed;border-color:#a7c9bf;padding:9px 14px}
+.grid,.planContent{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:20px;align-items:start}
+.grid{margin:20px 0}
+.overview,.routeBox,.grid section,.grid article,#finish article{background:white;border:1px solid var(--edge);border-radius:18px;padding:23px;min-width:0}
+#room .routeBox{margin:0;padding:22px;background:white;min-width:0}
+#room .routeBox strong{font-size:19px;color:var(--ink)}
+#room .routeBox .row{margin-bottom:18px}
+#room .routeControls{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+#room .routeControls select{padding:11px 33px 11px 12px;font-size:15px;border-radius:10px;background-color:#f7f9f9}
+#room .routeBody .pinNames{margin:14px 0 0;color:#385955;font-size:14px}
+.routeBody button{font-size:14px}
+#room .mapActions{margin:14px 0;gap:12px}
+#room .mapActions .quiet{padding:6px 1px;font-weight:400}
+#room .routeBody small{font-size:13px;color:#607574}
+#room .routeBox:has(.amapFrame){grid-column:1/-1}
+#room .planContent:has(.amapFrame){grid-template-columns:1fr}
+#room .routeBox:has(.amapFrame) .routeControls,#finish .routeControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,28%);gap:8px}
+#room .routeBox:has(.amapFrame) .mapOutput{display:block}
+#room .amapFrame{height:clamp(360px,60vh,590px);background:#e8f0ee}
+#visual .switch,#grouping{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:14px 0}
+#visual .switch button,#grouping button{white-space:nowrap;font-size:14px;font-weight:500;padding:8px 13px}
+#visual .board{position:relative;overflow:auto;background:#eef4ef;border-radius:12px;scrollbar-width:thin;scrollbar-color:#b6cfca transparent}
+.board svg{display:block;width:100%;max-height:330px}
+.board text{font:550 14px "Microsoft YaHei",sans-serif;fill:#1f4d4b}
+.board [role=button]{cursor:pointer}
+.board [role=button]:hover circle{stroke:#f8c18b}
+.sheet{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:17px;align-items:center}
+.sheet .accent{font-weight:600;color:#125c55;font-size:17px}
+.sheet p:nth-child(2){grid-column:1;grid-row:2}
+.sheet p:nth-child(3){grid-column:2;grid-row:2;font-size:13px}
+.sheet p:last-child{grid-column:2;grid-row:1;justify-self:end;text-align:right}
+.sheet .night{font-size:13px;max-width:28em}
+.sheet:has(.night){display:block}
+.sheet:has(.night) p{text-align:left;justify-self:start}
+#visual .dates,.lookup{display:flex;gap:10px;flex-wrap:wrap}
+#visual .dates label{flex:1;min-width:120px;margin-top:12px}
+#visual .dates input{padding:8px 10px}
+#visual details{margin:12px 0}
+#visual details summary{font-size:14px}
+#room .grid h2,#people{margin:0 0 10px}
+#people>div{border-top:1px solid var(--edge);padding:11px 0}
+#people button{font-size:13px;padding:4px 10px;margin-top:6px}
+#people small{display:block}
+#hint,#desc{font-size:13px}
+#smart .row{flex-wrap:nowrap;margin:6px 0}
+#smart input{margin:0;min-width:0!important}
+#smart .row button{flex:none}
+#recommend{background:var(--wash);color:#16675e;font-size:14px;padding:12px;border-radius:9px;margin:12px 0}
+ol{list-style:none;padding:0;counter-reset:place}
+li{border-top:1px solid #edf1ef;padding:12px 0;counter-increment:place}
+li:before{display:inline-grid;place-items:center;content:counter(place);font:600 14px/1 system-ui;color:#196b63;background:#e5f2ed;border-radius:50%;margin-right:10px;width:26px;height:26px}
+li small{display:block;margin-left:36px}
+#newTrip{display:block;margin:24px auto 0;background:transparent;color:var(--accent);padding:11px 28px}
+#newTrip:hover{background:var(--wash)}
+#finish{display:grid;gap:18px}
+#finish .ready{background:linear-gradient(108deg,#e0f2ed,#f9fcfa)}
+.ready h2{font-size:clamp(22px,3vw,30px);margin:6px 0}
+#finish article p{margin-top:6px}
+#finish .actions,.stops{margin:15px 0;flex-wrap:wrap}
+.stops button{overflow-wrap:anywhere}
+.stops span{color:#587874}
+#finish .leg{padding:15px 0 0;border-top:1px solid var(--edge);margin-top:14px}
+.leg div{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.leg input{max-width:540px;margin-top:12px}
+@media(max-width:1000px){
+ main{width:94%}header{height:78px}
+ #start{padding:32px;grid-template-columns:1fr 44%}
+ #start aside{padding-left:1.7%}
+ #intro{max-width:78%;font-size:15px}
+ #launch{padding:23px 23px 14px}#modes button{font-size:16px}
+ .planContent{grid-template-columns:minmax(0,1fr)}.grid{gap:14px;grid-template-columns:1.15fr 1fr}
+ #room .routeControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(123px,28%)}
+ .overview,.grid section,.grid article,#finish article,#room .routeBox{padding:18px}
+}
+@media(max-width:810px){
+ #start{padding:25px;grid-template-columns:1fr 46%}
+ #start aside{padding-top:27px}
+ #intro{max-width:220px;font-size:14px;margin-top:12px}
+ #start h1{font-size:38px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #archive{margin-top:27px}.historyRow{gap:11px;padding:14px 16px}
+ #archive h2{font-size:18px}
+ .historyRow .quiet{padding:6px}
+}
+@media(max-width:720px){
+ main{width:calc(100% - 30px)}header{height:68px;gap:5px}
+ .brand{font-size:19px;gap:6px}.brand span{font-size:13px}.brand>svg{width:30px}
+ #helpButton{font-size:13px;padding:6px 4px}#home{font-size:13px;padding:7px 10px}
+ #start{display:block;padding:0;overflow:visible;background:none}
+ #start aside,#landscape{height:clamp(265px,66vw,325px)}
+ #landscape{border-radius:20px;overflow:hidden}
+ #start aside{padding:25px 0 0 7%}
+ #start h1{font-size:clamp(30px,7vw,38px);line-height:1.18}
+ #intro{margin:9px 0 0;font-size:13px;max-width:70%}
+ #launch{margin:-29px 10px 0;padding:16px 20px 10px;border-radius:18px;box-shadow:0 9px 30px #1d474615;position:relative}
+ #modes button{font-size:16px;padding:7px 0 13px}#modes{margin-bottom:16px}
+ #launch label{margin-top:13px}.field{margin-top:5px}.field input{height:45px}
+ #create{margin-top:21px;height:46px}#quick{padding:10px 0}
+ #trips{margin-top:12px;border-radius:14px}.historyRow{display:grid;grid-template-columns:54px 1fr auto;gap:6px 10px;padding:14px}
+ .historyRow canvas{width:54px;height:51px;grid-row:1/3}
+ .historyRow strong{font-size:15px}.historyRow small{font-size:12px}.badge{margin-left:5px}
+ .historyRow>div{grid-row:1/3}
+ .historyRow button{font-size:13px;padding:6px 8px}
+ .historyRow .quiet{padding:1px 5px}
+ #presence{font-size:12px}footer{font-size:12px}
+ #room>aside{margin:6px 0 15px;flex-wrap:wrap}
+ #status{font-size:13px}#flow{gap:8px;padding:12px}#flow button{padding:10px 12px}
+ #flow strong{font-size:15px}#flow p{font-size:13px}
+ #team{flex:1;min-width:0}#team button{font-size:13px}#proxy{font-size:13px}
+ .members{align-items:start}
+ .overview,.grid section,.grid article,#finish article,#room .routeBox{padding:15px}
+ .sheet{display:block}.sheet p:last-child{text-align:left;justify-self:start}
+ #room h2{font-size:18px}#visual .row small{font-size:12px}
+ #room .routeControls,#room .routeBox:has(.amapFrame) .routeControls,#finish .routeControls{display:grid;grid-template-columns:1fr}
+ #room .mapActions{gap:12px}#room .mapActions button{font-size:14px}
+ #form{padding-inline:17px}
+ .formGrid{grid-template-columns:1fr 1.45fr;gap:8px}
+ #form input:not([type=checkbox]),#form select,#form textarea{font-size:16px}
+ #form details{padding:10px 12px}
+ .lookup{flex-wrap:nowrap;gap:5px}
+ .lookup button{flex:none}
+ #transport .chip{flex:1 1 27%}
+ #save{bottom:12px}
+ #room:not([hidden])~footer{font-size:12px}
+ header:has(#home:not([hidden])) .brand span{display:none}
+}
+@media(max-width:380px){#start h1{font-size:27px}#intro{font-size:12px}#launch{padding-inline:15px;margin-inline:5px}.historyRow canvas{display:none}.historyRow{grid-template-columns:1fr auto}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.verifyAddr{background:#f1f7f5;border-radius:12px;padding:12px;margin:2px 0 12px}.verifyAddr a{font-size:13px;color:#11685f;display:inline-block;padding-top:9px}.verifyAddr input{width:100%;margin-top:5px}
+#visual .switch{flex-wrap:wrap}#visual .goMap{color:#fff;background:#10685f;border-color:#10685f;margin-left:auto;font-weight:600}.sheet .street{grid-column:1/-1;overflow-wrap:anywhere}#room .routeBox{scroll-margin-top:118px}.routeBody label small{display:block;overflow-wrap:anywhere}
+@media(max-width:560px){#visual .goMap{margin-left:0}.verifyAddr input{font-size:16px}}
+#visual,.confirmedMap{background:white;border-radius:19px;min-width:0;padding:20px 23px;border:1px solid var(--edge);overflow-wrap:anywhere}
+#visual>.row{flex-wrap:wrap;gap:10px}
+#visual .switch{margin:0}
+#visual>.switch{margin:12px 0 0}
+#visual .switch button.active{background:#11685f;border-color:#11685f;color:white}
+.atlas{min-width:0}
+.pointNotice{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:#79512d;background:#fff6e9;border-radius:10px;padding:5px 12px;font-size:14px;margin-bottom:10px}
+.pointNotice span{flex:1 1 260px}
+.atlasStops{display:flex;gap:9px;align-items:center;overflow:auto;scrollbar-width:thin;padding:13px 0;scrollbar-color:#bdd6ce transparent}
+.station,.between{flex:none}
+.atlas .station{display:inline-flex;align-items:center;gap:7px;border:none;padding:6px 3px;color:#4e625e;background:none;font-size:15px;font-weight:500}
+.station .num{width:23px;height:23px;border-radius:50%;background:#edf3f1;display:grid;place-items:center;font-size:12px;font-weight:700}
+.stationName{white-space:nowrap;max-width:15em;overflow:hidden;text-overflow:ellipsis}
+.station.included .num{background:#cfece4;color:#105c51}
+.atlas .station[aria-pressed=true] .num{background:#0e6b60;color:#fff}
+.atlas .station[aria-pressed=true],.atlas .station:hover{color:#095e53;font-weight:650}
+.between{color:#90a8a3}
+.atlasTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.atlasTools select{font-size:15px;margin:0;padding:10px 35px 10px 13px;min-width:0;width:auto;text-overflow:ellipsis}
+.legPick{flex:1 1 250px}
+.strategy{flex:0 1 132px}
+.travelModes{display:flex;padding:3px;background:#f0f5f3;border-radius:11px;gap:2px}
+.atlas .transport{font-size:14px;font-weight:500;padding:8px 15px;background:none;border:0;color:#49645f;flex:1;white-space:nowrap}
+.atlas .transport[aria-pressed=true]{background:white;box-shadow:0 1px 5px #1b4c4221;color:#0b645a;font-weight:700;border-radius:8px}
+.atlasView{border-radius:14px;overflow:hidden;background:#eff6f3;text-align:center}
+.atlasView:has(button){padding:24px 15px}
+.atlasView small{display:block;margin-top:9px}
+#room .atlas .amapFrame{height:clamp(325px,48vh,500px);margin:0;display:block;width:100%;border:none}
+.atlasMeta,.pinLabel{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.atlasMeta:not(:empty){margin-top:8px}
+.atlasCaption{flex:1 1 220px;text-align:left}
+.atlas .quiet,.atlas a{font-size:13px;padding:7px 0;color:#126b61}
+.atlas .quiet{background:none;border:none}
+.atlasMeta a:first-of-type{font-weight:650}
+.locate{padding:15px;background:#f5f8f7;border-radius:12px;margin-top:10px}
+.locate strong{margin-right:10px;font-size:15px}.locate small{display:block}.pinLabel{justify-content:space-between}.pinRow{margin:5px 0}.pinRow button{font-size:14px}
+#visual .sheet{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--edge)}
+#visual .sheet p{margin:0;font-size:14px}
+#visual .sheet .street{grid-row:auto}
+#visual .sheet .accent{font-size:16px}
+@media(max-width:760px){
+ #room #visual,#finish .confirmedMap{padding:14px}
+ .atlasTools{gap:7px}.atlasTools .legPick{flex:1 1 100%;width:100%}
+ .travelModes{flex:1 1 auto}.atlas .transport{padding:8px 6px}
+ .atlasTools .strategy{font-size:14px;flex:0 1 109px;padding-left:8px;padding-right:24px;background-position:calc(100% - 7px) center}
+ .atlasCaption{flex-basis:100%}
+ .atlasStops{padding-block:9px;gap:5px}
+ .stationName{max-width:9em}
+ #room .atlas .amapFrame{height:clamp(310px,46svh,420px)}
+ #visual .switch button{padding:8px 11px;font-size:13px}
+ .atlas .station{font-size:14px}
+ .atlasMeta{gap:2px 14px}
+ .locate{padding:12px}.pinRow input{font-size:14px}
+}
+#room.planning{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+#room.planning>aside{margin:0;justify-content:flex-start;flex-wrap:wrap;gap:5px 16px}
+#room.planning #flow{padding:0;background:none;border:none;position:static}
+#room.planning #flow>div{display:none}
+#room.planning #workspace{grid-column:1/-1;min-width:0}
+#room.planning .members{margin:13px 0}
+#room.planning #team{min-width:0;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+#room.planning #team button{flex-shrink:0;white-space:nowrap}
+#room.planning #host{flex:none}
+main:has(.planning:not([hidden])) header{height:74px}
+@media(max-width:760px){
+ main:has(.planning:not([hidden])) header{height:58px}
+ #room.planning #status{font-size:12px}
+ #room.planning .members{flex-wrap:nowrap;align-items:center;margin:10px 0;gap:6px}
+ #room.planning #team{gap:6px}
+ #room.planning #team button{padding:6px 10px}
+ #room.planning #team span{display:none}
+ #room.planning #proxy{padding:7px 9px}
+ #room.planning>aside{display:block}
+ #room.planning>aside h1{font-size:20px}
+ #room.planning #visual{padding:12px}
+}
+
+#room .grid{display:block}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.routeHead small,#chooseStops small{display:block;color:#59736d;line-height:1.5;font-weight:400;font-size:12px;margin-top:3px}
+.pickActions,.pickBottom{display:flex;align-items:center;gap:8px}
+#visual .pickActions button,#chooseStops button{margin:0;font-size:14px;min-height:40px;white-space:nowrap;padding:8px 13px;border-radius:12px}
+#visual .pickStops,#chooseStops #autoStops{background:#e7f5ef;color:#086157;border-color:transparent;font-weight:650}
+#visual .pickStops:hover,#chooseStops #autoStops:hover{background:#d5eee4}
+#chooseStops{width:min(530px,94vw);padding:22px 24px 18px;max-height:88vh;max-height:88dvh;overflow:hidden;color:#143c35}
+#chooseStops[open]{display:flex;flex-direction:column}
+#chooseStops h2,#chooseStops p,#chooseStops .row{margin:0}
+#chooseStops p{color:#617772;font-size:13px;line-height:1.6}
+#chooseStops #toggleStops{border:0;color:#086157;background:transparent;padding-right:0}
+#chooseStops .sortTools{margin-top:14px;gap:8px;border-bottom:1px solid var(--edge);padding-bottom:12px}
+#stopsBody{min-height:0;overflow:auto;overscroll-behavior:contain}
+#stopsBody h3{font-size:14px;margin:16px 0 0;color:#0b695e}
+.stopChoice{display:flex;align-items:center;gap:6px;padding:10px 0}
+.stopChoice+.stopChoice{border-top:1px solid #edf2f1}
+#chooseStops .stopChoice label{margin:0;min-width:0;flex:1;cursor:pointer;display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+#chooseStops .stopChoice input{flex:none;accent-color:#11685f;cursor:pointer;width:19px;height:19px;min-height:0;padding:0;margin:2px}
+#chooseStops .stopChoice button{min-width:40px;padding:5px;font-size:18px;background:#f4f8f6;border-color:transparent;color:#0c554d}
+#chooseStops .stopChoice button:hover:enabled{background:#e0f1eb}
+#chooseStops button:disabled{opacity:.35;cursor:default}
+.notPicked strong{font-weight:400;color:#617772}
+.pickBottom{border-top:1px solid var(--edge);padding-top:14px;justify-content:flex-end}
+#chooseStops .pickBottom button{min-width:90px;min-height:44px}
+#chooseStops #applyStops{min-width:140px}
+@media(max-width:520px){
+ #chooseStops{padding:14px 15px}
+ #chooseStops h2{font-size:18px}
+ #chooseStops .sortTools{margin-top:10px}
+ #chooseStops .stopChoice label{gap:8px;font-size:14px}
+ #visual .pickActions button,#chooseStops #autoStops{font-size:13px;padding:7px 10px}
+ .pickActions{gap:5px}
+ #chooseStops #applyStops{flex:1}
+ #visual>.row{gap:6px}
+}
+.routeSummary{display:flex;align-items:center;gap:14px;min-width:0}
+.routeSummary .atlasStops{min-width:0;flex:1}
+.fullJump,.hopJump{flex:none;display:inline-flex;align-items:center}
+.stationTitle{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;min-width:0}
+.stationTitle strong,.stationTitle h2{overflow-wrap:anywhere;min-width:0}
+#room .mapJump{display:inline-flex;justify-content:center;align-items:center;white-space:nowrap;gap:6px;font-size:13px;min-height:38px;line-height:1.4;margin:0;padding:8px 12px;background:#e6f4ee;color:#086057;border:0;border-radius:11px;font-weight:650;text-decoration:none;cursor:pointer}
+#room .fullJump a.mapJump{background:#10685f;color:white}
+#room .mapJump:hover{filter:brightness(.94)}
+#room .needPin{color:#80521d;background:#fff2de}
+
+
+
+
+#visual .sheet:has(.night) .stationTitle{margin-bottom:3px}
+#room .hopJump[hidden],#room .fullJump[hidden]{display:none}
+@media(max-width:600px){
+ .routeSummary{gap:7px}
+ #room .mapJump{font-size:12px;padding:8px 9px;min-height:39px}
+ .stationTitle{gap:5px 10px;justify-content:space-between}
+ #visual .sheet .stationTitle{margin-bottom:5px}
+ .routeSummary .atlasStops{padding-block:10px}
+ .routeSummary .stationName{max-width:7em}
+}
+body:has(.journeyMap[open]){overflow:hidden}
+dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,90vh);height:min(740px,90dvh);max-width:none;max-height:none;border-radius:21px;padding:0;border:0;overflow:hidden;color:#183c35;background:#fff}
+.journeyMap[open]{display:flex;flex-direction:column}
+.journeyHead,.journeyFoot{display:flex;align-items:center;gap:12px;padding:15px 22px}
+.journeyHead{border-bottom:1px solid var(--edge)}
+.journeyHead h2,.journeyRail h3{margin:0}
+.journeyHead h2{font-size:21px}
+.journeyCount{color:#566d68;font-size:13px}
+.journeyHead button{margin:0 0 0 auto;min-height:40px}
+.journeyBody{display:grid;grid-template-columns:minmax(255px,30%) 1fr;flex:1;min-height:0}
+.journeyRail{overflow:auto;overscroll-behavior:contain;padding:21px;position:relative}
+.journeyRail h3{font-size:14px;color:#0f6b60}
+.journeyList{list-style:none;margin:12px 0 0;padding:0}
+.journeyList li::before{display:none;content:none}
+.journeyList .journeyName small{margin:2px 0 0;padding:0}
+.journeyList li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:10px 0 15px;line-height:1.5;border:none;margin:0}
+.journeyList li:not(:last-child)::after{content:"";position:absolute;left:26px;top:34px;bottom:-10px;border-left:1px dashed #9dc5ba}
+.journeyList .outside{opacity:.55}
+.journeyBadge{flex:none;text-align:center;padding:3px 0;font-size:12px;width:53px;border-radius:8px;background:#e1f4ed;color:#086459;font-weight:650}
+.departure .journeyBadge{background:#10685f;color:white}
+.destination .journeyBadge{background:#ffe9db;color:#91421e}
+.journeyName{min-width:0;overflow-wrap:anywhere}
+.journeyName strong{display:block;font-size:15px}
+.journeyName small,.journeyFoot small{display:block;font-size:12px;color:#586e68;line-height:1.6}
+.journeyPanel{min-height:0;min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--edge)}
+.journeyViewport{position:relative;overflow:hidden;min-height:0;flex:1;background:#eef6f3}
+.journeyPanel .journeyFrame{display:block;position:absolute;top:0;left:0;transform-origin:top left;max-width:none;max-height:none;min-height:0;background:#eef6f3;border:none;border-radius:0;margin:0}
+.journeyFoot{padding:12px 16px;justify-content:space-between;border-top:1px solid var(--edge);gap:5px}
+.journeyFoot a{white-space:nowrap;font-size:14px;font-weight:650;color:#0a665c;text-decoration:none;padding:4px 0}
+.journeyFoot select{font-size:14px;width:auto;margin:0}
+@media(max-width:740px){
+ dialog.journeyMap{width:100vw;height:fit-content;max-height:96vh;max-height:96dvh;border-radius:18px;margin:auto}
+ .journeyHead{padding:8px 15px;gap:9px}
+ .journeyHead h2{font-size:18px}
+ .journeyBody{display:flex;flex-direction:column;flex:auto}
+ .journeyRail{max-height:32dvh;padding:9px 16px 10px;flex:none}
+ .journeyList{margin-top:3px}
+ .journeyList li{padding:4px 0;align-items:flex-start;gap:9px}
+ .journeyList li:not(:last-child)::after{top:28px;bottom:-4px}
+ .journeyName strong,.journeyName small{display:inline}
+ .journeyName strong{font-size:14px}
+ .journeyList .journeyName small{margin-left:7px;font-size:11px}
+ .journeyPanel{flex:auto;border-left:none;border-top:1px solid var(--edge)}
+ .journeyViewport{height:min(76vw,50dvh);flex:0 1 auto}
+ .journeyFoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+ .journeyFoot a{font-size:13px}
+ .journeyFoot small{font-size:11px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ dialog.journeyMap{height:100dvh}
+ .journeyBody{display:grid;grid-template-columns:38% 1fr}
+ .journeyRail{max-height:none}
+ .journeyHead,.journeyFoot{padding-block:4px}
+}
+</style>
+<style>
+.commute{display:flex;align-items:center;gap:7px;overflow:auto;scrollbar-width:thin;margin:0 0 12px;white-space:nowrap}
+.commute>*{flex:none}.commute small{color:#566c63}
+#room .commute button,.matchStore,.storeHits button{font-size:13px;min-height:36px;padding:7px 12px;color:#175b4d;background:#eef6f2;border:1px solid #dcebe5;border-radius:12px}
+#room .commute button[aria-pressed=true]{color:white;background:#11685f;border-color:#11685f}
+.storeHits button{display:block;text-align:left;margin:5px 0;width:100%}.storeHits{font-size:13px}
+.planBackup{font-size:13px;background:#edf7f3;color:#175b4d;padding:8px 14px}
+.liveStage .amap-marker-content{overflow:visible!important}
+#room .liveInfo button.liveChoice{min-height:38px;line-height:1.3;padding:7px 10px}
+#room .liveInfo button[aria-pressed=true]{background:#11685f;color:white}
+#room .atlasView:has(.liveRoute){height:clamp(350px,50svh,530px)}
+@media(max-width:640px){
+ #room .atlasView:has(.liveRoute){height:clamp(330px,47svh,460px)}
+ .liveInfo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.liveInfo>*{flex:none}
+ .journeyViewport{height:auto;min-height:200px;flex:1 1 auto}
+ .journeyRail{max-height:27svh}.journeyBody{min-height:0}
+ #room .commute button{min-height:40px}
+ #form input:not([type=checkbox]),#form textarea,#form select,.dates input{font-size:16px;max-width:100%;min-width:0}
+ #form #save{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 6px white}
+ #form{scroll-padding-bottom:72px}#form .verifyAddr{display:flex;flex-direction:column;gap:7px}
+ #form .storeHits button{min-height:44px}
+}
+</style><main>
+<header>
+<div class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path fill="#13635e" d="M1 22 46 2 33 40 20 29l14-17-18 14z"/><path fill="#429789" d="m16 28 14-11-10 13-4 10z"/><circle cx="9" cy="9" r="4.5" fill="#ec8b4c"/></svg>一起出发 <span>TogetherGo</span></div>
+<button id=helpButton class=quiet><svg viewBox="0 0 24 24" class=icon aria-hidden=true><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.83c-1 .34-1 1-1 1.9M12 17v.1"/></svg>使用指南</button>
+<button id=home hidden>返回首页</button>
+</header>
+<div role=status id=notice></div>
+<div id=start>
+<canvas id=landscape aria-hidden=true></canvas>
+<aside>
+<h1>这次，<br>一起去哪儿？</h1>
+<p id=intro>一起选地点，一起定路线。</p>
+</aside>
+<section id=launch>
+<nav id=modes aria-label="选择出行方式">
+<button class=active id=local><svg class=icon aria-hidden=true viewBox="0 0 24 24"><path d="M3 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M14 10h6a1 1 0 0 1 1 1v10M1 21h22M7 8h3M7 12h3M7 16h3M17.5 14h.5M17.5 17h.5"/></svg>同城约玩</button>
+<button id=away><svg class=icon aria-hidden=true viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M7 7v14M17 7v14"/></svg>异地旅行</button>
+</nav>
+<label id=dest>目的地城市 <small>选填</small><span class=field><svg class=icon aria-hidden=true viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><input id=cities maxlength=80 autocomplete=off></span></label>
+<label>你的昵称<span class=field><svg class=icon aria-hidden=true viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-6.5 8-6.5s8 2.5 8 6.5"/></svg><input id=nick value="小禾" maxlength=14 autocomplete=off></span></label>
+<button class=primary id=create>创建同行清单</button>
+<button id=quick><svg class=icon aria-hidden=true viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M10 7.5 17 12l-7 4.5Z"/></svg><span id=quickText>用广州示例体验</span></button>
+</section></div>
+<section id=archive>
+<div class=row><h2><svg viewBox="0 0 24 24" class=icon aria-hidden=true><path d="M3 4v6h6M3.6 10a9 9 0 1 1 0 5M12 7v5l3.5 2"/></svg>历史行程<span id=count></span></h2><span id=presence></span></div>
+<div id=trips></div>
+</section>
+<dialog id=help aria-labelledby=helpTitle>
+<div class=row><h2 id=helpTitle>使用指南</h2><button id=helpClose class=quiet>关闭</button></div><p>本页支持行程编排和本机截图识别。地图和导航使用高德嵌入页面与外链，实时路线和用时请在高德核对。若手机内置浏览器无法加载地图，请用系统浏览器打开。</p>
+<h3>同城约玩</h3><p>先填自己的出发地和想去的地方，再点「帮好友填」。在「一起走哪条线」点站点，或从路段菜单选择同行人，查看到集合点的路线。</p>
+<h3>异地旅行</h3><p>多个城市用顿号隔开。选好地点后可以调整天数、填写已订酒店，确认后选择城际交通。</p>
+<h3>导入收藏</h3><p>在填写资料时选择「导入收藏」，上传表格、截图或粘贴分享文字。核对地点和城市，勾选后加入清单。</p>
+<h3>选择地点</h3><p>点「选地点」调整本次停靠的站点，可用上下箭头换序。「按顺路排序」按同城地点间的直线距离估算，尽量减少折返。待定位的地点保留在原位，实际走法请在高德地图核对。</p><h3>在高德看路线</h3><p>站点列表右侧可打开当天全程。三站起显示起点、途经点和终点，地图按驾车串联。超过十站时可切换地图路段。站名旁的「高德到第 2 站」只打开第一站到第二站，沿用所选交通方式。缺少坐标时请先点「补定位」。</p><h3>地图与保存</h3><p>示例自动加载高德地图。查询地点与路线时，站点会向高德转发必要的城市、地名或坐标。服务端仅记录配额计数，不保存行程。个人行程点选地图或路段后，本次查看中会向高德发送所选点位或关键词。可随时收起地图。无坐标时先显示搜索结果，绑定坐标后即可查路线。</p><p id=retention></p></dialog>
+<div id=room hidden>
+<aside><h1 id=title></h1><p id=status></p></aside>
+<div id=flow><div><strong id=guide></strong><p id=guideText></p></div><button class=primary id=confirm></button></div><div id=finish hidden></div><div id=workspace><div class=members><div id=host><button id=proxy>＋ 帮好友填</button></div>
+<div id=team></div></div><article id=visual hidden></article><div class=grid>
+<div><article><div class=row><h2>同行成员</h2><button id=edit class=primary>填我的资料</button></div>
+<div id=people></div><p id=hint></p></article>
+</div></div>
+</div><button id=newTrip>新建其他行程</button></div>
+<footer>一起出发　·　V3.6.1　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<dialog id=chooseStops aria-labelledby=pickTitle>
+<div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
+<p>只调整本次路线，未选地点仍保留在成员清单中。</p>
+<div class="row sortTools"><small id=sortInfo aria-live=polite></small><button id=autoStops>按顺路排序</button></div>
+<div id=stopsBody></div>
+<div class=pickBottom><button id=cancelStops>取消</button><button id=applyStops class=primary>应用</button></div>
+</dialog>
+
+<dialog id=form><div class=row><h2 id=editor></h2><button id=close class=quiet>关闭</button></div>
+<div class=formGrid><label>昵称<input id=name maxlength=14></label>
+<label id=originLabel><span id=originText>出发地</span><input id=origin maxlength=36></label>
+</div><datalist id=cityOptions></datalist>
+<div id=transitPick><div>出行方式 · 可多选</div><div id=transport></div></div>
+<details id=lookup><summary id=findLabel>查找地点 · 本机示例与高德外链</summary>
+<button id=faves type=button><span>导入高德收藏</span><small>表格、截图或高德分享文字</small></button>
+<div class=lookup><input id=searchWord placeholder="店名或景点" aria-label="查找地点" maxlength=50><input id=searchCity aria-label="查找范围" list=cityOptions maxlength=14 placeholder="城市选填"><button id=find>查找</button></div>
+<p id=scope>先查本机地点。打开高德时才发送查询内容，地图结果需自行核对。</p><div id=results></div></details>
+<details id=ocrBox><summary>导入收藏 · 表格或截图</summary>
+<p id=importHelp>可导入自己的地点表格，也可截取收藏列表或粘贴分享文字。文件仅在本机解析。</p>
+<label class="tablePick">导入 Excel / CSV<input id=tableFile type=file accept=".xlsx,.csv,.tsv" aria-label="导入收藏表格"></label><button id="demoCsv" class="quiet" type="button">下载地点表示例</button><details id=howTable><summary>如何从高德收藏夹导出？</summary><p>在高德地图小程序的「导入导出」中选择「从收藏夹导入」。有管理员权限时，可在 <a href="https://wia.amap.com/" target="_blank" rel="noopener noreferrer">电脑端地图小程序</a> 批量导出 Excel。</p><p>表格需有「名称」列，可附「城市、经度、纬度」。请使用高德坐标。支持 XLSX、UTF-8 CSV 或 TSV，文件不超过 4 MB，最多读取前 10 个工作表。也可直接粘贴地点名。</p></details><div class="uploadArea">
+<input id=photo type=file accept="image/*" aria-label="从相册选择截图">
+<div aria-hidden=true><b>＋　从相册选择截图</b><small>PNG、JPG 或 WebP · 每次一张，最多 8 MB</small></div>
+</div>
+<p id=ocrHelp>支持门店详情和地点列表截图。首次按需下载约 21 MB 中文识别组件，图片仅在本机处理。</p>
+<div id=proof hidden><img id=thumb alt="已选截图缩略图"><div><strong id=fileInfo></strong><small id=fileResult></small></div><button id=removePhoto>移除</button></div>
+<label for=photoText>粘贴地点或核对识别文字</label>
+<textarea id=photoText rows=3 maxlength=16000 placeholder="每行一个地点，或粘贴高德分享文字&#10;例如：南长街、拙政园" aria-label="截图或收藏文字"></textarea>
+<div class=row><button id=extract>提取地点</button><button id=clearSource class=quiet>清空导入区</button></div>
+<p id=ocrNote role=status aria-live=polite></p>
+<div id=chooseBar hidden><label><input type=checkbox id=allPlaces>全选</label><select id=filterCity aria-label="筛选候选城市"></select></div>
+<div id=photoLines></div><button id=append class=primary hidden>加入勾选的地点</button></details>
+<label>想去的地点<textarea id=raw rows=3></textarea></label>
+<p id=sample></p><div id=matches></div><button id=example>填入演示地点</button><p id=tip role=alert></p>
+<div id=vote></div><p>只在本机保存已选地点、核对后的地址、坐标及同行资料。不会保存导入的文件。</p>
+<button id=save class=primary>保存资料并查看行程</button></dialog>
+<dialog id=feedback role=alertdialog aria-labelledby=feedbackTitle aria-describedby=feedbackMessage>
+<div id=feedbackMark aria-hidden=true>!</div>
+<h2 id=feedbackTitle></h2><p id=feedbackMessage></p>
+<div class=feedbackActions><button id=retry class=primary>重新选图</button><button id=manual>粘贴文字</button></div>
+<button id=dismiss class=quiet>知道了</button></dialog>
+<script>'use strict'
+window.TogetherMap=Object.freeze({active:false,configReady:Promise.resolve({search:false,map:false,ocr:false}),release(){}})
+</script>
+<script>
+const $=s=>document.getElementById(s),show=(s,b)=>$(s).hidden=!b,txt=(s,t)=>$(s).textContent=t
+const node=(s,v)=>{const n=document.createElement(s);n.textContent=v;return n}
+
+let mode='local',room=null,plan='A',proxy,who,busy=false
+let draftId='',finalized=false,routeDays=[],selected=0
+const uuid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)
+const prefix='togethergo.v25.'
+const memory=new Map()
+let persistent=true
+function storageNote(){
+ txt('presence',persistent?'仅保存在此浏览器':'仅本页可见，刷新后会丢失')
+ txt('retention',persistent?'保存在当前浏览器，含已保存的出发地和住宿。换设备、移动文件或清理浏览器数据后可能无法读取。':'当前窗口不支持本地存储。回首页仍能查看行程，关闭或刷新页面会丢失。建议下载后在浏览器打开。')
+}
+function loadTrips(){
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i)
+   if(!k?.startsWith(prefix))continue
+   try{
+    const t=JSON.parse(localStorage.getItem(k))
+    if(k===prefix+t.id&&Array.isArray(t.room?.cities)&&Array.isArray(t.room.people)&&t.room.people.every(p=>Array.isArray(p.places)&&Array.isArray(p.modes)))memory.set(t.id,t)
+   }catch{}
+  }
+  localStorage.setItem(prefix+'probe','1');localStorage.removeItem(prefix+'probe')
+ }catch{persistent=false}
+ storageNote()
+}
+function saveTrip(){
+ if(!room||!draftId)return
+ if(room.preview&&!finalized){const sample=JSON.stringify([room.people,room.order,room.omit,room.travelMode,room.coordinates,variant,hotel,tripDays,arrival,leave,firstDay,room.manual]);room.base??=sample;if(room.base===sample)return}
+ delete room.preview;delete room.base
+ const data={id:draftId,updated:Date.now(),room,plan,variant,focusStop,tripDays,firstDay,hotel,arrival,leave,finalized,selected}
+ const raw=JSON.stringify(data)
+ memory.set(draftId,JSON.parse(raw))
+ try{localStorage.setItem(prefix+draftId,raw)}catch{persistent=false;storageNote()}
+}
+function showHistory(){
+ const here=$('trips');here.replaceChildren()
+ txt('count',memory.size?String(memory.size):'')
+ if(!memory.size){here.append(node('p','还没有行程，创建后会自动保存在这里。'));return}
+ for(const t of [...memory.values()].sort((a,b)=>b.updated-a.updated)){
+  const el=node('div','');el.className='historyRow'
+  const label=node('div',''),route=[...new Set(t.room.people.flatMap(p=>p.places))],state=node('span',t.finalized?'已确认':'草稿')
+  state.className='badge'+(t.finalized?' ok':'')
+  const title=node('strong',(t.room.cities.filter(c=>!route.length||route.some(k=>cityOf(k)===c&&!t.room.omit?.includes(k))).join(' · ')||'未选城市')+'  '+(t.room.mode==='local'?'同城约玩':'异地旅行'))
+  const desc=node('small',[t.room.people.map(p=>p.name).join('、'),route.filter(key=>!t.room.omit?.includes(key)).length+' 站',new Date(t.updated).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})].join(' · '))
+  label.append(title,state,desc)
+  const go=node('button',t.finalized?'查看行程':'继续规划')
+  go.onclick=()=>act(()=>openTrip(t));go.className='resume'
+  const del=node('button','删除');del.className='quiet'
+  del.onclick=()=>{if(!window.confirm('从本机删除这份行程？'))return
+   try{localStorage.removeItem(prefix+t.id)}catch{if(persistent){txt('notice','浏览器未能删除此行程，请检查本地存储权限。');return}}
+   memory.delete(t.id);showHistory()}
+  const thumb=node('canvas','');thumb.setAttribute('aria-hidden','true');el.append(thumb,label,go,del);here.append(el);lakeside(thumb,t.room.mode==='away'?1:0)
+ }
+}
+function clearView(){
+ mapsOn=false;currentLeg=null
+ room=null;draftId='';plan='A';finalized=false;selected=0;routeDays=[];variant=0;focusStop=0;tripDays=0;firstDay=hotel=arrival=leave=visualSig=''
+ txt('notice','');txt('tip','')
+ $('visual').replaceChildren();$('finish').replaceChildren()
+}
+function setMode(m){
+ mode=m
+ for(const k of ['local','away']){$(k).classList.toggle('active',k===m);$(k).setAttribute('aria-pressed',String(k===m))}
+ txt('intro',m==='local'?'一起选地点，一起定路线。':'选好城市，按天规划行程。');paintScene()
+ $('cities').value='';$('cities').placeholder=m==='local'?'例如，广州':'多个城市用顿号隔开'
+ txt('quickText',m==='local'?'用广州示例体验':'用无锡、苏州示例体验')
+}
+function home(){
+ if(room)saveTrip()
+ clearView()
+ for(const k of ['start','archive'])show(k,true)
+ for(const k of ['room','home'])show(k,false)
+ $('nick').value='小禾';setMode('local');showHistory();window.scrollTo(0,0)
+}
+$('home').onclick=$('newTrip').onclick=home
+$('local').onclick=()=>setMode('local');$('away').onclick=()=>setMode('away')
+function openTrip(t){
+ clearView()
+ room=JSON.parse(JSON.stringify(t.room));draftId=t.id;plan=t.plan||'A'
+ mode=room.mode;variant=t.variant||0;focusStop=t.focusStop||0;tripDays=t.tripDays||0
+ firstDay=t.firstDay||'';arrival=t.arrival||'';leave=t.leave||'';hotel=t.hotel||''
+ selected=t.selected||0;finalized=!!t.finalized
+ render()
+
+ window.scrollTo(0,0)
+}
+function act(fn){
+ if(busy)return
+ busy=true;txt('notice','');txt('tip','')
+ try{fn()}catch(err){txt($('form').open?'tip':'notice',err.message)}finally{busy=false}
+}
+function create(demo){
+ const cities=demo?(mode==='local'?['广州']:['无锡','苏州']):[...new Set($('cities').value.split(/[,，、\s]+/).filter(Boolean))]
+ if(cities.length>5||cities.some(c=>c.length>14||/[|｜]/.test(c)))throw Error('请填写 1 至 5 个城市，用顿号隔开。')
+ if(mode==='local'&&cities.length>1)throw Error('同城约玩请填写一个城市。')
+ const name=demo?'小禾':$('nick').value.trim()
+ if(!name)throw Error('请先填写昵称。')
+ clearView();draftId=uuid();mapsOn=!!demo
+ const me={id:uuid(),role:'host',name,origin:'',places:[],modes:[]}
+ room={cities:cities.map(cityName),mode,people:[me],me:me.id,role:'host'}
+ if(demo){
+  room.preview=true
+  const p=mode==='local'?['广州｜东山口','广州｜二沙岛','广州｜广东省博物馆']:['无锡｜南长街','苏州｜平江路','苏州｜拙政园']
+  Object.assign(me,{origin:mode==='local'?'广州东站':'广州',modes:mode==='local'?['地铁','步行']:[],places:p})
+  room.people.push({id:uuid(),role:'proxy',name:'阿晴',modes:mode==='local'?['公交']:[],origin:mode==='local'?'江南西':'上海',places:[p[1],mode==='local'?'广州｜越秀公园':'无锡｜惠山古镇']})
+
+ }
+ render();window.scrollTo(0,0)
+ if(!demo)openForm(false,me)
+}
+$('quick').onclick=()=>act(()=>create(true))
+$('create').onclick=()=>act(()=>create(false))
+
+function spots(){
+ const m=new Map()
+ for(const p of room.people)for(const key of p.places){
+  if(!m.has(key))m.set(key,[])
+  if(!m.get(key).includes(p.name))m.get(key).push(p.name)
+ }
+ return [...m]
+}
+const cityOf=k=>k.split('｜')[0]
+function coords(k){
+ const xy=getPin(k)?.[0]
+ if(!xy)return null
+ const a=xy.split(',').map(Number)
+ return a.length===2&&a.every(Number.isFinite)?a:null
+}
+function distance(a,b){
+ const r=Math.PI/180
+ const h=Math.sin((a[1]-b[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((a[0]-b[0])*r/2)**2
+ return 12742*Math.asin(Math.min(1,Math.sqrt(h)))
+}
+// Minimum open path for small lists, bounded nearest-neighbour and 2-opt for larger ones.
+function shortPath(keys,origins=[]){
+ const n=keys.length
+ if(n<=1)return keys.slice()
+ const pts=keys.map(coords)
+ const d=pts.map(a=>Float64Array.from(pts,b=>distance(a,b)))
+ const start=pts.map(a=>origins.length?origins.reduce((sum,b)=>sum+distance(a,b),0)/origins.length:0)
+ const initial=keys.map((_,i)=>i)
+ const cost=order=>order.reduce((v,i,j)=>v+(j?d[order[j-1]][i]:start[i]),0)
+ let best=initial,score=cost(initial)
+ function accept(seq){
+  const length=cost(seq)
+  if(length+1e-7<score){score=length;best=seq.slice()}
+ }
+ if(n<=11){
+  const full=(1<<n)-1,dp=new Float64Array((full+1)*n).fill(Infinity),prev=new Int16Array(dp.length).fill(-1)
+  for(let i=0;i<n;i++)dp[(1<<i)*n+i]=start[i]
+  for(let mask=1;mask<=full;mask++)for(let i=0;i<n;i++){
+   if(!(mask&(1<<i)))continue
+   const val=dp[mask*n+i]
+   for(let j=0;j<n;j++){
+    if(mask&(1<<j))continue
+    const k=(mask|(1<<j))*n+j,alt=val+d[i][j]
+    if(alt<dp[k]){dp[k]=alt;prev[k]=i}
+   }
+  }
+  for(let end=n-1;end>=0;end--){
+   const path=[];let at=end,mask=full
+   while(at!==-1){path.push(at);const next=prev[mask*n+at];mask^=1<<at;at=next}
+   accept(path.reverse())
+  }
+ }else{
+  const seeds=n<=48?initial:[...new Set([0,n-1,start.indexOf(Math.min(...start)),...Array.from({length:6},(_,i)=>Math.floor(i*n/6))])]
+  for(const seed of seeds){
+   const used=new Uint8Array(n),path=[seed];used[seed]=1
+   while(path.length<n){
+    let next=-1,edge=Infinity
+    const last=path.at(-1)
+    for(let j=0;j<n;j++)if(!used[j]&&d[last][j]<edge){next=j;edge=d[last][j]}
+    path.push(next);used[next]=1
+   }
+   accept(path);accept(path.reverse())
+  }
+  for(let pass=0;pass<Math.min(32,n);pass++){
+   let left=-1,right=-1,gain=1e-7
+   for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++){
+    const a=best[i],b=best[j],before=best[i-1],after=best[j+1]
+    const saving=(i?d[before][a]-d[before][b]:start[a]-start[b])+(j<n-1?d[b][after]-d[a][after]:0)
+    if(saving>gain){left=i;right=j;gain=saving}
+   }
+   if(left<0)break
+   best=best.slice(0,left).concat(best.slice(left,right+1).reverse(),best.slice(right+1))
+  }
+ }
+ return best.map(i=>keys[i])
+}
+function splitCities(keys){
+ const groups=new Map(room.cities.map(c=>[c,[]]))
+ for(const k of keys){const c=cityOf(k);if(!groups.has(c))groups.set(c,[]);groups.get(c).push(k)}
+ return [...groups.values()].filter(g=>g.length)
+}
+function smartOrder(keys){
+ return splitCities(keys).flatMap(group=>{
+  const origins=mode==='local'?room.people.filter(p=>p.origin).map(p=>coords(cityOf(group[0])+'｜'+p.origin.trim())).filter(Boolean):[]
+  const located=group.filter(coords)
+  const sorted=shortPath(located,coords(group[0])?origins:[])
+  let j=0
+  return group.map(k=>coords(k)?sorted[j++]:k)
+ })
+}
+function activeStops(){
+ const all=spots().map(([s])=>s)
+ if(!all.length){room.order=[];room.omit=[];room.manual=false;return []}
+ room.omit=(room.omit||[]).filter(k=>all.includes(k))
+ let keys=all.filter(k=>!room.omit.includes(k))
+ if(!keys.length){keys=all;room.omit=[]}
+ if(finalized&&!Array.isArray(room.order)){
+  // Keep previously confirmed trips in their original order.
+  const old=spots().sort(([a,x],[b,y])=>plan==='A'?y.length-x.length:room.cities.indexOf(cityOf(a))-room.cities.indexOf(cityOf(b)))
+  room.order=old.map(([k])=>k);room.manual=true
+ }
+ const old=(room.order||[]).filter(k=>keys.includes(k))
+ const retained=splitCities([...new Set([...old,...keys])]).flat()
+ room.order=(room.manual||finalized)?retained:smartOrder(keys)
+ if(mode==='local'&&room.order.length<2)variant=0
+ return room.order.slice()
+}
+function arrangePlaces(){
+ const dlg=$('chooseStops'),wrap=$('stopsBody'),all=spots(),votes=new Map(all)
+ let ordered=room.order.slice(),manual=!!room.manual
+ if(mode==='local'&&variant){ordered.reverse();manual=true}
+ const button=(label,fn,title)=>{
+  const b=node('button',label);b.type='button';b.onclick=fn
+  if(title){b.title=title;b.setAttribute('aria-label',title)}
+  return b
+ }
+ const paint=(focusKey='',control='')=>{
+  const scroll=wrap.scrollTop;wrap.replaceChildren()
+  const missing=ordered.filter(k=>!coords(k)).length
+  const count=ordered.length
+  $('applyStops').disabled=!count
+  txt('applyStops',count?'应用 '+count+' 站':'请至少选一站')
+  txt('sortInfo',!count?'请勾选这次要去的地点。':(manual?'手动顺序':mode==='away'?'按城市分别排序 · 直线距离估算':'顺路排序 · 直线距离估算')+(missing?' · '+missing+' 站待定位':''))
+  $('autoStops').disabled=count<2
+  $('toggleStops').textContent=count===all.length?'清空选择':'全选'
+  let toFocus
+  const extra=all.map(([k])=>k).filter(k=>!ordered.includes(k))
+  for(const g of splitCities([...ordered,...extra])){
+   const c=cityOf(g[0])
+   if(mode==='away')wrap.append(node('h3',c))
+   for(const key of g){
+    const idx=ordered.indexOf(key),active=idx>=0,name=placeName(key)
+    const line=node('div','');line.className='stopChoice'+(active?'':' notPicked')
+    const label=node('label',''),check=node('input','');check.type='checkbox';check.checked=active;check.setAttribute('aria-label','选择'+name)
+    check.onchange=()=>{
+     ordered=active?ordered.filter(k=>k!==key):splitCities([...ordered,key]).flat()
+     if(!manual)ordered=smartOrder(all.map(([k])=>k).filter(k=>ordered.includes(k)))
+     paint(key,'check')
+    }
+    const words=node('span',''),title=node('strong',(active?(idx+1)+'　':'')+name)
+    const names=votes.get(key)
+    const details=node('small',names.join('、')+' · '+names.length+' 人想去'+(!coords(key)?' · 待定位':''))
+    words.append(title,details);label.append(check,words);line.append(label)
+    if(key===focusKey&&control==='check')toFocus=check
+    if(active){
+     for(const [delta,arrow,action] of [[-1,'↑','上移'],[1,'↓','下移']]){
+      const next=idx+delta
+      const b=button(arrow,()=>{
+       ;[ordered[idx],ordered[next]]=[ordered[next],ordered[idx]]
+       manual=true;paint(key,action)
+      },action+name)
+      b.disabled=!ordered[next]||cityOf(ordered[next])!==c
+      if(key===focusKey&&control===action)toFocus=b.disabled?check:b
+      line.append(b)
+     }
+    }
+    wrap.append(line)
+   }
+  }
+  wrap.scrollTop=scroll
+  if(toFocus){toFocus.focus({preventScroll:true});toFocus.closest('.stopChoice').scrollIntoView({block:'nearest'})}
+ }
+ $('autoStops').onclick=()=>{manual=false;ordered=smartOrder(all.map(([s])=>s).filter(s=>ordered.includes(s)));paint();wrap.scrollTop=0}
+ $('toggleStops').onclick=()=>{ordered=ordered.length===all.length?[]:smartOrder(all.map(([k])=>k));manual=false;paint();wrap.scrollTop=0}
+ $('applyStops').onclick=()=>{
+  if(!ordered.length)return
+  room.omit=all.map(([s])=>s).filter(k=>!ordered.includes(k))
+  room.order=ordered.slice();room.manual=manual
+  variant=focusStop=selected=0;currentLeg=null
+  dlg.close();render()
+ }
+ $('cancelStops').onclick=()=>dlg.close()
+ paint();dlg.showModal();wrap.scrollTop=0
+}
+
+const corpus={
+'美食':['火锅 小吃 餐厅 甜品 晚餐 午餐 聚餐 美食 早茶 老字号','想吃饭 吃好吃的 烧烤 餐馆 酒楼 美食街'],
+'咖啡':['咖啡 茶馆 茶饮 咖啡馆 奶茶 下午茶 休息 饮品','喝咖啡 坐一会 聊天 喝茶 茶室 面包店'],
+'自然':['公园 绿道 散步 花园 草地 山 湖 海边 绿地 江边','户外徒步 看风景 江滨 河畔 自然 植物园 野餐 放松 呼吸空气'],
+'人文':['历史 文化 博物馆 美术馆 展览 古镇 名胜 看展','园林 古迹 寺 塔 古街 艺术 书店 故居 展馆'],
+'逛街':['商场 购物 逛街 买东西 商圈 步行街 广场 商店','打卡 拍照 潮流 百货 老街 街区 城市漫步']
+}
+function classify(s){
+ const grams=x=>Array.from(x.replace(/[^一-鿿]/g,'')).flatMap((c,i,z)=>z[i+1]?[c,c+z[i+1]]:[c])
+ const docs=Object.entries(corpus).map(([k,v])=>[k,grams(v.join(' '))])
+ const vocab=new Set(docs.flatMap(z=>z[1]))
+ const data=grams(s).filter(w=>vocab.has(w))
+ if(!data.length)return ''
+ const ranked=docs.map(([k,g])=>[k,data.reduce((sum,w)=>sum+Math.log((1+g.filter(a=>a===w).length)/(g.length+vocab.size)),0)]).sort((a,b)=>b[1]-a[1])
+ return ranked[0][1]-ranked[1][1]>.35?ranked[0][0]:''
+}
+const known={'东山口':'逛街','二沙岛':'自然','南长街':'人文','平江路':'人文','拙政园':'人文','沙面':'人文'}
+
+const placeName=s=>s.split('｜')[1]
+function mapLink(s,label){
+ const a=node('a',label)
+ a.href='https://uri.amap.com/search?'+new URLSearchParams({city:s.split('｜')[0],keyword:placeName(s),view:'map',src:'TogetherGo',callnative:'0'})
+ a.rel='noopener noreferrer';a.target='_blank';return a
+}
+function render(){
+ const d=room
+ show('start',false);show('archive',false);show('room',true);show('home',true)
+ const list=activeStops()
+ const phase=finalized?3:list.length?2:1; $('room').classList.toggle('planning',phase===2)
+ txt('title',(d.cities.filter(c=>!list.length||list.some(k=>cityOf(k)===c)).join(' · ')||'待选地点')+' / '+(mode==='local'?'同城约玩':'异地旅行'))
+ txt('status',phase===3?'✓ 行程已确认':phase===2?'第 2 步 · 已选 '+list.length+' 站':'第 1 步 · 添加地点')
+ for(const k of ['workspace','flow'])show(k,!finalized)
+ show('finish',finalized);if(!finalized)$('finish').replaceChildren()
+ if(!list.length)routeDays=[]
+ txt('guide',list.length?'已选 '+list.length+' 站 · 核对游玩顺序':'先添加想去的地方')
+ txt('guideText',!list.length?'先填自己的资料，也可以帮同行人添加地点。':mode==='local'?'点「选地点」调整顺序，点站名查看路段。':'点「选地点」调整每日安排，确认后选择城际交通。')
+ txt('confirm',list.length?(mode==='away'?'确认并选交通':'确认行程'):'添加地点')
+ for(const k of ['people','team'])$(k).replaceChildren()
+ for(const p of d.people){
+  const card=node('div',p.name+(p.id===d.me?' · 我':' · 代填'))
+  card.append(node('small',[p.origin,p.modes.join(' / '),p.places.length+' 个地点'].filter(Boolean).join(' · ')))
+  const edit=()=>openForm(p.role==='proxy',p)
+  if(p.role==='proxy'){const b=node('button','修改代填');b.onclick=edit;card.append(b)}
+  $('people').append(card)
+  const chip=node('button',p.name+' · '+(p.modes.join('/')||'编辑资料'));const initial=node('span',Array.from(p.name)[0]);initial.setAttribute('aria-hidden','true');chip.prepend(initial);chip.onclick=edit;$('team').append(chip)
+ }
+ drawTrip(d,list,true)
+
+ txt('hint','点成员名字可修改起点、出行方式和地点。')
+ if(finalized)finish()
+ saveTrip()
+}
+
+const localHelper=false
+const samples={
+ 广州:['广州东站','江南西','客村','东山口','二沙岛','广东省博物馆','花城广场','越秀公园','广州塔','沙面','北京路步行街','陈家祠','白云山','永庆坊','珠江新城','广州南站','大佛寺'],
+ 无锡:['南长街','惠山古镇','鼋头渚','蠡园','三阳广场','无锡站','清名桥','无锡博物馆','南禅寺','无锡东站','灵山胜境'],
+ 苏州:['平江路','拙政园','虎丘','寒山寺','苏州博物馆','山塘街','狮子林','金鸡湖','苏州站','苏州北站','留园','观前街','报恩寺'],
+ 上海:['外滩','东方明珠','豫园','武康路','上海虹桥站'],深圳:['深圳北站','莲花山公园','深圳湾公园'],杭州:['西湖','灵隐寺','杭州东站'],北京:['天安门','故宫博物院','北京南站']
+}
+const transportChoices=[
+ ['高铁 / 动车','先核对出发站、到达站和接驳时间。'],
+ ['普通火车','可比较卧铺与夜间班次，注意跨日到达。'],
+ ['飞机','先查两地附近机场及航班，再加上市区接驳和候机时间。'],
+ ['自驾','按实际道路核对车程、过路费和停车条件。']
+]
+const cityName=c=>c.trim().replace(/市$/,'')
+const geoKey=(s,i)=>i+'-'+s
+let choices=new Map(),formVersion=0,searchOK=false
+const namesIn=()=> $('raw').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+const citiesKnown=()=>[...new Set([...room.cities,...Object.keys(samples)])]
+function resolvePlace(line,i){
+ const pair=line.replace('|','｜').split('｜')
+ let name=pair.at(-1).trim()
+ const manual=choices.get(geoKey(line,i))
+ if(manual!==undefined)return {city:manual,name}
+ if(pair.length===2)return {city:cityName(pair[0]),name}
+ const explicit=citiesKnown().find(c=>line.startsWith(c)&&line.length>c.length&&!samples[c]?.includes(line))
+ if(explicit){
+  const remainder=line.slice(explicit.length).replace(/^[市\s·\-]+/,'')
+  if(remainder&&(line.startsWith(explicit+'市')||/^[\s·\-]/.test(line.slice(explicit.length))||samples[explicit]?.includes(remainder)))return {city:explicit,name:remainder}
+ }
+ const hits=Object.keys(samples).filter(c=>samples[c].includes(name))
+ if(hits.length===1)return {city:hits[0],name}
+ return {city:room.cities.length===1?room.cities[0]:'',name}
+}
+function fillMatches(){
+ const target=$('matches');target.replaceChildren()
+ const lines=namesIn()
+ if(!lines.length)return
+ target.append(node('small','请核对城市。未匹配的地点可从下拉列表选择或手填城市。'))
+ lines.slice(0,30).forEach((line,i)=>{
+  const {name,city}=resolvePlace(line,i)
+  const row=node('div','');row.className='match'
+  const l=node('span',name),field=node('input','')
+  field.value=city;field.placeholder='选城市';field.maxLength=14;field.setAttribute('list','cityOptions')
+  field.setAttribute('aria-label',name+' 所在城市')
+  field.oninput=()=>{choices.set(geoKey(line,i),cityName(field.value));field.classList.toggle('missing',!field.value.trim())}
+  field.onchange=()=>{if(mode==='local'&&field.value.trim()){lines.forEach((v,j)=>{if(!resolvePlace(v,j).city){choices.set(geoKey(v,j),cityName(field.value));const f=target.querySelectorAll('input')[j];if(f){f.value=cityName(field.value);f.classList.toggle('missing',false)}}})}}
+  if(!city)field.className='missing'
+  row.append(l,field);target.append(row)
+ })
+}
+function addLine(name,city){
+ const all=namesIn()
+ if(all.length>=30){txt('tip','每位成员最多添加 30 个地点。');return}
+ if(all.some((l,i)=>{const p=resolvePlace(l,i);return p.name===name&&p.city===city}))return
+ if(city)choices.set(geoKey(name,all.length),city)
+ $('raw').value=[...all,name].join('\n');fillMatches()
+}
+function beginPlaces(p){
+ formVersion++;choices.clear();clearImport()
+ const options=$('cityOptions');options.replaceChildren()
+ for(const c of citiesKnown()){const el=node('option','');el.value=c;options.append(el)}
+ $('originText').textContent=mode==='away'?'从哪座城市出发？':'出发地 · 填公共地标即可'
+ $('origin').placeholder=mode==='away'?'例如广州，可稍后补填':'例如广州东站'
+ if(mode==='away')$('origin').setAttribute('list','cityOptions')
+ else $('origin').removeAttribute('list')
+ show('transitPick',mode==='local')
+ const lines=(p.places||[]).map((s,i)=>{const n=placeName(s);choices.set(geoKey(n,i),s.split('｜')[0]);return n})
+ $('raw').value=lines.join('\n')
+ $('raw').placeholder=mode==='away'?'南长街\n平江路\n拙政园':'二沙岛\n广东省博物馆'
+ $('searchWord').value='';$('searchCity').value=room.cities.length===1?room.cities[0]:'';pendingPoints.clear();pendingAddresses.clear();clearSearch()
+ $('photo').value='';$('photoText').value='';$('ocrBox').open=false;$('lookup').open=false
+ $('photoLines').replaceChildren();$('results').replaceChildren();txt('ocrNote','')
+ txt('sample','每行一个地点，直接填名称即可。城市来自行程或内置示例，请核对。')
+ fillMatches()
+}
+$('raw').oninput=fillMatches
+$('example').onclick=()=>{
+ choices.clear();$('raw').value=''
+ for(const c of (room.cities.length?room.cities:mode==='away'?['无锡','苏州']:['广州']))addLine(({广州:'东山口',苏州:'平江路',无锡:'南长街'})[c]||'示例公园',c)
+}
+async function callLocal(path,body=''){
+ if(!localHelper)throw Error('请使用 Windows 本机识别版，或直接粘贴提取出的文字。')
+ const r=await fetch(path,{method:'POST',headers:{'X-Trip':'local'},body,signal:AbortSignal.timeout(28000)})
+ const d=await r.json();if(d.error)throw Error(d.error);return d
+}
+TogetherMap.configReady.then(d=>{searchOK=d.search;txt('ocrHelp','图片只在本机识别。首次加载约 21 MB，网络较慢可直接粘贴文字。');if(d.search){txt('findLabel','高德搜索 · 每次点击查询一次');txt('scope','点击查找会把城市和关键词交给高德，最多显示 5 个结果。')}}).catch(()=>{})
+const referencePoints={
+ '西安｜西安博物院':['108.941673,34.238589','西安博物院'],
+ '西安｜西安博物院北门':['108.942335,34.240839','西安博物院北门'],
+ '西安｜大雁塔':['108.964176,34.218229','大雁塔'],
+ '西安｜西安钟楼':['108.947030,34.259430','西安钟楼'],
+ '广州｜广州东站':['113.324964,23.150588','广州东站'],
+ '广州｜东山口':['113.296354,23.124401','东山口地铁站'],
+ '广州｜江南西':['113.273918,23.097214','江南西地铁站'],
+ '广州｜二沙岛':['113.312744,23.108691','二沙岛体育公园'],
+ '广州｜广东省博物馆':['113.326369,23.114763','广东省博物馆'],
+ '广州｜越秀公园':['113.265561,23.140096','越秀公园'],
+ '无锡｜南长街':['120.309703,31.563447','南长街'],
+ '无锡｜惠山古镇':['120.277689,31.581157','惠山古镇地铁站'],
+ '苏州｜拙政园':['120.629211,31.324194','拙政园'],
+ '苏州｜平江路':['120.634876,31.309900','平江路游客咨询服务点']
+}
+const landmarkAliases={'西安｜钟楼':'西安｜西安钟楼','西安｜西安博物馆':'西安｜西安博物院'}
+const centers={西安:'108.947030,34.259430',广州:'113.264385,23.129112',苏州:'120.585315,31.298886',无锡:'120.311910,31.491169',上海:'121.473701,31.230416',深圳:'114.057868,22.543099',杭州:'120.155070,30.274084',北京:'116.407396,39.904200'}
+let pendingAddresses=new Map(),pendingPoints=new Map()
+$('demoCsv').onclick=()=>{const data=['名称,城市,经度,纬度',...Object.entries(referencePoints).filter(([k])=>k.includes('苏州｜')||k.includes('无锡｜')).map(([k,[xy,label]])=>label+','+k.split('｜')[0]+','+xy)];const url=URL.createObjectURL(new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=node('a','');a.href=url;a.download='TogetherGo-Places.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+function point(input){
+ const a=String(input??'').trim().split(/[,，\s]+/)
+ if(a.length!==2||a.some(v=>!/^\d+(\.\d+)?$/.test(v)))return ''
+ const [x,y]=a.map(Number)
+ return x>=73&&x<=136&&y>=3&&y<=54?x.toFixed(6)+','+y.toFixed(6):''
+}
+function linkedPoints(raw){
+ const m=new Map()
+ for(const url of raw.match(/https:\/\/[a-z0-9.-]+\.amap\.com\/[^\s，。；、【】]+/gi)||[]){
+  try{
+   const u=new URL(url)
+   if(!/(^|\.)amap\.com$/i.test(u.hostname))continue
+   const q=u.searchParams,city=cityName(q.get('city')||'')
+   for(const entry of (q.get('markers')||q.get('position')||q.get('location')||'').split('|')){
+    const [x,y,...tail]=entry.split(','),n=(tail.join(',')||q.get('name')||q.get('poiname')||'').trim(),p=point([x,y])
+    if(n&&n.length<=70&&!/[｜|\r\n]/.test(n)&&p)m.set((/^[\u3400-\u9fff]{2,12}$/.test(city)&&city!=='全国'?city+'｜':'')+n,p)
+   }
+  }catch{}
+ }
+ return m
+}
+function rememberPoint(name,city,xy){
+ if(point(xy))pendingPoints.set((city||'')+'｜'+name,point(xy))
+}
+function commitPoints(){
+ const kept={}
+ for(const p of room.people)for(const key of p.places){
+  const exact=pendingPoints.get(key),loose=pendingPoints.get('｜'+placeName(key))
+  const v=point(exact||loose||room.coordinates?.[key])
+  if(v)kept[key]=v
+ }
+ if(room.mode==='local'&&room.cities.length===1)for(const p of room.people){
+  const origin=room.cities[0]+'｜'+p.origin
+  if(p.origin&&point(pendingPoints.get(origin)||room.coordinates?.[origin]))kept[origin]=point(pendingPoints.get(origin)||room.coordinates[origin])
+ }
+ room.coordinates=kept
+ const addresses={}
+ for(const p of room.people)for(const key of p.places){
+  const address=pendingAddresses.get(key)||pendingAddresses.get('｜'+placeName(key))||room.addresses?.[key]
+  if(address)addresses[key]=address
+ }
+ room.addresses=addresses
+}
+function getPin(key){
+ const value=point(room.coordinates?.[key])
+ return value?[value,placeName(key)]:referencePoints[key]||referencePoints[landmarkAliases[key]]||null
+}
+function packed(pin){return pin[0]+','+pin[1].replace(/[,;|]/g,' ')}
+function amap(path,params){
+ return (path.startsWith('ssr/')?'https://www.amap.com/':'https://uri.amap.com/')+path+'?'+new URLSearchParams({...params,src:'TogetherGo'})
+}
+function external(label,url){
+ const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+}
+function inMap(host,src,title){
+ const frame=node('iframe','')
+ frame.title=title;frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true
+ frame.src=src;frame.className='amapFrame'
+ host.replaceChildren(frame,node('small','地图由高德提供。如遇白屏或加载受限，请点「在高德打开」。'))
+}
+function searchUrl(city,keyword){return amap('search',{city,keyword,view:'map',callnative:'0'})}
+function sampleResults(city,word){
+ return Object.entries(samples).flatMap(([c,list])=>list.filter(n=>(!city||c===city)&&n.includes(word)).map(name=>({name,city:c}))).slice(0,6)
+}
+function addHit(p,box){
+ const b=node('button','＋ '+p.name+' · '+p.city+(p.address?' · '+p.address:''))
+ b.onclick=()=>{
+  const before=namesIn().length
+  addLine(p.name,p.city)
+  if(namesIn().length>before||namesIn().some((v,i)=>{const q=resolvePlace(v,i);return q.name===p.name&&q.city===p.city})){
+   rememberPoint(p.name,p.city,p.location)
+   if(p.address)pendingAddresses.set(p.city+'｜'+p.name,p.address)
+   b.disabled=true;b.textContent='✓ 已在清单 · '+p.name
+  }else warn('清单已满','每人最多添加 30 个地点。','search')
+ }
+ box.append(b)
+ if(mode==='local'&&point(p.location)){
+  const origin=node('button','设为出发地 · '+p.name);origin.className='quiet'
+  origin.onclick=()=>{
+   if(room.cities.length===1&&p.city!==room.cities[0])return warn('城市不同','请在本次同城范围内选择出发地。','search')
+   $('origin').value=p.name.slice(0,36);rememberPoint($('origin').value,p.city,p.location)
+   origin.disabled=true;origin.textContent='已设为出发地 · '+p.name
+  };box.append(origin)
+ }
+}
+function clearSearch(){$('results').replaceChildren();$('find').disabled=false;searchTicket++}
+let searchTicket=0
+$('searchWord').oninput=$('searchCity').oninput=clearSearch
+$('searchWord').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('find').click()}}
+$('find').onclick=async()=>{
+ const ver=formVersion,city=cityName($('searchCity').value),word=$('searchWord').value.trim(),box=$('results')
+ clearSearch();const id=searchTicket
+ if(!word||/[|｜\r\n]/.test(word))return warn('请填写地点名','请输入有效的景点、地标或门店名称。','search')
+ const matches=sampleResults(city,word)
+ const chosenCity=city||citiesKnown().find(c=>word.startsWith(c+'市')||word.startsWith(c+' '))||business(word)?.city||([...new Set(matches.map(x=>x.city))].length===1?matches[0].city:'')
+ if(searchOK&&chosenCity&&word.length>=2){
+  $('find').disabled=true;txt('results','正在向高德查询…')
+  try{
+   const data=await TogetherMap.post('/places',{city:chosenCity,keyword:word})
+   if(ver!==formVersion||id!==searchTicket)return
+   box.replaceChildren()
+   if(data.pois.length){box.append(node('small','高德地点 · 请核对门店地址'));data.pois.forEach(p=>addHit(p,box));return}
+   warn('高德没有找到匹配地点','请核对关键词或切换城市。','search')
+  }catch(e){if(ver!==formVersion||id!==searchTicket)return;box.replaceChildren();box.append(node('small','高德搜索暂不可用，可打开地图核对。'))}
+  finally{if(id===searchTicket)$('find').disabled=false}
+ }
+ if(matches.length){
+  box.append(node('small','本机匹配 · 点击加入清单'))
+  matches.forEach(p=>addHit(p,box))
+ }
+ const link=external('在高德打开',searchUrl(chosenCity,word))
+ const bar=node('div','');bar.className='mapActions';bar.append(link)
+ const center=centers[chosenCity]
+ if(center){
+  const b=node('button','查看高德搜索地图')
+  const target=node('div','')
+  b.onclick=()=>{
+   const [lng,lat]=center.split(',')
+   if(target.childElementCount){target.replaceChildren();b.textContent='查看高德搜索地图';return}
+   inMap(target,amap('ssr/embed/search',{keyword:word,lng,lat,city:chosenCity,platform:'pc'}),'高德搜索 · '+word)
+   b.textContent='收起高德地图'
+  }
+  bar.prepend(b);box.append(bar,target)
+ }else box.append(bar)
+ if(!matches.length){
+  box.append(node('small','本机没有匹配项。可打开高德核对后添加，或粘贴含坐标的分享链接。'))
+  if(chosenCity)addHit({name:word,city:chosenCity},box)
+  else{
+   const b=node('button','添加「'+word+'」并核对城市')
+   b.onclick=()=>{addLine(word,'');$('lookup').open=false;jump($('raw'))};box.append(b)
+  }
+  if(searchOK&&!chosenCity){box.prepend(node('small','暂未判断出城市。补充城市后可精确搜索高德地点。'));jump($('searchCity'))}
+  if(!searchOK)warn('本机没有匹配项','可打开高德查找「'+word+'」，或返回清单手动添加。','lookup')
+ }
+}
+function routeLinks(a,b,how,via=[]){
+ const base={from:packed(a),to:packed(b)}
+ const embedded={...base,platform:'pc',type:how}
+ if(how==='car'&&via.length)embedded.via=via.map(packed).join(';')
+ const open={...base,mode:how,callnative:'0'}
+ if(how==='car'&&via.length===1)open.via=packed(via[0])
+ return {src:amap('ssr/embed/dir',embedded),href:via.length>1?amap('ssr/embed/dir',embedded):amap('navigation',open)}
+}
+let mapsOn=false, currentLeg=null
+const transitCodes={自驾:'car',打车:'car',地铁:'bus',公交:'bus',骑行:'ride',步行:'walk'}
+function showFullJourney(keys,parts){
+ const dlg=node('dialog','')
+ dlg.className='journeyMap'
+ dlg.setAttribute('aria-labelledby','journeyTitle')
+ const put=(parent,tag,cls,txt='')=>{const el=node(tag,txt);el.className=cls;parent.append(el);return el}
+ const header=put(dlg,'div','journeyHead')
+ const title=put(header,'h2','','全程路线');title.id='journeyTitle'
+ put(header,'span','journeyCount','驾车 · '+keys.length+' 站')
+ const close=put(header,'button','quiet','关闭')
+ close.onclick=()=>dlg.close()
+ const body=put(dlg,'div','journeyBody')
+ const rail=put(body,'div','journeyRail')
+ put(rail,'h3','','途经 '+(keys.length-2)+' 站')
+ const list=put(rail,'ol','journeyList')
+ const rows=keys.map((key,i)=>{
+  const last=i===keys.length-1
+  const row=put(list,'li',last?'destination':i?'waypoint':'departure')
+  put(row,'span','journeyBadge',i===0?'起点':last?'终点':'途经 '+i)
+  const names=put(row,'span','journeyName')
+  const pin=getPin(key),name=placeName(key)
+  put(names,'strong','',name)
+  if(pin[1]!==name)put(names,'small','','高德定位 · '+pin[1])
+  return row
+ })
+ const panel=put(body,'div','journeyPanel')
+ const canvas=put(panel,'div','journeyViewport')
+ const frame=put(canvas,'iframe','journeyFrame')
+ frame.title='高德地图 · 全程驾车路线'
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.allowFullscreen=true
+ const resultLine=put(panel,'div','planBackup');resultLine.hidden=true;resultLine.role='status'
+ const footer=put(panel,'div','journeyFoot')
+ const jump=external('打开高德原页 ↗',parts[0].url)
+ const select=parts.length>1?put(footer,'select','journeyPart'):null
+ if(select){
+  select.setAttribute('aria-label','选择地图显示的路段')
+  parts.forEach(({first,last},i)=>select.add(new Option('第 '+(first+1)+'–'+(last+1)+' 站',i)))
+  select.onchange=()=>display(+select.value)
+ }else put(footer,'small','',TogetherMap.active?'按行程顺序 · 含途经点':'地图摘要可能只显示起终点')
+ footer.append(jump)
+ function display(i){
+  const {first,last,url}=parts[i]
+  jump.href=url
+  const embedded=new URL(url)
+  if(canvas.clientWidth<640)embedded.searchParams.set('zoom','11')
+  const draw=++drawId;resultLine.hidden=true
+  const fallback=()=>{if(draw!==drawId||!dlg.open)return;frame.hidden=false;frame.src=embedded.href}
+  frame.hidden=true
+  if(TogetherMap.active){
+   const stops=keys.slice(first,last+1).map(k=>({xy:getPin(k)[0],name:placeName(k)}))
+   TogetherMap.show(canvas,stops,'car',cityOf(keys[first]),embedded.searchParams.get('policy')||'',(kind,text)=>{
+    if(draw!==drawId)return
+    if(kind==='summary'){resultLine.textContent=text+' · 备用地图可能显示不同方案';resultLine.hidden=false}
+    if(kind==='error'&&resultLine.hidden){resultLine.textContent='当前使用备用地图，请按站点清单核对途经点';resultLine.hidden=false}
+   }).then(ok=>{if(!ok)fallback()})
+  }else fallback()
+  if(select){
+   rows.forEach((row,j)=>row.classList.toggle('outside',j<first||j>last))
+   rail.scrollTop=i?rows[first].offsetTop-rows[0].offsetTop:0
+  }
+ }
+ let resizeTimer,drawId=0
+ function sizeMap(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  const scale=Math.min(1,w/500)
+  frame.style.width=Math.ceil(w/scale)+'px'
+  frame.style.height=Math.ceil(h/scale)+'px'
+  frame.style.transform='scale('+scale+')'
+ }
+ const observer=new ResizeObserver(()=>{
+  const before=frame.style.width
+  sizeMap()
+  if(!frame.hidden&&before!==frame.style.width){
+   clearTimeout(resizeTimer)
+   resizeTimer=setTimeout(()=>{if(dlg.open)display(select?+select.value:0)},250)
+  }
+ })
+ dlg.onclose=()=>{TogetherMap.release(canvas);clearTimeout(resizeTimer);observer.disconnect();dlg.remove()}
+ document.body.append(dlg)
+ dlg.showModal()
+ sizeMap();observer.observe(canvas)
+ display(0)
+}
+
+function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
+ if(!stops.length)return
+ const inline=!!notify
+ const root=node('div','');root.className=inline?'atlas':'atlas confirmedMap'
+ const add=(tag,text,cls,parent=root)=>{const e=node(tag,text);e.className=cls;parent.append(e);return e}
+ if(!inline)add('h2',dayLabel+'出行路线','')
+ const legs=stops.slice(1).map((end,i)=>({start:stops[i],end,index:i,label:placeName(stops[i])+' → '+placeName(end)}))
+ const people=mode==='local'?room.people.filter(p=>p.origin.trim()):[]
+ const pairs=legs.slice()
+ if(!legs.length)pairs.push({start:stops[0],index:0,label:placeName(stops[0])+' · 地点'})
+ for(const p of people)pairs.push({start:stops[0].split('｜')[0]+'｜'+p.origin,end:stops[0],index:0,label:p.name+' · '+p.origin+' → '+placeName(stops[0]),person:p})
+ if(stops.length>=3&&stops.length<=10)pairs.push({start:stops[0],end:stops.at(-1),via:stops.slice(1,-1),index:0,label:'全程自驾 · '+stops.length+' 站'})
+ const signature=JSON.stringify([draftId,stops,people.map(p=>[p.id,p.origin,p.modes])])
+ const retain=currentLeg?.signature===signature&&currentLeg.focus===focus
+ let item=retain?pairs[currentLeg.pos]:null
+ if(!item)item=pairs[Math.min(focus,Math.max(0,legs.length-1))]
+ const overview=add('div','','routeSummary')
+ const strip=add('div','','atlasStops',overview)
+ const whole=add('div','','fullJump',overview)
+ const chips=stops.map((key,i)=>{
+  if(i)add('span','→','between',strip)
+  const b=add('button','','station',strip)
+  add('span',i+1,'num',b);add('span',placeName(key),'stationName',b)
+  b.title=placeName(key)
+  b.onclick=()=>choose(pairs[Math.min(i,Math.max(0,legs.length-1))],i)
+  return b
+ })
+ const controls=add('div','','atlasTools')
+ const pick=add('select','','legPick',controls)
+ pick.setAttribute('aria-label','选择游玩路段或同行人到集合点的路线')
+ for(const [label,list] of [['一起游玩',pairs.filter(p=>!p.person)],['前往集合点',pairs.filter(p=>p.person)]]){
+  if(!list.length)continue
+  const group=node('optgroup','');group.label=label;pick.append(group)
+  for(const p of list)group.append(new Option(p.label,String(pairs.indexOf(p))))
+ }
+ pick.value=String(pairs.indexOf(item))
+ const modes=add('div','','travelModes',controls)
+ const buttons={}
+ for(const [code,name] of [['walk','步行'],['bus','公交'],['car','驾车'],['ride','骑行']]){
+  const b=buttons[code]=add('button',name,'transport',modes)
+  b.onclick=()=>{how=code;if(!item.person){room.travelMode=code;saveTrip()}policy='';mapsOn=true;paint()}
+ }
+ const strategy=add('select','','strategy',controls)
+ strategy.setAttribute('aria-label','路线偏好')
+ strategy.onchange=()=>{policy=strategy.value;mapsOn=true;paint()}
+ const commute=people.length>1?add('div','','commute'):null
+ const peopleBtns=new Map()
+ if(commute){
+  add('small','去集合点','',commute)
+  for(const p of pairs.filter(p=>p.person)){
+   const b=add('button',p.person.name+' · '+(p.person.modes[0]||'步行'),'',commute)
+   b.type='button';b.onclick=()=>choose(p);peopleBtns.set(p,b)
+  }
+ }
+ const view=add('div','','atlasView')
+ const meta=add('div','','atlasMeta')
+ const locate=add('div','','locate')
+ const fit=()=>{const el=chips[focus];if(!el||!strip.isConnected)return
+  const a=el.getBoundingClientRect(),b=strip.getBoundingClientRect()
+  if(a.left<b.left||a.right>b.right)strip.scrollLeft+=a.left-b.left-(b.width-a.width)/2
+ }
+ function initial(p){return p.via?'car':p.person?transitCodes[p.person.modes[0]]||'walk':(room.travelMode||'walk')}
+ let how=retain?currentLeg.how:initial(item),policy=retain?currentLeg.policy:''
+ function choose(next,i=next.index){
+  item=next;focus=i;how=initial(item);policy='';mapsOn=true
+  if(inline)notify(focus)
+  else{
+   selected=routeDays.flat().indexOf(stops[i])
+   currentLeg={signature,focus,pos:pairs.indexOf(item),how,policy}
+   finish();saveTrip();return
+  }
+  paint()
+ }
+ pick.onchange=()=>choose(pairs[+pick.value])
+function jumps(){
+  whole.replaceChildren();hop.replaceChildren()
+  whole.hidden=stops.length<2
+  const firstMissing=stops.findIndex(k=>!getPin(k))
+  function locateStation(target,i,label){
+   const b=add('button',label,'mapJump needPin',target)
+   b.title='先定位「'+placeName(stops[i])+'」'
+   b.onclick=()=>{
+    choose(legs[Math.min(i,legs.length-1)],i)
+    requestAnimationFrame(()=>host.querySelector('.locate:not([hidden])')?.scrollIntoView({block:'nearest'}))
+   }
+  }
+  const travel=item.person||item.via?room.travelMode||'walk':how
+  function link(target,keys,method,rule,label){
+   const pins=keys.map(getPin)
+   const links=routeLinks(pins[0],pins.at(-1),method,pins.slice(1,-1))
+   const url=new URL(rule||keys.length>2?links.src:links.href)
+   if(rule)url.searchParams.set('policy',rule)
+   const a=external(label+' ↗',url.href)
+   a.className='mapJump'
+   const title=keys.map(placeName).join(' → ')
+   a.title=title
+   a.setAttribute('aria-label',label+'，'+title)
+   target.append(a)
+  }
+  if(stops.length>1){
+   const type=stops.length>2?'car':travel
+   const rule=(!item.person&&type===how)?policy:''
+   if(firstMissing>=0){
+    locateStation(whole,firstMissing,'全程 · 补定位')
+   }else if(stops.length===2){
+    link(whole,stops,type,rule,'高德查看全程')
+   }else{
+    const parts=[]
+    for(let first=0;first<stops.length-1;first+=9){
+     const pins=stops.slice(first,first+10).map(getPin)
+     const url=new URL(routeLinks(pins[0],pins.at(-1),'car',pins.slice(1,-1)).src)
+     if(rule)url.searchParams.set('policy',rule)
+     parts.push({first,last:first+pins.length-1,url:url.href})
+    }
+    const a=external('高德查看全程 ↗',parts[0].url)
+    a.className='mapJump';a.title='途经 '+stops.slice(1,-1).map(placeName).join('、')
+    a.setAttribute('aria-haspopup','dialog')
+    a.setAttribute('aria-label','高德查看全程，'+a.title)
+    a.onclick=e=>{e.preventDefault();showFullJourney(stops,parts)}
+    whole.append(a)
+   }
+  }
+  if(focus<stops.length-1){
+   const next=focus+1
+   const missing=!getPin(stops[focus])?focus:!getPin(stops[next])?next:-1
+   if(missing>=0)locateStation(hop,missing,'本段 · 补定位')
+   else link(hop,stops.slice(focus,next+1),travel,item.person||item.via?'':policy,'高德到第 '+(inline?next+1:routeDays.flat().indexOf(stops[next])+1)+' 站')
+  }
+  hop.hidden=!hop.childElementCount
+ }
+
+ function paint(edit=false,missingIndex=0){
+  jumps()
+  for(const [p,b] of peopleBtns){b.setAttribute('aria-pressed',String(item===p));if(p===item)b.textContent=p.person.name+' · '+({walk:'步行',ride:'骑行',bus:'公交',car:'驾车'}[how])}
+  const {start,end,via=[],person}=item
+  const keys=end?[start,...via,end]:[start],pins=keys.map(getPin)
+  const missing=[...new Set(keys.filter((key,i)=>!pins[i]))]
+  pick.value=String(pairs.indexOf(item))
+  currentLeg={signature,focus,pos:+pick.value,how,policy}
+  chips.forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(i===focus))
+   b.classList.toggle('included',!!item.via||(!person&&i>=item.index&&i<=item.index+1))
+  })
+  requestAnimationFrame(fit)
+  pick.hidden=pairs.length<2
+  const active=end&&!missing.length&&!edit
+  modes.hidden=!active||!!item.via
+  for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(k===how))
+  strategy.hidden=!active||!['car','bus'].includes(how)
+  strategy.replaceChildren()
+  for(const [v,n] of (how==='bus'?[['','推荐路线'],['2','少换乘'],['3','少步行'],['5','不坐地铁']]:[['','推荐路线'],['2','躲避拥堵'],['3','不走高速'],['4','避免收费']]))strategy.add(new Option(n,v))
+  strategy.value=policy
+  controls.hidden=pick.hidden&&modes.hidden&&strategy.hidden
+  root.querySelector('.pointNotice')?.remove()
+  TogetherMap.release(view);view.replaceChildren();meta.replaceChildren();locate.replaceChildren();locate.hidden=true
+  if(!mapsOn){
+   const b=add('button',end&&!missing.length?'在这里查看高德路线':'在这里查看高德地图','primary',view)
+   b.onclick=()=>{mapsOn=true;paint()}
+   add('small','开启后，切换路段时会将所选点位或搜索词发送给高德。','',view)
+   return
+  }
+  const single=missing[missingIndex]||keys[0]
+  const city=single.split('｜')[0],word=placeName(single)
+  let src,href,note
+  if(missing.length||!end){
+   const pin=getPin(single)
+   const [lng,lat]=(pin?.[0]||centers[city]||'').split(',')
+   const params={keyword:word,city,platform:'pc'}
+   if(lng&&lat)Object.assign(params,{lng,lat})
+   src=amap('ssr/embed/search',params)
+   href=searchUrl(city,word)
+   note='高德搜索 · '+word+'（请核对分店）'
+   if(pin){
+    src=amap('ssr/embed/place',{lng,lat,name:pin[1],platform:'pc'})
+    href=amap('marker',{markers:packed(pin),callnative:'0'});note=pin[1]
+   }
+  }else{
+   const links=routeLinks(pins[0],pins.at(-1),how,pins.slice(1,-1))
+   const u=new URL(links.src);if(policy)u.searchParams.set('policy',policy)
+   src=u.href;href=policy?src:links.href;note=pins.map(p=>p[1]).join(' → ')
+  }
+  if(!edit){
+   const frame=add('iframe','','amapFrame',view)
+   frame.title=(missing.length?'高德搜索 · ':'高德地图 · ')+item.label
+   frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true
+   if(TogetherMap.active&&end&&!missing.length){
+    frame.hidden=true
+    const items=keys.map((key,i)=>({xy:pins[i][0],name:placeName(key)}))
+    const activeItem=item,method=how;let error='',summary=''
+    TogetherMap.show(view,items,how,city,policy,(k,v)=>{if(k==='error')error=v;if(k==='summary')summary=v;if(k==='estimate'&&peopleBtns.has(activeItem))peopleBtns.get(activeItem).textContent=activeItem.person.name+' · '+({walk:'步行',ride:'骑行',bus:'公交',car:'驾车'}[method])+' '+v}).then(ok=>{
+     if(ok||!frame.isConnected)return
+     frame.hidden=false;frame.src=src;if(summary)meta.prepend(node('strong',summary));add('small',summary?'备用地图可能显示不同方案':(error||'暂未获得路线')+' · 备用地图','liveFallback',meta);const again=add('button','重新加载','quiet',meta);again.onclick=()=>paint()
+    })
+   }else frame.src=src
+   const inferred=keys.filter(k=>landmarkAliases[k]&&!room.coordinates?.[k]&&!placeName(landmarkAliases[k]).endsWith(placeName(k)))
+   if(inferred.length){
+    const warning=add('div','','pointNotice',root)
+    view.before(warning)
+    const key=inferred[0],pin=getPin(key)
+    add('span','「'+placeName(key)+'」暂按'+pin[1]+'（友谊西路 72 号）预览。','',warning)
+    const accept=add('button','确认地点','quiet',warning)
+    accept.onclick=()=>{room.coordinates??={};room.coordinates[key]=pin[0];if(!finalized&&!room.manual){currentLeg=null;focusStop=0;if(mode==="local")variant=0;render();return}saveTrip();paint()}
+    const fix=add('button','更换','quiet',warning)
+    fix.onclick=()=>paint(true)
+   }
+   add('small',note,'atlasCaption',meta)
+   if(missing.length||!end)meta.append(external('高德看地点 ↗',href))
+   else if(person)meta.append(external('高德看集合路线 ↗',href))
+   if(!missing.length){
+    const change=add('button','调整位置','quiet',meta)
+    change.onclick=()=>paint(true)
+   }
+   const off=add('button','收起地图','quiet',meta)
+   off.onclick=()=>{mapsOn=false;paint()}
+  }
+  if(edit||missing.length){
+   locate.hidden=false
+   add('strong',edit?'调整位置':end?'还需定位 '+missing.length+' 处才能显示路线':'核对地点','',locate)
+   if(edit){const back=add('button','取消','quiet',locate);back.onclick=()=>paint()}
+   add('small','可匹配高德地点并核对分店，也可粘贴含坐标的高德链接或经纬度。','',locate)
+   const rows=edit?[...new Set(keys)]:missing
+   rows.forEach((key,i)=>{
+    const line=add('div','','pinLabel',locate)
+    if(rows.length>1&&!edit){
+     const lookup=add('button',placeName(key)+(key===single?' · 查看中':' · 查看地图'),'quiet',line)
+     lookup.onclick=()=>{paint(false,i);view.scrollIntoView({block:'nearest'})}
+    }else add('span',placeName(key),'',line)
+    if(TogetherMap.active){
+     const lookup=add('button','匹配高德地点','quiet',line),out=add('div','','matches',locate)
+     lookup.onclick=async()=>{
+      lookup.disabled=true;out.textContent='正在查询…'
+      try{
+       const {pois}=await TogetherMap.post('/places',{city:cityOf(key),keyword:placeName(key)})
+       out.replaceChildren()
+       if(!pois.length)out.textContent='未找到匹配地点，请手动核对。'
+       for(const hit of pois){
+        const b=add('button',hit.name+' · '+hit.address,'quiet',out)
+        b.onclick=()=>{if(!out.isConnected)return;room.coordinates??={};room.addresses??={};room.coordinates[key]=hit.location;room.addresses[key]=hit.name+' · '+hit.address;currentLeg=null;render()}
+       }
+      }catch{out.textContent='匹配未完成，请打开高德查找。'}finally{lookup.disabled=false}
+     }
+    }
+    line.append(mapLink(key,'高德查找 ↗'))
+    if(room.addresses?.[key])add('small',room.addresses[key],'',locate)
+    const row=add('div','','pinRow',locate)
+    const input=add('input','','',row);input.placeholder='高德位置链接或经度,纬度';input.maxLength=1400;input.setAttribute('aria-label',placeName(key)+' 坐标')
+    if(edit)input.value=getPin(key)?.[0]||''
+    const ok=add('button','绑定','primary',row),err=add('small','','',locate);err.role='status'
+    ok.onclick=()=>{
+     const found=[...linkedPoints(input.value.trim())]
+     const xy=point(input.value.trim())||(found.length===1?found[0][1]:'')
+     if(!xy){err.textContent='请填入一个高德标记链接或经度、纬度。';return}
+     if(found.length&&ok.dataset.confirm!==input.value){ok.dataset.confirm=input.value;err.textContent='确认用「'+found[0][0]+'」定位「'+placeName(key)+'」？';ok.textContent='确认';return}
+     room.coordinates??={};room.coordinates[key]=xy;if(!finalized&&!room.manual){currentLeg=null;focusStop=0;if(mode==="local")variant=0;render();return}saveTrip();paint()
+    }
+   })
+  }
+ }
+ host.append(root);paint()
+}
+
+// Read exported lists locally. No third-party scripts, uploads, formulas or external resources.
+function csvRows(s){
+ const sep=s.split(/\r?\n/)[0].includes('\t')?'\t':','
+ const rows=[];let row=[],field='',quote=false
+ for(let i=0;i<=s.length;i++){
+  const c=s[i]??'\n'
+  if(c==='"'){
+   if(quote&&s[i+1]==='"'){field+='"';i++}else quote=!quote
+  }else if(!quote&&(c===sep||c==='\n')){
+   row.push(field.trim());field=''
+   if(row.length>256)throw Error('列数过多，请只保留地点、城市和坐标列。')
+   if(c==='\n'){rows.push(row);row=[];if(rows.length>5002)throw Error('请分成每份 5000 行以内的表格。')}
+  }else field+=c
+ }
+ if(quote)throw Error('请检查 CSV 的引号，或另存为 XLSX。')
+ return rows
+}
+async function xlsxRows(buf){
+ const bytes=new Uint8Array(buf),dv=new DataView(buf),u16=p=>dv.getUint16(p,true),u32=p=>dv.getUint32(p,true),dec=new TextDecoder()
+ let end=bytes.length-22
+ while(end>=Math.max(0,bytes.length-65557)&&u32(end)!==0x06054b50)end--
+ if(end<0||u32(end)!==0x06054b50||u16(end+10)>1000)throw Error('不是可读取的 XLSX 文件。')
+ const files=new Map()
+ for(let i=0,p=u32(end+16);i<u16(end+10);i++){
+  if(u32(p)!==0x02014b50)throw Error('表格目录损坏。')
+  const filename=dec.decode(bytes.subarray(p+46,p+46+u16(p+28)))
+  if(/^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/.test(filename))files.set(filename,{at:u32(p+42),size:u32(p+20),method:u16(p+10)})
+  p+=46+u16(p+28)+u16(p+30)+u16(p+32)
+ }
+ let left=10*1024*1024
+ async function xml(file){
+  const {at,size,method}=files.get(file)
+  if(u32(at)!==0x04034b50||![0,8].includes(method)||u16(at+6)&1)throw Error('请使用未加密的标准 Excel 文件。')
+  const start=at+30+u16(at+26)+u16(at+28)
+  let stream=new Blob([bytes.subarray(start,start+size)]).stream()
+  if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+  const reader=stream.getReader(),chunks=[]
+  while(true){
+   const {value,done}=await reader.read()
+   if(done)break
+   if((left-=value.length)<0){reader.cancel();throw Error('表格解压后过大，请只保留地点列。')}
+   chunks.push(value)
+  }
+  const raw=await new Blob(chunks).text()
+  if(/<!DOCTYPE|<!ENTITY/i.test(raw))throw Error('不支持这种表格结构。')
+  const doc=new DOMParser().parseFromString(raw,'application/xml')
+  if(doc.querySelector('parsererror'))throw Error('无法读取表格内容。')
+  return doc
+ }
+ const nodes=(el,k)=>Array.from(el.getElementsByTagNameNS('*',k))
+ const textOf=el=>nodes(el,'t').map(t=>t.textContent).join('')
+ const strings=files.has('xl/sharedStrings.xml')?nodes(await xml('xl/sharedStrings.xml'),'si').map(textOf):[]
+ const pages=[...files.keys()].filter(n=>n.includes('worksheets')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+ const result=[]
+ for(const page of pages.slice(0,10)){
+  const rows=[]
+  for(const row of nodes(await xml(page),'row')){
+   if(rows.length>=5001)throw Error('表格行数太多，请先筛选。')
+   let r=[]
+   for(const c of nodes(row,'c')){
+    if(nodes(c,'f').length)continue
+    const col=(c.getAttribute('r')||'').match(/^[A-Z]+/)?.[0]
+    const i=col?Array.from(col).reduce((v,ch)=>v*26+ch.charCodeAt(0)-64,0)-1:r.length
+    if(i>255)continue
+    const type=c.getAttribute('t'),v=nodes(c,'v')[0]?.textContent||''
+    r[i]=type==='s'?strings[Number(v)]||'':type==='inlineStr'?textOf(c):v
+   }
+   rows.push(r)
+  }
+  result.push(rows)
+ }
+ return result
+}
+function tableEntries(tables){
+ const found=new Map()
+ for(const rows of tables){
+  let head=-1,name=-1,city=-1,lng=-1,lat=-1,xy=-1
+  for(let i=0;i<Math.min(20,rows.length);i++){
+   const index=re=>rows[i].findIndex(v=>re.test(String(v||'').trim().replace(/[\s*＊]/g,'')))
+   name=index(/^(?:地点名称|地名|地点|名称|标记名称|标记名|点位名称|位置名称|收藏名称|标题|门店名称|店名|POI名称|景点名称|name|title)(?:[（(].*)?$/i)
+   if(name<0)continue
+   head=i;city=index(/^(城市|所在城市|市|城市名|地级市|city|cityname)$/i)
+   lng=index(/^(经度|longitude|lng|lon|高德经度)(?:[（(].*)?$/i)
+   lat=index(/^(纬度|latitude|lat|高德纬度)(?:[（(].*)?$/i)
+   xy=index(/^(经纬度|位置坐标|坐标|location|高德坐标)(?:[（(].*)?$/i)
+   break
+  }
+  if(head<0)continue
+  for(const row of rows.slice(head+1)){
+   const n=String(row[name]||'').trim(),c=cityName(String(row[city]||''))
+   if(!n||n.length>70||c.length>14||/[\r\n|｜]|https?:\/\/|^[=+@]/i.test(n+c))continue
+   const line=c?c+'｜'+n:n
+   const pair=point(row[xy])||point([row[lng],row[lat]])
+   if(!found.has(line)||pair)found.set(line,pair)
+  }
+ }
+ return found
+}
+$('tableFile').onchange=async()=>{
+ const file=$('tableFile').files[0];$('tableFile').value=''
+ if(!file)return
+ const ticket=++epoch
+ try{
+  if(file.size>4*1024*1024||!/\.(xlsx|tsv|csv)$/i.test(file.name))throw Error('请使用 4 MB 内的 XLSX 或 UTF-8 CSV。')
+  txt('ocrNote','正在本机读取地点表格…')
+  const buf=await file.arrayBuffer()
+  const tables=/\.xlsx$/i.test(file.name)?await xlsxRows(buf):[csvRows(new TextDecoder('utf-8',{fatal:true}).decode(buf))]
+  if(ticket!==epoch||!$('form').open)return
+  const data=tableEntries(tables)
+  if(!data.size)throw Error('未找到地点列。请将第一行的地点列标题改为「名称」，也可复制地点名称直接粘贴。')
+  clearImport()
+  const lines=Array.from(data.keys()).slice(0,500)
+  $('photoText').value=lines.slice(0,30).join('\n').slice(0,16000)
+  parsePhoto(false,lines,data)
+  txt('ocrNote','共读取 '+data.size+' 个地点。'+(data.size>500?'显示前 500 个，请先在表格中筛选。':'')+'每人最多加入 30 个地点，请核对所在城市和高德坐标。')
+ }catch(e){
+  if(ticket!==epoch||!$('form').open)return
+  const msg=/^[\u3400-\u9fff]/.test(e.message)?e.message:'请将文件另存为 UTF-8 CSV，或复制地点列粘贴。'
+  txt('ocrNote',msg);warn('未能导入表格',msg,'text')
+ }
+}
+
+let epoch=0,previewUrl='',review=[]
+function jump(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}
+function warn(title,message,type='photo'){
+ if(!$('form').open)return
+ txt('feedbackTitle',title);txt('feedbackMessage',message)
+ const photo=type==='photo',search=type==='search',cities=type==='cities'
+ txt('retry',type==='lookup'?'在高德查找':photo?'重新选图':search?'修改关键词':cities?'核对城市':'修改文字')
+ txt('manual',type==='lookup'?'返回核对':photo?'粘贴文字':'手动添加')
+ show('manual',!cities)
+ $('retry').onclick=()=>{
+  $('feedback').close()
+  if(type==='lookup'){window.open(searchUrl(cityName($('searchCity').value),$('searchWord').value.trim()),'_blank','noopener,noreferrer');return}
+  if(photo){$('ocrBox').open=true;$('photo').click()}
+  else jump(cities?$('matches').querySelector('.missing')||$('raw'):$(search?'searchWord':'photoText'))
+ }
+ $('manual').onclick=()=>{$('feedback').close();if(type==='lookup'){jump($('searchWord'));return}if(photo)$('ocrBox').open=true;jump($(photo?'photoText':'raw'))}
+ if(!$('feedback').open)$('feedback').showModal()
+}
+$('dismiss').onclick=()=>$('feedback').close()
+$('faves').onclick=()=>{$('ocrBox').open=true;$('lookup').open=false;jump($('tableFile'))}
+function resetReview(){
+ review=[];$('photoLines').replaceChildren();show('chooseBar',false);show('append',false);txt('ocrNote','')
+}
+function releasePicture(){
+ if(stopRead)stopRead()
+ epoch++
+ if(previewUrl)URL.revokeObjectURL(previewUrl)
+ previewUrl='';$('thumb').removeAttribute('src');show('proof',false);$('photo').value=''
+}
+function clearImport(){
+ releasePicture();resetReview();$('photoText').value=''
+}
+$('form').addEventListener('close',()=>{if(!$('form').open){formVersion++;clearImport()}})
+$('clearSource').onclick=clearImport
+$('removePhoto').onclick=clearImport
+$('photoText').oninput=()=>{epoch++;resetReview();if(previewUrl)txt('fileResult','已切换到文字编辑，请点「提取地点」')}
+function candidates(raw,auto=false){
+ const out=new Set(),known=Object.values(samples).flat()
+ function take(v){
+  const s=v.replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1').replace(/^(?:\d{1,2}[.、)）]\s*|[#●•\s️⃣📍\-])+/u,'').replace(/^(?:高德地图|分享地点|地点名称|地点|位置|我在|收藏夹)[：:\s]+/,'').replace(/[，,。|\s\-·]*(?:来自)?高德地图.*$/,'').trim()
+  if(s.length<2||s.length>75||!/[A-Za-z\u3400-\u9fff]/.test(s)||/(?:https?:|www\.|amap\.com|打开高德|复制链接|分享给|查看详情|点击链接|我在高德)/i.test(s))return
+  if(/^(?:全部|全部收藏|我的收藏夹?|收藏地点|收藏的地点|收藏夹?|关注|分享|点赞|评论|展开|首页|推荐|搜索|打卡|地图|已关注|返回|导航|取消|我的|附近|路线|编辑|高德地图|小红书|大众点评|打开|图片|截图|已收藏|收藏列表|新建收藏夹|去这里|距离.*|\d+(?:\.\d+)?\s*(?:km|m|米|公里|条评论|人收藏|个地点))$/i.test(s))return
+  const hits=known.filter(n=>s.includes(n))
+  if(s.includes('｜')||s.includes('|')){if(/^[^|｜]{1,14}[|｜][^|｜]+$/.test(s))out.add(s.replace('|','｜'));return}
+  if(hits.length&&!/(餐厅|饭店|咖啡|酒楼|茶馆|酒店|店|分店|公寓)/.test(s)){hits.forEach(n=>out.add(n));return}
+  if(!auto||/(公园|地铁站|车站|博物馆|美术馆|广场|故居|中心|机场|码头|景区|乐园|酒店|民宿|咖啡|餐厅|茶馆|酒楼|饭店|大厦|大桥|古镇|书店|大学|寺|庙|路|街|巷|园|湖|山|店|馆|塔|岛|湾|站|城|村|桥|坊|场|院|寺|区)(?:[（(].*[)）])?$/.test(s))out.add(s)
+ }
+ for(let line of raw.split(/\r?\n/)){
+  const urls=line.match(/https?:\/\/[^\s，。；、【】]+/gi)||[]
+  for(const u of urls){
+   try{
+    const link=new URL(u)
+    if(!/(^|\.)amap\.com$/i.test(link.hostname))continue
+    const get=k=>link.searchParams.get(k)||''
+    const name=get('name')||get('poiname')||get('keyword')||get('position').split(',').slice(2).join(',')
+    const city=cityName(get('city'))
+    if(name)take((/^[\u3400-\u9fff]{2,12}$/.test(city)&&city!=='全国'?city+'｜':'')+name)
+   }catch{}
+   line=line.replace(u,'')
+  }
+  const titles=[...line.matchAll(/【([^】]+)】/g)].map(m=>m[1]).filter(n=>!['高德地图','位置','收藏夹','地点'].includes(n))
+  if(titles.length)titles.forEach(take)
+  else line.replace(/【(高德地图|位置|收藏夹|地点)】/g,'').split(/[、；;→]/).forEach(take)
+ }
+ return [...out].slice(0,30)
+}
+function rankBranches(pois,name,address){
+ const norm=s=>String(s||'').normalize('NFKC').toUpperCase().replace(/[\s·•\-]/g,'')
+ const branch=s=>norm(s).match(/\(([^()]+?)店?\)$/)?.[1]||''
+ const want=branch(name),addr=norm(address)
+ const rank=hit=>{
+  const b=branch(hit.name),a=norm(hit.address)
+  if(want.length>=2&&b===want)return 3
+  if(b.length>=3&&addr.includes(b))return 2
+  if(want.length>=3&&a.includes(want))return 1
+  return 0
+ }
+ return pois.slice().sort((x,y)=>rank(y)-rank(x))
+}
+function drawReview(){
+ const selected=$('filterCity').value,visible=review.filter(item=>!selected||item.city===selected)
+ const target=$('photoLines');target.replaceChildren()
+ const refresh=()=>{
+  const count=visible.filter(item=>item.checked).length
+  $('allPlaces').checked=!!count&&count===visible.length;$('allPlaces').indeterminate=!!count&&count<visible.length
+  txt('append',count?'加入已选的 '+count+' 个地点':'请先勾选地点');$('append').disabled=!count
+ }
+ for(const item of visible){
+  const row=node('div','');row.className='ocrLine'
+  const tick=node('input','');tick.type='checkbox';tick.checked=item.checked;tick.setAttribute('aria-label','加入 '+item.line)
+  tick.onchange=()=>{item.checked=tick.checked;refresh()}
+  const t=node('input','');t.type='text';t.value=item.line;t.maxLength=75;t.setAttribute('aria-label','核对地点 '+item.line)
+  const city=node('small',item.city+(item.xy?' · 有坐标':''))
+  t.oninput=()=>{item.line=t.value.trim();item.xy='';item.city=resolvePlace(item.line,-1).city||'待核对';city.textContent=item.city}
+  row.append(tick,t,city);target.append(row)
+  if(item.address){
+   const box=node('div','');box.className='verifyAddr'
+   const addr=node('input','');addr.value=item.address;addr.maxLength=95;addr.setAttribute('aria-label','核对详细地址')
+   const link=external('在高德核对地址',searchUrl(item.city==='待核对'?'':item.city,addr.value))
+   const sync=()=>{item.address=addr.value.trim();link.href=searchUrl(item.city==='待核对'?'':item.city,item.address);link.hidden=!item.address}
+   addr.oninput=sync;t.addEventListener('input',sync)
+   box.append(node('small','详细地址 · 与店名一起保存，请核对楼层和铺号'),addr,link);target.append(box)
+   if(TogetherMap.active){
+    const find=node('button','匹配高德门店'),results=node('div','')
+    find.type='button';find.className='matchStore';results.role='status';results.className='storeHits';box.append(find,results)
+    let ticket=0
+    const reset=()=>{ticket++;results.replaceChildren();item.xy='';find.disabled=false;find.textContent='匹配高德门店';city.textContent=item.city}
+    t.addEventListener('input',reset);addr.addEventListener('input',reset)
+    find.onclick=async()=>{
+     const p=resolvePlace(item.line,-1)
+     if(!p.city){results.textContent='请在店名前加城市，如 深圳｜店名';return}
+     const id=++ticket;find.disabled=true;results.textContent='正在查询…'
+     try{
+      const keyword=p.name.split(/[·•（(]/)[0].trim()
+      const {pois}=await TogetherMap.post('/places',{city:p.city,keyword:(keyword.length>=2?keyword:p.name).slice(0,50)})
+      if(ticket!==id||!box.isConnected)return
+      results.textContent=pois.length?'请点选对应分店，保留截图地址':'未匹配到，请修改店名后再查。'
+      for(const hit of rankBranches(pois,p.name,item.address)){
+       const b=node('button',hit.name+' · '+hit.address);b.type='button'
+       b.onclick=()=>{item.xy=hit.location;item.checked=tick.checked=true;city.textContent=p.city+' · 已定位';results.textContent='已选 '+hit.name;find.textContent='更换门店';refresh()}
+       results.append(b)
+      }
+     }catch{if(ticket===id)results.textContent='暂时无法匹配，可先保存地址。'}finally{if(id===ticket)find.disabled=false}
+    }
+   }
+  }
+ }
+ $('allPlaces').onchange=()=>{visible.forEach(item=>item.checked=$('allPlaces').checked);drawReview()}
+ refresh()
+}
+$('filterCity').onchange=drawReview
+function parsePhoto(auto=false,tableLines=null,tablePins=null){
+ resetReview()
+ const raw=$('photoText').value
+ const store=tableLines?null:business(raw)
+ const pins=tablePins||linkedPoints(raw)
+ const lines=tableLines||[...new Set([...pins.keys(),...candidates(raw.split('\n').filter(l=>!linkedPoints(l).size).join('\n'),auto)])].slice(0,30)
+ review=store?[{line:(store.city?store.city+'｜':'')+store.name,city:store.city||resolvePlace(store.name,-1).city||'待核对',address:store.address,checked:false}]:lines.map(line=>({line,xy:pins.get(line),city:resolvePlace(line,-1).city||'待核对',checked:false}))
+ if(!review.length){
+  const msg=auto?'请保留完整店名及地址，裁掉海报后重试。也可以用手机相册提取文字，粘贴到输入框。':/https?:\/\//.test(raw)?'链接中没有可读取的地点名。请复制带名称的分享文字，或选择收藏夹列表截图。':'请粘贴清晰的地名，每行一个，例如「拙政园」。'
+  txt('ocrNote',msg);if(auto)txt('fileResult','已选图，未识别到地点')
+  warn(auto?'未识别到地点':'未提取到地点',msg,auto?'photo':'text');return
+ }
+ const menu=$('filterCity');menu.replaceChildren(new Option('全部城市',''))
+ for(const city of new Set(review.map(x=>x.city)))menu.add(new Option(city,city))
+ show('chooseBar',true);show('append',true);drawReview()
+ txt('ocrNote','找到 '+review.length+' 个候选地点。请核对后勾选，城市可在加入后修改。'+(review.length===30?' 本次仅显示前 30 个。':''))
+ if(store)txt('ocrNote','已提取门店信息。请先核对城市、店名和地址，再勾选加入。地址尚未定位。')
+ if(auto)txt('fileResult','找到 '+review.length+' 个候选地点，请核对')
+ $('ocrNote').scrollIntoView({block:'center'})
+}
+$('extract').onclick=()=>{epoch++;parsePhoto()}
+$('append').onclick=()=>{
+ let count=0,skipped=0
+ for(const item of review){
+  if(!item.checked||($('filterCity').value&&item.city!==$('filterCity').value))continue
+  const p=resolvePlace(item.line,-1)
+  if(!p.name||/https?:\/\//i.test(p.name)){skipped++;continue}
+  const before=namesIn().length;addLine(p.name,p.city);rememberPoint(p.name,p.city,item.xy)
+  if(item.address&&namesIn().length>before)pendingAddresses.set((p.city||'')+'｜'+p.name,item.address)
+  if(namesIn().length>before){item.checked=false;count++}else skipped++
+ }
+ const note=(count?'已加入 '+count+' 个地点，请核对城市。':'未新增地点。')+(skipped?' 已跳过重复、无效或超出 30 个上限的地点。':'')
+ txt('ocrNote',note);drawReview()
+ if(count){txt('sample',note);$('ocrBox').open=false;$('raw').scrollIntoView({block:'center'})}
+}
+
+
+let reader,stopRead
+function cropRows(image){
+ const scale=Math.min(1,1320/image.naturalWidth,3200/image.naturalHeight)
+ const canvas=document.createElement('canvas'),w=canvas.width=Math.round(image.naturalWidth*scale),h=canvas.height=Math.round(image.naturalHeight*scale)
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})
+ ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(image,0,0,w,h)
+ const data=ctx.getImageData(0,0,w,h).data
+ let dark=0
+ for(let i=0;i<data.length;i+=116)if(data[i+1]<118)dark++
+ if(dark>data.length/232){for(let j=0;j<data.length;j+=4)for(let k=0;k<3;k++)data[j+k]=255-data[j+k];ctx.filter='invert(1)';ctx.drawImage(canvas,0,0);ctx.filter='none'}
+ const mask=new Uint8Array(w*h),rows=new Uint16Array(h)
+ for(let i=0;i<w*h;i++){
+  const j=4*i
+  if((data[j]+2*data[j+1]+data[j+2])<645 && Math.max(data[j],data[j+1],data[j+2])-Math.min(data[j],data[j+1],data[j+2])<90){
+    mask[i]=1;rows[Math.floor(i/w)]++
+  }
+ }
+ function ranges(values,maxGap,min,max){
+  const out=[];let a=-1,b=-1
+  for(let i=0;i<values.length;i++){
+   if(values[i]<min||values[i]>max)continue
+   if(a<0||i-b>maxGap+1){if(a>=0)out.push([a,b]);a=i}
+   b=i
+  }
+  if(a>=0)out.push([a,b])
+  return out
+ }
+ const out=[],strip=document.createElement('canvas');strip.height=48
+ for(const [y,Y] of ranges(rows,Math.max(2,Math.round(w*.003)),2,w*.84)){
+  const height=Y-y+1
+  if(height<9||height>Math.max(95,w*.14))continue
+  const cols=new Uint16Array(w)
+  for(let j=y;j<=Y;j++)for(let x=0;x<w;x++)cols[x]+=mask[j*w+x]
+  for(const [x,X] of ranges(cols,Math.ceil(height*.94),1,height)){
+   if(X-x<height*.38)continue
+   let top=Y,bot=y
+   for(let j=y;j<=Y;j++)for(let k=x;k<=X;k++)if(mask[j*w+k]){top=Math.min(top,j);bot=Math.max(bot,j)}
+   const H=bot-top+1,W=X-x+1
+   if(H<8||W/H>44)continue
+   const sz=Math.min(1500,Math.round(38*W/H))
+   strip.width=Math.max(48,sz+12)
+   const g=strip.getContext('2d',{willReadFrequently:true})
+   g.fillStyle='white';g.fillRect(0,0,strip.width,48)
+   g.drawImage(canvas,x,top,W,H,6,5,sz,38)
+   out.push({w:strip.width,pixels:g.getImageData(0,0,strip.width,48).data})
+   if(out.length>=65)return out
+  }
+ }
+ return out
+}
+async function browserOCR(image,active){
+ const rows=cropRows(image)
+ if(!rows.length)return []
+ if(location.protocol==='file:')throw Error('file')
+ if(stopRead)stopRead()
+ if(!reader)reader=new Worker('./reader.js')
+ txt('fileResult','正在加载中文识别组件，首次约 21 MB…')
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>finish(null,'time'),110000)
+  function finish(lines,err){
+   clearTimeout(timer);stopRead=null
+   reader.onmessage=reader.onerror=null
+   if(err){reader.terminate();reader=null;reject(Error(err))}else resolve(lines)
+  }
+  stopRead=()=>finish(null,'aborted')
+  reader.onerror=()=>finish(null,'worker')
+  reader.onmessage=e=>{
+   if(!active())return stopRead()
+   if(e.data.error)return finish(null,e.data.error)
+   if(e.data.result)return finish(e.data.result)
+   txt('fileResult','本机识别中 · '+(e.data.n+1)+' / '+e.data.total)
+  }
+  reader.postMessage(rows,rows.map(r=>r.pixels.buffer))
+ })
+}
+
+function business(raw){
+ if(/https?:\/\//i.test(raw))return null
+ const rows=raw.slice(0,16000).split(/\r?\n/).map(s=>s.trim().replace(/\s+/g,'').replace(/[(【]/g,'（').replace(/[)】]/g,'）').replace(/[>＞〉›》❯〉→]+$/,'').replace(/^(?:地址|详细地址|门店地址|店名|商户名称)[：:]/,'')).filter(Boolean)
+ const noisy=/(销量榜|好评榜|收藏榜|排名|排行榜|团购|附近|营业|细则|代金券|买单|买券|套餐|优惠|满减|人均|写评价|发笔记|已收藏|详情|导航|步行\d|距地铁|服务\d|环境\d|口味\d|订单|评分|预订|外卖|[¥￥])/i
+ const names=[],addresses=[]
+ for(let i=0;i<rows.length;i++){
+  let s=rows[i]
+  if(noisy.test(s)||s.length>90||/[|｜]/.test(s))continue
+  if(s.includes('（')&&!s.includes('）')&&rows[i+1]?.length<=22&&!noisy.test(rows[i+1])&&/店|）/.test(rows[i+1]))s+=rows[++i]
+  s=s.replace(/(店）).+$/,'$1').replace(/[·•]+\s*$/,'')
+  if(s.length>2&&s.length<=70&&/[\u4e00-\u9fa5]/.test(s)&&/(?:店）?$|店[（(].+）$|火锅|小馆|烤肉|茶餐厅|咖啡|酒楼|海鲜|烘焙|餐厅|餐馆|饭店|茶楼|酒店|民宿|料理|面馆|烧烤|分馆）?$)/.test(s)&&!/(?:号楼|楼层|大道|路\d|街道|购物中心.区)/.test(s)){
+   names.push(s);continue
+  }
+  if(s.length>=6&&/(?:街道|大道|大街|公路|胡同|街|路|巷|弄|购物中心|商场|广场|园区|大厦|商业街|商业中心)/.test(s)&&/(?:[\u4e00-\u9fff]{2,}[区县市镇]|[0-9]|[一二三四五六七八九十]楼|负.层)/.test(s)){
+   for(let j=0;j<2&&i+1<rows.length&&/^(?:[A-Z]?\d{0,5}号(?:铺|店铺|商铺)?|[负B]?\d层[A-Z]?\d{0,5}号?|[A-Z]\d{1,5}|号[铺室])$/i.test(rows[i+1]);j++)s+=rows[++i]
+   addresses.push(s)
+  }
+ }
+ const branches=names.filter(s=>/（.+店）?$/.test(s))
+ const unique=[...new Set(branches.length===1&&noisy.test(raw)?branches:names)],locs=[...new Set(addresses)]
+ if(locs.length>1||unique.length>1)return null
+ const name=unique[0]||'',address=locs[0]||''
+ if(!address&&(!name||(!noisy.test(raw)&&rows.length>2)))return null
+ if(!name&&rows.length>1&&!noisy.test(raw))return null
+ if(name&&address&&rows.length>3&&!noisy.test(raw))return null
+ const districts={深圳:['福田区','南山区','罗湖区','盐田区','龙岗区','光明区','宝安区','坪山区'],广州:['天河区','越秀区','白云区','荔湾区','海珠区','番禺区','黄埔区','增城区'],北京:['海淀区','东城区','西城区','丰台区'],上海:['黄浦区','浦东新区','静安区','徐汇区'],杭州:['上城区','拱墅区','滨江区'],成都:['锦江区','武侯区','青羊区'],苏州:['姑苏区','吴中区'],无锡:['梁溪区','锡山区','滨湖区']}
+ const explicit=address.replace(/^.{2,5}省/,'').match(/^([\u4e00-\u9fff]{2,6})市/)?.[1]
+ const city=explicit||Object.keys(districts).find(c=>districts[c].some(k=>address.startsWith(k)))||''
+ return {name:name||address,address:name?address:'',city}
+}
+
+function limited(p,ms){
+ let id
+ return Promise.race([p,new Promise((_,reject)=>{id=setTimeout(()=>reject(Error('timeout')),ms)})]).finally(()=>clearTimeout(id))
+}
+$('photo').onchange=async()=>{
+ const file=$('photo').files[0]
+ if(!file)return
+ clearImport()
+ const seq=epoch,active=()=>seq===epoch&&$('form').open
+ function fail(msg){
+  if(!active())return
+  txt('fileResult','图片处理失败');txt('ocrNote',msg);warn('无法识别这张图片',msg)
+ }
+ if(file.size>8388608)return fail('图片超过 8 MB。请裁剪后重新选图。')
+ if(!file.size||(!/^image\/(?:png|jpeg|webp|gif|bmp|avif|heic|heif)$/i.test(file.type)&&!(!file.type&&/\.(png|jpe?g|webp|heic|heif)$/i.test(file.name))))return fail('请选取有效的图片，建议使用 PNG 或 JPG 截图。')
+ try{
+  previewUrl=URL.createObjectURL(file)
+  const image=$('thumb');image.src=previewUrl
+  show('proof',true);txt('fileInfo',file.name);txt('fileResult','已选图，正在读取…')
+  await limited(image.decode(),12000)
+  if(!active())return
+  txt('fileResult','已选图，正在识别…')
+let lines=[],engine='',loadingError=false
+  try{
+   lines=await browserOCR(image,active)
+   engine='本机中文识别'
+  }catch{loadingError=true}
+  if(!active())return
+  if(!lines.length&&localHelper){
+   try{
+    let blob=file
+    if(!/image\/(png|jpeg)/.test(file.type)){
+     const ctx=document.createElement('canvas');ctx.width=image.naturalWidth;ctx.height=image.naturalHeight
+     ctx.getContext('2d').drawImage(image,0,0)
+     blob=await new Promise(ok=>ctx.toBlob(ok,'image/png'))
+    }
+    lines=(await callLocal('/ocr',blob)).lines||[];engine='Windows 本机识别';loadingError=false
+   }catch{}
+  }
+  if(!active())return
+  if(!lines.length&&typeof window.TextDetector==='function'){
+   try{lines=(await limited(new window.TextDetector().detect(image),12000)).map(d=>d.rawValue);engine='浏览器识别';loadingError=false}catch{}
+  }
+  if(!active())return
+  if(loadingError&&!lines.length){
+   return fail(location.protocol==='file:'?'双击打开的单文件无法加载中文组件。请使用在线版或通过 Start.cmd 启动，亦可粘贴图片文字。':'中文识别组件暂时无法加载。请检查网络，使用新版 Edge、Chrome 或 Safari 重试，也可以粘贴相册提取的文字。')
+  }
+  $('photoText').value=lines.join('\n').slice(0,16000)
+  parsePhoto(true)
+  txt('fileResult',engine+' · '+$('fileResult').textContent)
+
+ }catch{fail('图片无法读取或当前设备不支持这个格式。请转成 PNG、JPG 或重新截屏后再试。')}
+}
+
+function legs(){
+ const stops=routeDays.map(day=>day[0].split('｜')[0]).filter((c,i,a)=>c!==a[i-1])
+ if(mode!=='away'||!stops.length)return []
+ const travelers=new Map()
+ for(const p of room.people){
+  const origin=cityName(p.origin||'')
+  if(origin&&origin!==stops[0])travelers.set(origin,[...(travelers.get(origin)||[]),p.name])
+ }
+ const entries=[...travelers].map(([a,who])=>({a,b:stops[0],who:who.join('、')}))
+ for(let i=1;i<stops.length;i++)entries.push({a:stops[i-1],b:stops[i],who:'同行转场'})
+ return entries.map(z=>({...z,key:z.a+'→'+z.b}))
+}
+function intercity(box){
+ if(mode!=='away')return
+ const panel=node('article','');panel.className='travel'
+ panel.append(node('h2','怎么去 · 城际交通'),node('p','根据出发城市和游玩顺序列出待选方式。请自行核实车次、航班、票价与实际车程。'))
+ const noOrigin=room.people.filter(p=>!p.origin.trim()).map(p=>p.name)
+ if(noOrigin.length)panel.append(node('p',noOrigin.join('、')+' 尚未填出发城市，可返回修改。'))
+ const groups=legs()
+ if(!groups.length&&!noOrigin.length)panel.append(node('p','所有人均从目的地出发，无需城际交通。'))
+ room.transfers??={}
+ for(const z of groups){
+  const row=node('div','');row.className='leg'
+  row.append(node('strong',z.a+' → '+z.b),node('small',' · '+z.who))
+  const buttons=node('div',''),info=node('p','')
+  const entry=room.transfers[z.key]??={kind:'',note:''}
+  const update=()=>{
+   for(const b of buttons.children){const on=b.textContent===entry.kind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
+   info.textContent=transportChoices.find(([k])=>k===entry.kind)?.[1]||'点击选择意向方式，可稍后决定。'
+  }
+  for(const [kind] of transportChoices){
+   const b=node('button',kind)
+   b.onclick=()=>{entry.kind=entry.kind===kind?'':kind;update();saveTrip()}
+   buttons.append(b)
+  }
+  const note=node('input','');note.placeholder='可选 · 记下已核实的班次、时间或车站';note.value=entry.note;note.maxLength=70
+  note.setAttribute('aria-label',z.key+' 备注')
+  note.oninput=()=>{entry.note=note.value;saveTrip()}
+  update();row.append(buttons,info,note);panel.append(row)
+ }
+ box.append(panel)
+}
+function travelSummary(){
+ return legs().map(l=>{const t=room.transfers?.[l.key];return l.key+'  '+(t?.kind||'交通待定')+(t?.note?' '+t.note:'')})
+}
+
+function finish(){
+ const box=$('finish');box.replaceChildren()
+ const all=routeDays.flat()
+ if(!all.length)return
+ selected=Math.max(0,Math.min(selected,all.length-1))
+ const current=all[selected]
+ const start=node('article','');start.className='ready'
+ start.append(node('small','规划完成 · '+room.people.length+' 位同行人 · '+all.length+' 站'+(mode==='away'?' · '+routeDays.length+' 天':'')))
+ const stationTitle=node('div',''),hop=node('span','');stationTitle.className='stationTitle';hop.className='hopJump';start.append(stationTitle)
+ stationTitle.append(node('h2',(selected?'第 '+(selected+1)+' 站':'首站'+(mode==='local'?'集合':''))+' · '+placeName(current)),hop)
+ start.append(node('p','出发前请在高德核对地点。站名旁可查看下一段，路线列表右侧可查看当天全程。'))
+ const actions=node('div','');actions.className='actions'
+ const a=mapLink(current,selected?'用高德查看本站':'用高德查看首站');a.className='primary cta';actions.append(a)
+ const edit=node('button','返回修改')
+ edit.onclick=()=>{finalized=false;visualSig='';render();window.scrollTo(0,0)}
+ const copy=node('button','复制行程')
+ copy.onclick=async()=>{
+  const message=[...travelSummary(),...routeDays.map((g,i)=>(mode==='away'?'第 '+(i+1)+' 天 · '+(firstDay?new Date(Date.parse(firstDay)+i*86400000).toISOString().slice(0,10)+' ':''):'')+g[0].split('｜')[0]+'  '+g.map(placeName).join(' → ')),...(mode==='away'&&hotel?['住宿 · '+hotel+'  '+arrival+' 至 '+leave]:[])].join('\n')
+  try{await navigator.clipboard.writeText(message);copy.textContent='已复制路线'}
+  catch{const ta=node('textarea','');ta.readOnly=true;ta.value=message;start.append(ta);ta.select();copy.textContent='请手动复制'}
+ }
+ actions.append(copy,edit);start.append(actions)
+ start.append(node('small',persistent?'已保存到首页的「历史行程」。可直接返回首页，无需打开高德。':'已保留在本页的「历史行程」。关闭前请先复制路线。'))
+ box.append(start);const day=routeDays.findIndex(g=>g.includes(current));if(day>=0)routeBox(box,routeDays[day],routeDays[day].indexOf(current),mode==='away'?'第 '+(day+1)+' 天 · ':'',null,hop);intercity(box)
+ const itinerary=node('article','');itinerary.append(node('h2','出发清单'))
+ itinerary.append(node('p','点击下方站点切换目的地。仅在打开高德时发送所选城市和地点。'))
+ let k=0
+ routeDays.forEach((group,i)=>{
+  const date=firstDay?new Date(Date.parse(firstDay)+i*86400000).toISOString().slice(0,10):''
+  if(mode==='away')itinerary.append(node('h3','第 '+(i+1)+' 天 · '+group[0].split('｜')[0]+'  '+date))
+  const strip=node('div','');strip.className='stops'
+  group.forEach((s,j)=>{
+   const idx=k++,b=node('button',(j+1)+'  '+placeName(s));b.className=selected===idx?'active':''
+   b.onclick=()=>{selected=idx;finish();saveTrip();window.scrollTo(0,0)}
+   if(j)strip.append(node('span','→'));strip.append(b)
+  })
+  itinerary.append(strip);for(const k of group)if(room.addresses?.[k])itinerary.append(node('p',placeName(k)+' · '+room.addresses[k]))
+  if(mode==='away'&&hotel&&date>=arrival&&date<leave)itinerary.append(node('p','当晚已订 · '+hotel))
+ })
+ itinerary.append(node('small','游玩时间按每站 1 小时估算，合计 '+all.length+' 小时，不含交通。'))
+ box.append(itinerary)
+}
+$('confirm').onclick=()=>act(()=>{
+ if(!spots().length){$('edit').click();return}
+ if(mode==='away'&&arrival&&leave&&firstDay&&(leave<=firstDay||arrival>=new Date(Date.parse(firstDay)+routeDays.length*86400000).toISOString().slice(0,10)))throw Error('住宿日期与行程没有重叠，请检查出发、入住和退房日期。')
+ if(mode==='away'&&(hotel||arrival||leave)&&(!firstDay||!hotel.trim()||!arrival||!leave||leave<=arrival))throw Error('请补全出发日、住宿位置和有效的入住、退房日期，或清空预订信息。')
+ txt('notice','');finalized=true;selected=0;render();window.scrollTo(0,0)
+})
+
+function box(parent,v,checked){
+ const l=node('label',''),c=node('input','');l.className='chip';c.type='checkbox';c.value=v;c.checked=checked;l.append(c,v);$(parent).append(l)
+}
+function openForm(isProxy,p={}){
+ proxy=isProxy;who=p;txt('editor',proxy?'帮好友填':'我的出行偏好');$('name').value=p.name||'';$('origin').value=p.origin||''
+ $('transport').replaceChildren();$('vote').replaceChildren();txt('tip','')
+ for(const m of ['地铁','公交','步行','打车','自驾','骑行'])box('transport',m,p.modes?.includes(m))
+ beginPlaces(p)
+ if(room.role!=='fill')for(const [s] of spots())if(!p.places?.includes(s))box('vote',s,false)
+ $('form').showModal();$('form').scrollTop=0
+}
+
+$('edit').onclick=()=>openForm(false,room.people.find(p=>p.id===room.me))
+$('proxy').onclick=()=>openForm(true);$('close').onclick=()=>$('form').close()
+const checked=s=>[...$(s).querySelectorAll('input:checked')].map(i=>i.value)
+
+$('save').onclick=()=>act(()=>{
+ const name=$('name').value.trim()
+ if(!name)throw Error('请填写昵称。')
+ if(room.people.some(p=>p.id!==who.id&&p.name===name))throw Error('昵称重复，请换一个。')
+ const rows=namesIn().map(resolvePlace)
+ const found=[...new Set(rows.map(p=>p.city).filter(Boolean))];if(mode==='local'&&found.length===1)for(const p of rows)if(!p.city)p.city=found[0]
+ if(rows.length>30)throw Error('每位成员最多填写 30 个地点。')
+ if(rows.some(p=>!p.city||!p.name||p.city.length>14||p.name.length>90||/[|｜]/.test(p.city)))return warn('请核对地点和城市','部分地点未匹配到城市或格式有误。请在清单下方补充或修改城市。','cities')
+ const places=[...new Set(rows.map(p=>p.city+'｜'+p.name).concat(checked('vote')))]
+ if(places.length>30)throw Error('每位成员最多填写 30 个地点。')
+ const allCities=[...new Set([...room.people.filter(p=>p.id!==who.id).flatMap(p=>p.places),...places].map(p=>p.split('｜')[0]))]
+ if(mode==='local'&&allCities.length>1)throw Error('地点分属不同城市，请核对城市或改用异地旅行。')
+ const updated=mode==='local'&&allCities.length?allCities:[...new Set([...room.cities,...allCities])]
+ if(updated.length>5)throw Error('每次旅行最多选择 5 座城市。')
+ if(mode==='away'&&/[|｜,，、]/.test($('origin').value))throw Error('每位成员只需填一座出发城市。')
+ if(!who.id){if(room.people.length>=16)throw Error('人数已满。');who={id:uuid(),role:'proxy'};room.people.push(who)}
+ room.cities=updated;Object.assign(who,{name,origin:mode==='away'?cityName($('origin').value):$('origin').value.trim(),modes:mode==='away'?[]:checked('transport'),places})
+ commitPoints();if(mode==='local')variant=0;mapsOn=false;currentLeg=null;finalized=false;focusStop=0;$('form').close();render();window.scrollTo(0,0)
+})
+let visualSig='',variant=0,focusStop=0,tripDays=0,hotel='',arrival='',leave='',firstDay=''
+
+function drawTrip(d,list,force=false){
+ const vis=$('visual'),away=d.mode==='away'
+ show('visual',!!list.length)
+ const sig=JSON.stringify([list,d.people.map(p=>[p.name,p.origin,p.modes,p.places]),plan])
+ if(!force&&sig===visualSig)return
+ visualSig=sig;vis.replaceChildren()
+ if(!list.length)return
+ const add=(tag,text='',cls='',parent=vis)=>{const n=node(tag,text);n.className=cls;parent.append(n);return n}
+ const redraw=()=>{drawTrip(d,list,true);saveTrip()}
+ const cities=d.cities.filter(c=>list.some(s=>s.startsWith(c+'｜')))
+ const name=s=>s.split('｜')[1]
+ const support=s=>d.people.filter(p=>p.places.includes(s)).map(p=>p.name)
+ let stops=list.slice(),days=[]
+ const dateAt=i=>firstDay?new Date(Date.parse(firstDay)+i*86400000).toISOString().slice(0,10):''
+ if(away){
+   const n=Math.max(cities.length,Math.min(tripDays||Math.max(cities.length,Math.ceil(list.length/2)),list.length,14))
+   tripDays=n
+   const groups=cities.map(c=>list.filter(s=>s.startsWith(c+'｜')))
+   const count=groups.map(()=>1)
+   for(let i=cities.length;i<n;i++){const score=groups.map((g,j)=>g.length<=count[j]?0:g.length/count[j]);count[score.indexOf(Math.max(...score))]++}
+   groups.forEach((g,j)=>{for(let i=0;i<count[j];i++)days.push(g.slice(Math.ceil(i*g.length/count[j]),Math.ceil((i+1)*g.length/count[j])))})
+   variant=Math.min(variant,days.length-1);stops=days[variant]
+ }
+ const row=add('div','','row')
+ const head=add('div','','routeHead',row)
+ add('h2',away?'每天怎么玩':'一起走哪条线','',head)
+ const missing=list.filter(k=>!coords(k)).length
+ add('small',(missing===list.length?'待定位 · 可手动排序':(room.manual?'手动排序':!away&&variant?'反向游玩':list.length===1?'已选 1 站':'顺路排序 · 直线估算')+(missing?' · '+missing+' 站待定位':'')),'',head)
+ const actions=add('div','','pickActions',row)
+ const pick=add('button','选地点 '+list.length+'/'+spots().length,'pickStops',actions);pick.onclick=arrangePlaces;pick.setAttribute('aria-haspopup','dialog')
+
+ if(away){
+  const dateRow=add('div','','dates')
+  const change=(label,type,value,fn,box=dateRow)=>{const l=add('label',label,'',box),i=add('input','','',l);i.type=type;i.value=value;i.onchange=()=>{fn(i.value);redraw()};return i}
+  change('出发日期','date',firstDay,v=>firstDay=v)
+  const inp=change('游玩天数','number',tripDays,v=>{tripDays=Math.floor(+v);variant=0});inp.min=cities.length;inp.max=Math.min(14,list.length)
+  const details=add('details');details.open=!!(hotel||arrival||leave)
+  add('summary','已订酒店？填写位置和入住日期','',details)
+  const nights=add('div','','dates',details)
+  const lodging=add('label','酒店名或大概位置','',nights),field=add('input','','',lodging)
+  field.value=hotel;field.placeholder='如 平江路附近';field.maxLength=42
+  field.oninput=()=>{hotel=field.value;if(!finalized)updateSheet();saveTrip()}
+  change('入住','date',arrival,v=>arrival=v,nights);change('退房','date',leave,v=>leave=v,nights)
+  const options=add('div','','switch',vis)
+  days.forEach((g,i)=>{const b=add('button','第 '+(i+1)+' 天 · '+cityOf(g[0]),variant===i?'active':'',options);b.onclick=()=>{variant=i;focusStop=0;redraw()}})
+ }else if(list.length>1){
+  const reverse=add('button',variant?'恢复':'反向','reverseStops',actions)
+  reverse.title=variant?'恢复原顺序':'反向游玩';reverse.onclick=()=>{variant=variant?0:1;focusStop=0;redraw()}
+ }
+ if(!away&&variant)stops.reverse()
+ routeDays=away?days:[stops];if(focusStop>=stops.length)focusStop=0
+ if(finalized)return
+ const hop=node('span','');hop.className='hopJump'
+ routeBox(vis,stops,focusStop,'',i=>{focusStop=i;updateSheet();saveTrip()},hop)
+ function updateSheet(){
+ vis.querySelector('.sheet')?.remove()
+ const sheet=add('div','','sheet'),now=stops[focusStop]
+ const stationTitle=add('div','','stationTitle',sheet)
+ add('strong',(away&&firstDay?dateAt(variant)+' · ':'')+'第 '+(focusStop+1)+' 站 · '+name(now),'accent',stationTitle);stationTitle.append(hop)
+ add('p',support(now).join('、')+' 想去 · '+(known[name(now)]||classify(name(now))||'自选地点'),'',sheet)
+ add('p',stops.length+' 站 · 预计游玩 '+stops.length+' 小时，不含交通','',sheet)
+ if(room.addresses?.[now])add('p',room.addresses[now],'street',sheet)
+ const note=add('p','','',sheet)
+ function refreshNote(){
+  if(!away){note.textContent='集合点 · '+name(stops[0])+'';return}
+  note.className='night'
+  note.textContent=(hotel||arrival||leave)&&(!hotel.trim()||!firstDay||!arrival||!leave||leave<=arrival)?'请填完整行程起日、住宿位置和有效的入住、退房日期。':hotel&&dateAt(variant)>=arrival&&dateAt(variant)<leave?'当晚已订 · '+hotel:variant===days.length-1?'返程日 · 全程共 '+list.length+' 站，建议游玩 '+list.length+' 小时，交通另计':'住宿参考 · 可先看 '+name(days[variant+1][0])+' 附近，方便次日出发。尚未核查距离与房源。'
+ }
+ refreshNote()
+ }
+ updateSheet()
+}
+// Locally drawn travel print. Each canvas keeps its own stable seed.
+function lakeside(canvas,scene=0){
+ const box=canvas.getBoundingClientRect()
+ if(!box.width||!box.height)return
+ const w=Math.round(box.width),h=Math.round(box.height),mini=w<120
+ const scale=mini?2:Math.min(2,Math.max(1.3,window.devicePixelRatio||1))
+ const signature=[w,h,scene].join(':')
+ if(canvas.dataset.paint===signature)return
+ canvas.dataset.paint=signature
+ canvas.width=w*scale;canvas.height=h*scale
+ const g=canvas.getContext('2d',{alpha:false})
+ g.scale(scale,scale)
+ const hero=canvas.id==='landscape'
+ const A=hero&&!matchMedia('(max-width:720px)').matches?Math.round($('launch').getBoundingClientRect().left-box.left):w
+ const X=A/680,Y=h/540,S=Math.min(X,Y),H=h*.674
+ let seed=43216+scene*412
+ const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)
+ function grad(a,b,colors){
+  const c=g.createLinearGradient(0,a,0,b)
+  colors.forEach((v,i)=>c.addColorStop(i/(colors.length-1),v))
+  return c
+ }
+ function path(points,fill,stroke,width=1){
+  g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+  if(fill){g.fillStyle=fill;g.closePath();g.fill()}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
+ }
+ function disk(x,y,r,color){
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()
+ }
+ const warm=scene%2===1
+ g.fillStyle=grad(0,H,[warm?'#d2e5ed':'#d0e7e5','#eaf2ec',warm?'#fff1de':'#fcf4da'])
+ g.fillRect(0,0,w,h)
+ const sunX=A*(mini?.65:.761),sunY=h*(mini?.36:.391),R=(mini?72:46)*S
+ const glow=g.createRadialGradient(sunX,sunY,0,sunX,sunY,212*S)
+ glow.addColorStop(0,'#ffdc9aa3');glow.addColorStop(1,'#fff7db00')
+ g.fillStyle=glow;g.fillRect(0,0,w,h)
+ disk(sunX,sunY,R,grad(sunY-R,sunY+R,['#ff995b','#ffbf73']))
+ for(let i=0;i<(mini?8:65);i++){
+  const x=rand()*w,y=(.22+rand()*.32)*h,len=(rand()*154+15)*S
+  g.fillStyle='rgba(255,255,245,'+(.07+rand()*.24)+')'
+  g.fillRect(x,y,len,rand()*1.6*S)
+ }
+ function tree(x,y,size,c){
+  g.fillStyle=c;g.fillRect(x-size*.012,y-size,Math.max(.25,size*.024),size*1.1)
+  for(let i=1;i<=8;i++){
+   const v=i/9,span=(v*.19+.034)*size*(.7+rand()*.4),ty=y-size+size*v
+   path([[x,ty-size*.24],[x+span,ty+size*.025],[x+span*.43,ty],[x+span*.62,ty+size*.06],[x,ty+size*.015],[x-span*.94,ty+size*.05],[x-span*.7,ty-.01*size],[x-span,ty+.01*size]],c)
+  }
+ }
+ // Midpoint displacement breaks the silhouette into small mountain ridges.
+ function ridge(anchors,col,bottom,rough=8,trees=0){
+  const pts=[]
+  function part(x,y,u,v,amp){
+   if(u-x<=Math.max(1,1.9*S)){pts.push([x,y]);return}
+   const m=(x+u)*.5,b=(y+v)*.5+(rand()-.5)*amp
+   part(x,y,m,b,amp*.64);part(m,b,u,v,amp*.64)
+  }
+  for(let i=1;i<anchors.length;i++){
+   const [a,b]=anchors[i-1],[c,d]=anchors[i]
+   part(a*X,b*Y,c*X,d*Y,rough*Y)
+  }
+  const [lx,ly]=anchors.at(-1)
+  pts.push([lx*X,ly*Y]);path([...pts,[lx*X,bottom],[pts[0][0],bottom]],col)
+  if(trees&&!mini)for(let i=0;i<pts.length;i+=2){
+   const [x,y]=pts[i]
+   if(rand()>.18)tree(x,y+1,(.24+rand()**2)*trees*S,col)
+  }
+ }
+ const max= Math.ceil(w/X)+5
+ const distant=warm?['#ccd9d6','#a8c6c9','#83aebc','#537f94','#355c73','#153c50']:['#c2d8d1','#a4c9c4','#77b0ae','#438888','#226567','#103e46']
+ ridge([[-2,212],[87,263],[151,248],[235,293],[315,238],[350,256],[412,218],[500,269],[581,223],[636,236],[755,158],[max+120,196]],grad(235*Y,H,[distant[0],'#f9efd5']),H,21)
+ ridge([[-4,245],[126,294],[197,270],[290,309],[351,286],[386,295],[465,260],[510,286],[547,267],[646,204],[727,230],[max+120,233]],grad(246*Y,H,[distant[1],'#e4eadb']),H,17)
+ ridge([[-4,275],[72,305],[163,293],[245,320],[317,305],[395,328],[467,313],[563,275],[645,257],[711,223],[max+120,242]],grad(274*Y,H,[distant[2],'#bfdad2']),H,13)
+ ridge([[-4,194],[58,225],[89,263],[120,271],[188,323],[225,327],[294,357],[355,364]],grad(228*Y,H,[distant[2],'#bbd6c4']),H,11)
+ ridge([[380,364],[442,351],[496,324],[534,318],[605,267],[626,268],[748,201],[max+120,244]],grad(272*Y,H,[distant[3],'#84b7ae']),H,12,4)
+ g.fillStyle=grad(H,h,['#d6e6cf',warm?'#91c3c4':'#88c7bf',warm?'#538da1':'#4f9d9f'])
+ g.fillRect(0,H,w,h-H)
+ const mirror=g.createRadialGradient(sunX,H,0,sunX,H,152*S)
+ mirror.addColorStop(0,'#ffe9ac');mirror.addColorStop(1,'#ffe9ac00')
+ g.fillStyle=mirror;g.fillRect(0,H,w,h-H)
+ for(let i=0;i<(mini?55:1120);i++){
+  const v=rand(),x=rand()*w
+  g.fillStyle=rand()<.68?'#faffeb46':'#2a79851a'
+  g.fillRect(x,H+v*(h-H),(3+rand()**3*55)*S,(.42+rand()*.72)*S)
+ }
+ for(let i=0;i<125;i++){
+  const v=rand()**1.6
+  g.fillStyle='rgba(255,249,207,'+(1-v)*rand()+')'
+  g.fillRect(sunX+(rand()+rand()-1)*(38+100*v)*S,H+v*(h-H),S*(1+rand()*17),S*(.4+rand()))
+ }
+ ridge([[-4,256],[49,296],[89,308],[139,341],[181,354],[236,367],[282,374]],distant[3],374*Y,10,7)
+ ridge([[458,367],[513,350],[561,347],[610,325],[673,296],[741,281],[max+120,305]],distant[3],367*Y,8,6)
+ ridge([[543,395],[586,379],[639,367],[704,319],[791,300],[max+130,350]],distant[4],395*Y,7,14)
+ function isle(j,k,r,c){
+  for(let i=0;i<28;i++){
+   let u=(rand()-.5)*2
+   tree((j+u*r)*X,k*Y,(1-u*u)*S*(3+rand()*16),c)
+  }
+  g.fillStyle=c;g.beginPath();g.ellipse(j*X,k*Y,r*X,3*S,0,0,7);g.fill()
+ }
+ isle(283,385,30,distant[3]);isle(320,385,14,distant[3])
+ ridge([[-5,319],[43,353],[87,372],[137,388],[210,402],[247,414]],distant[4],414*Y,8,18)
+ if(!mini){
+  // Tiny lakeside houses and their reflections.
+  for(let i=0;i<6;i++){
+   const x=(103+rand()*79)*X,y=(397+rand()*10)*Y,r=(4+rand()*3)*S
+   g.fillStyle=i%3?'#ffe4b4':'#faf1da';g.fillRect(x,y,r*1.8,r*.92)
+   path([[x-r*.2,y],[x+.48*r,y-.65*r],[x+1.65*r,y-.65*r],[x+2*r,y]],i%3?'#bc6942':'#ef9761')
+   g.fillStyle='#415553';g.fillRect(x+.43*r,y+.39*r,r*.37,r*.45)
+  }
+  for(let i=0;i<5;i++){
+   let x=(i===0?454:398+rand()*73)*X+(A<550?A*.115:0),y=(i===0?125:105+rand()*62)*Y,r=(4+rand()*5)*S
+   g.beginPath();g.moveTo(x-r,y-r*.32);g.quadraticCurveTo(x-r*.27,y-r*.3,x,y+r*.3);g.quadraticCurveTo(x+r*.3,y-r*.34,x+r,y-r*.57);g.strokeStyle='#285052';g.lineWidth=1.32*S;g.stroke()
+  }
+ }
+ function boat(x,y,s){
+  g.save();g.translate(x,y);g.scale(s,s)
+  path([[-23,0],[22,0],[15,5],[-16,5]],'#21454c')
+  path([[1,-51],[1, -3],[-18,-3]],'#fffcef')
+  path([[4,-41],[19,-4],[4,-4]],'#ff8953')
+  path([[2,-53],[2,0]],null,'#754827',1)
+  path([[2,-54],[2,-49],[-9,-52]],'#e76532')
+  for(let i=0;i<16;i++){
+   g.fillStyle=i%2?'#ffe6c39e':'#19526949';g.fillRect(rand()*20-16,6+i*1.75,rand()*14+1,1)
+  }
+  g.restore()
+ }
+ boat(A*.64,h*.821,S*(mini?1.65:1.05))
+ if(!mini)boat(A*.515,h*.74,S*.39)
+ ridge([[-4,415],[61,430],[124,471],[208,494],[293,545]],distant[5],h+3,12,28)
+ ridge([[448,555],[559,511],[637,485],[740,414],[max+100,391]],distant[5],h+15,11,24)
+ if(!mini)for(const [x,y,z] of [[-4,520,226],[34,515,176],[58,501,123],[92,521,115],[131,541,92],[161,534,59],[633,545,100],[664,537,156],[700,519,120]])tree(x*X,y*Y,z*S,distant[5])
+ if(!mini){
+  const d=g.getImageData(0,0,canvas.width,canvas.height)
+  for(let i=0;i<d.data.length;i+=4){
+   const f=(rand()-.5)*12
+   d.data[i]+=f;d.data[i+1]+=f;d.data[i+2]+=f
+  }
+  g.putImageData(d,0,0)
+ }
+}
+
+function paintScene(){lakeside($('landscape'),mode==='local'?0:1)}
+$('helpButton').onclick=()=>$('help').showModal()
+$('helpClose').onclick=()=>$('help').close()
+$('help').onclick=e=>{if(e.target===$('help')){const r=$('help').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('help').close()}}
+let artFrame
+function resizeArt(){cancelAnimationFrame(artFrame);artFrame=requestAnimationFrame(paintScene)}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(resizeArt).observe($('start'))
+else window.addEventListener('resize',resizeArt)
+$('nick').onfocus=()=>{if($('nick').value==='小禾')$('nick').select()}
+for(const k of ['nick','cities'])$(k).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(k==='cities')$('nick').focus();else $('create').click()}}
+
+loadTrips();home()
+</script></html>
+
