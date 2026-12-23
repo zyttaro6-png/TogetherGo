@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.6.1 · 网页体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.6.2 · 网页体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -513,6 +513,16 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 .storeHits button{display:block;text-align:left;margin:5px 0;width:100%}.storeHits{font-size:13px}
 .planBackup{font-size:13px;background:#edf7f3;color:#175b4d;padding:8px 14px}
 .liveStage .amap-marker-content{overflow:visible!important}
+#form .tgBind{padding:5px 0 10px;margin:0 0 8px;background:none;border:0;border-bottom:1px solid #e1ebe7}
+#form .tgBind summary{font-size:13px;font-weight:500;color:#126957;min-height:30px;cursor:pointer}
+.tgBind small,.match span small{display:block;font-size:12px;line-height:1.6;color:#55726b}
+.tgTools{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:14px}
+.tgTools details{flex:1 0 100%;min-width:0}
+.tgTools a,.tgBind a{color:#166b5d;font-weight:600}
+#form .tgTools button{padding:5px 10px;font-size:13px}
+#form .tgBind .pinRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:8px 0}
+#form .tgBind input{width:100%;min-width:0}
+
 #room .liveInfo button.liveChoice{min-height:38px;line-height:1.3;padding:7px 10px}
 #room .liveInfo button[aria-pressed=true]{background:#11685f;color:white}
 #room .atlasView:has(.liveRoute){height:clamp(350px,50svh,530px)}
@@ -558,7 +568,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div class=row><h2 id=helpTitle>使用指南</h2><button id=helpClose class=quiet>关闭</button></div><p>本页支持行程编排和本机截图识别。地图和导航使用高德嵌入页面与外链，实时路线和用时请在高德核对。若手机内置浏览器无法加载地图，请用系统浏览器打开。</p>
 <h3>同城约玩</h3><p>先填自己的出发地和想去的地方，再点「帮好友填」。在「一起走哪条线」点站点，或从路段菜单选择同行人，查看到集合点的路线。</p>
 <h3>异地旅行</h3><p>多个城市用顿号隔开。选好地点后可以调整天数、填写已订酒店，确认后选择城际交通。</p>
-<h3>导入收藏</h3><p>在填写资料时选择「导入收藏」，上传表格、截图或粘贴分享文字。核对地点和城市，勾选后加入清单。</p>
+<h3>导入收藏</h3><p>在填写资料时选择「导入收藏」，上传截图或粘贴分享文字。核对地点和城市，勾选后加入清单。</p>
 <h3>选择地点</h3><p>点「选地点」调整本次停靠的站点，可用上下箭头换序。「按顺路排序」按同城地点间的直线距离估算，尽量减少折返。待定位的地点保留在原位，实际走法请在高德地图核对。</p><h3>在高德看路线</h3><p>站点列表右侧可打开当天全程。三站起显示起点、途经点和终点，地图按驾车串联。超过十站时可切换地图路段。站名旁的「高德到第 2 站」只打开第一站到第二站，沿用所选交通方式。缺少坐标时请先点「补定位」。</p><h3>地图与保存</h3><p>示例自动加载高德地图。查询地点与路线时，站点会向高德转发必要的城市、地名或坐标。服务端仅记录配额计数，不保存行程。个人行程点选地图或路段后，本次查看中会向高德发送所选点位或关键词。可随时收起地图。无坐标时先显示搜索结果，绑定坐标后即可查路线。</p><p id=retention></p></dialog>
 <div id=room hidden>
 <aside><h1 id=title></h1><p id=status></p></aside>
@@ -568,7 +578,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V3.6.1　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<footer>一起出发　·　V3.6.2　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>只调整本次路线，未选地点仍保留在成员清单中。</p>
@@ -582,20 +592,20 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <label id=originLabel><span id=originText>出发地</span><input id=origin maxlength=36></label>
 </div><datalist id=cityOptions></datalist>
 <div id=transitPick><div>出行方式 · 可多选</div><div id=transport></div></div>
-<details id=lookup><summary id=findLabel>查找地点 · 本机示例与高德外链</summary>
-<button id=faves type=button><span>导入高德收藏</span><small>表格、截图或高德分享文字</small></button>
-<div class=lookup><input id=searchWord placeholder="店名或景点" aria-label="查找地点" maxlength=50><input id=searchCity aria-label="查找范围" list=cityOptions maxlength=14 placeholder="城市选填"><button id=find>查找</button></div>
-<p id=scope>先查本机地点。打开高德时才发送查询内容，地图结果需自行核对。</p><div id=results></div></details>
-<details id=ocrBox><summary>导入收藏 · 表格或截图</summary>
-<p id=importHelp>可导入自己的地点表格，也可截取收藏列表或粘贴分享文字。文件仅在本机解析。</p>
-<label class="tablePick">导入 Excel / CSV<input id=tableFile type=file accept=".xlsx,.csv,.tsv" aria-label="导入收藏表格"></label><button id="demoCsv" class="quiet" type="button">下载地点表示例</button><details id=howTable><summary>如何从高德收藏夹导出？</summary><p>在高德地图小程序的「导入导出」中选择「从收藏夹导入」。有管理员权限时，可在 <a href="https://wia.amap.com/" target="_blank" rel="noopener noreferrer">电脑端地图小程序</a> 批量导出 Excel。</p><p>表格需有「名称」列，可附「城市、经度、纬度」。请使用高德坐标。支持 XLSX、UTF-8 CSV 或 TSV，文件不超过 4 MB，最多读取前 10 个工作表。也可直接粘贴地点名。</p></details><div class="uploadArea">
+<details id=lookup><summary id=findLabel>查找地点 · 输入名称或高德链接</summary>
+<button id=faves type=button><span>导入高德收藏</span><small>截图或高德分享文字</small></button>
+<div class=lookup><input id=searchWord placeholder="名称或高德分享链接" aria-label="查找地点" maxlength=3000><input id=searchCity aria-label="查找范围" list=cityOptions maxlength=14 placeholder="城市选填"><button id=find>查找</button></div>
+<p id=scope>高德地图仅供预览。可粘贴带坐标的链接，或从高德拾取坐标后确认。</p><div id=results></div></details>
+<details id=ocrBox><summary>导入收藏 · 截图或分享文字</summary>
+<p id=importHelp>选择截图后自动识别，核对地点后再加入清单。</p>
+<div class="uploadArea">
 <input id=photo type=file accept="image/*" aria-label="从相册选择截图">
-<div aria-hidden=true><b>＋　从相册选择截图</b><small>PNG、JPG 或 WebP · 每次一张，最多 8 MB</small></div>
+<div aria-hidden=true><b>＋　从相册选择截图</b><small>每次一张 · 图片仅在本机处理</small></div>
 </div>
 <p id=ocrHelp>支持门店详情和地点列表截图。首次按需下载约 21 MB 中文识别组件，图片仅在本机处理。</p>
 <div id=proof hidden><img id=thumb alt="已选截图缩略图"><div><strong id=fileInfo></strong><small id=fileResult></small></div><button id=removePhoto>移除</button></div>
 <label for=photoText>粘贴地点或核对识别文字</label>
-<textarea id=photoText rows=3 maxlength=16000 placeholder="每行一个地点，或粘贴高德分享文字&#10;例如：南长街、拙政园" aria-label="截图或收藏文字"></textarea>
+<textarea id=photoText rows=3 maxlength=16000 placeholder="空格或换行分隔地点，或粘贴高德分享文字&#10;例如：南长街、拙政园" aria-label="截图或收藏文字"></textarea>
 <div class=row><button id=extract>提取地点</button><button id=clearSource class=quiet>清空导入区</button></div>
 <p id=ocrNote role=status aria-live=polite></p>
 <div id=chooseBar hidden><label><input type=checkbox id=allPlaces>全选</label><select id=filterCity aria-label="筛选候选城市"></select></div>
@@ -972,7 +982,27 @@ const transportChoices=[
 const cityName=c=>c.trim().replace(/市$/,'')
 const geoKey=(s,i)=>i+'-'+s
 let choices=new Map(),formVersion=0,searchOK=false
-const namesIn=()=> $('raw').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+
+const quotedPlace=n=>/[\s,、，；;→]/.test(n)?'“'+n+'”':n
+function splitPlaces(text){
+ const out=[]
+ for(const line of text.split(/\r?\n/)){
+  let buf='',quote='',depth=0
+  const flush=()=>{if(buf.trim())out.push(buf.trim());buf=''}
+  for(const c of line.trim().replace(/\s*([｜|])\s*/g,'$1')){
+   if(quote){if(c===quote)quote='';else buf+=c;continue}
+   if(c==='“'||c==='"'){quote=c==='“'?'”':c;continue}
+   if('（(【'.includes(c))depth++
+   if('）)】'.includes(c))depth=Math.max(0,depth-1)
+   if(!depth&&/[\s，,、；;→]/.test(c)){flush();continue}
+   buf+=c
+  }
+  flush()
+ }
+ return out
+}
+const namesIn=()=>splitPlaces($('raw').value)
+
 const citiesKnown=()=>[...new Set([...room.cities,...Object.keys(samples)])]
 function resolvePlace(line,i){
  const pair=line.replace('|','｜').split('｜')
@@ -985,6 +1015,7 @@ function resolvePlace(line,i){
   const remainder=line.slice(explicit.length).replace(/^[市\s·\-]+/,'')
   if(remainder&&(line.startsWith(explicit+'市')||/^[\s·\-]/.test(line.slice(explicit.length))||samples[explicit]?.includes(remainder)))return {city:explicit,name:remainder}
  }
+ if(/^(广州)?白鹅潭万象城$/.test(name))return {city:'广州',name}
  const hits=Object.keys(samples).filter(c=>samples[c].includes(name))
  if(hits.length===1)return {city:hits[0],name}
  return {city:room.cities.length===1?room.cities[0]:'',name}
@@ -1001,9 +1032,18 @@ function fillMatches(){
   field.value=city;field.placeholder='选城市';field.maxLength=14;field.setAttribute('list','cityOptions')
   field.setAttribute('aria-label',name+' 所在城市')
   field.oninput=()=>{choices.set(geoKey(line,i),cityName(field.value));field.classList.toggle('missing',!field.value.trim())}
-  field.onchange=()=>{if(mode==='local'&&field.value.trim()){lines.forEach((v,j)=>{if(!resolvePlace(v,j).city){choices.set(geoKey(v,j),cityName(field.value));const f=target.querySelectorAll('input')[j];if(f){f.value=cityName(field.value);f.classList.toggle('missing',false)}}})}}
+  field.onchange=()=>{if(mode==='local'&&field.value.trim()){lines.forEach((v,j)=>{if(!resolvePlace(v,j).city){choices.set(geoKey(v,j),cityName(field.value));const f=target.querySelectorAll('.match input')[j];if(f){f.value=cityName(field.value);f.classList.toggle('missing',false)}}})}}
   if(!city)field.className='missing'
   row.append(l,field);target.append(row)
+  const key=city+'｜'+name
+  const pos=node('small',pendingPoints.get(key)||getPin(key)?.[0]?'已定位':'待定位')
+  l.append(pos)
+  const panel=bindUI(target,name,xy=>{
+   const c=cityName(field.value)
+   rememberPoint(name,c,xy);pos.textContent='已定位'
+  })
+  if(pendingPoints.get(key)||getPin(key))panel.querySelector('summary').textContent='更换位置'
+
  })
 }
 function addLine(name,city){
@@ -1011,7 +1051,7 @@ function addLine(name,city){
  if(all.length>=30){txt('tip','每位成员最多添加 30 个地点。');return}
  if(all.some((l,i)=>{const p=resolvePlace(l,i);return p.name===name&&p.city===city}))return
  if(city)choices.set(geoKey(name,all.length),city)
- $('raw').value=[...all,name].join('\n');fillMatches()
+ $('raw').value=[...all,name].map(quotedPlace).join('\n');fillMatches()
 }
 function beginPlaces(p){
  formVersion++;choices.clear();clearImport()
@@ -1023,15 +1063,25 @@ function beginPlaces(p){
  else $('origin').removeAttribute('list')
  show('transitPick',mode==='local')
  const lines=(p.places||[]).map((s,i)=>{const n=placeName(s);choices.set(geoKey(n,i),s.split('｜')[0]);return n})
- $('raw').value=lines.join('\n')
+ $('raw').value=lines.map(quotedPlace).join('\n')
  $('raw').placeholder=mode==='away'?'南长街\n平江路\n拙政园':'二沙岛\n广东省博物馆'
  $('searchWord').value='';$('searchCity').value=room.cities.length===1?room.cities[0]:'';pendingPoints.clear();pendingAddresses.clear();clearSearch()
  $('photo').value='';$('photoText').value='';$('ocrBox').open=false;$('lookup').open=false
  $('photoLines').replaceChildren();$('results').replaceChildren();txt('ocrNote','')
- txt('sample','每行一个地点，直接填名称即可。城市来自行程或内置示例，请核对。')
+ txt('sample','用空格、换行或顿号分隔地点。名称里有空格时用双引号括起。')
  fillMatches()
 }
+
+function reviewShare(text){
+ $('lookup').open=false;$('ocrBox').open=true;clearImport()
+ $('photoText').value=text.slice(0,16000);parsePhoto()
+}
+$('raw').addEventListener('paste',e=>{
+ const s=e.clipboardData?.getData('text/plain')||''
+ if(/https?:\/\/(?:[\w-]+\.)*amap\.com\//i.test(s)){e.preventDefault();reviewShare(s)}
+})
 $('raw').oninput=fillMatches
+
 $('example').onclick=()=>{
  choices.clear();$('raw').value=''
  for(const c of (room.cities.length?room.cities:mode==='away'?['无锡','苏州']:['广州']))addLine(({广州:'东山口',苏州:'平江路',无锡:'南长街'})[c]||'示例公园',c)
@@ -1041,8 +1091,9 @@ async function callLocal(path,body=''){
  const r=await fetch(path,{method:'POST',headers:{'X-Trip':'local'},body,signal:AbortSignal.timeout(28000)})
  const d=await r.json();if(d.error)throw Error(d.error);return d
 }
-TogetherMap.configReady.then(d=>{searchOK=d.search;txt('ocrHelp','图片只在本机识别。首次加载约 21 MB，网络较慢可直接粘贴文字。');if(d.search){txt('findLabel','高德搜索 · 每次点击查询一次');txt('scope','点击查找会把城市和关键词交给高德，最多显示 5 个结果。')}}).catch(()=>{})
+TogetherMap.configReady.then(d=>{searchOK=d.search;txt('ocrHelp','图片只在本机识别。首次加载稍慢，网络较慢可直接粘贴文字。');if(d.search){txt('findLabel','高德搜索 · 每次点击查询一次');txt('scope','点击查找会把城市和关键词交给高德，最多显示 5 个结果。')}}).catch(()=>{})
 const referencePoints={
+ '广州｜广州白鹅潭万象城':['113.235656,23.103307','广州白鹅潭万象城'],
  '西安｜西安博物院':['108.941673,34.238589','西安博物院'],
  '西安｜西安博物院北门':['108.942335,34.240839','西安博物院北门'],
  '西安｜大雁塔':['108.964176,34.218229','大雁塔'],
@@ -1058,31 +1109,94 @@ const referencePoints={
  '苏州｜拙政园':['120.629211,31.324194','拙政园'],
  '苏州｜平江路':['120.634876,31.309900','平江路游客咨询服务点']
 }
-const landmarkAliases={'西安｜钟楼':'西安｜西安钟楼','西安｜西安博物馆':'西安｜西安博物院'}
+const landmarkAliases={'广州｜白鹅潭万象城':'广州｜广州白鹅潭万象城','西安｜钟楼':'西安｜西安钟楼','西安｜西安博物馆':'西安｜西安博物院'}
 const centers={西安:'108.947030,34.259430',广州:'113.264385,23.129112',苏州:'120.585315,31.298886',无锡:'120.311910,31.491169',上海:'121.473701,31.230416',深圳:'114.057868,22.543099',杭州:'120.155070,30.274084',北京:'116.407396,39.904200'}
 let pendingAddresses=new Map(),pendingPoints=new Map()
-$('demoCsv').onclick=()=>{const data=['名称,城市,经度,纬度',...Object.entries(referencePoints).filter(([k])=>k.includes('苏州｜')||k.includes('无锡｜')).map(([k,[xy,label]])=>label+','+k.split('｜')[0]+','+xy)];const url=URL.createObjectURL(new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=node('a','');a.href=url;a.download='TogetherGo-Places.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+
 function point(input){
  const a=String(input??'').trim().split(/[,，\s]+/)
  if(a.length!==2||a.some(v=>!/^\d+(\.\d+)?$/.test(v)))return ''
  const [x,y]=a.map(Number)
  return x>=73&&x<=136&&y>=3&&y<=54?x.toFixed(6)+','+y.toFixed(6):''
 }
+
+
+function sharedPlace(raw){
+ const urls=raw.match(/https?:\/\/(?:[\w-]+\.)*amap\.com\/[^\s，。；、【】]+/gi)||[]
+ if(urls.length!==1||linkedPoints(raw).size)return null
+ const url=new URL(urls[0])
+ if(url.username||url.password||url.port||url.protocol!=='https:')return null
+ const rows=raw.replace(urls[0],'').split(/\r?\n/).map(t=>t.trim()).filter(t=>t&&!/^(高德地图|打开高德|点击链接|分享给|复制链接)/.test(t))
+ const name=(rows[0]||url.searchParams.get('name')||url.searchParams.get('poiname')||'').replace(/^【高德地图】/,'').replace(/^【([^】]+)】.*$/,'$1').trim()
+ if(!name||name.length>85||/[|｜]|https?:|打开高德/.test(name))return null
+ const address=rows.slice(1).find(t=>/街道|大道|路|街|巷|号|广场|社区|大厦|层|镇|村|区/.test(t)&&t.length>4)?.replace(/^地址[：:]/,'').slice(0,95)||''
+ const city=citiesKnown().concat(Object.keys(centers)).find(c=>name.startsWith(c)||address.startsWith(c+'市'))||resolvePlace(name,-1).city
+ return {name,city,address,url:url.href}
+}
 function linkedPoints(raw){
  const m=new Map()
- for(const url of raw.match(/https:\/\/[a-z0-9.-]+\.amap\.com\/[^\s，。；、【】]+/gi)||[]){
-  try{
-   const u=new URL(url)
-   if(!/(^|\.)amap\.com$/i.test(u.hostname))continue
-   const q=u.searchParams,city=cityName(q.get('city')||'')
-   for(const entry of (q.get('markers')||q.get('position')||q.get('location')||'').split('|')){
-    const [x,y,...tail]=entry.split(','),n=(tail.join(',')||q.get('name')||q.get('poiname')||'').trim(),p=point([x,y])
-    if(n&&n.length<=70&&!/[｜|\r\n]/.test(n)&&p)m.set((/^[\u3400-\u9fff]{2,12}$/.test(city)&&city!=='全国'?city+'｜':'')+n,p)
-   }
-  }catch{}
+ for(const line of raw.split(/\r?\n/)){
+  for(const url of line.match(/https?:\/\/(?:[\w-]+\.)*amap\.com\/[^\s，。；、【】]+/gi)||[]){
+   try{
+    const u=new URL(url),q=u.searchParams
+    if(u.hostname==='www.amap.com'&&u.pathname==='/ssr/place/B0LULM7QBE'){m.set('广州｜广州白鹅潭万象城','113.235656,23.103307');continue}
+    const hash=new URLSearchParams(u.hash.slice(1).split('?').at(-1))
+    const get=(...keys)=>keys.map(k=>q.get(k)||hash.get(k)).find(Boolean)||''
+    const city=cityName(get('city','cityname'))
+    const title=[...line.matchAll(/【([^】]+)】/g)].map(x=>x[1]).find(s=>!['位置','高德地图','收藏夹','地点'].includes(s))
+    const pair=point([get('lng','lon','longitude'),get('lat','latitude')])
+    const entries=get('markers','position','location','coordinate','coordinates','q')||pair
+    for(const entry of entries.split('|')){
+     const [x,y,...tail]=entry.split(','),xy=point([x,y])||point([y,x])||pair
+     const n=(tail.join(',')||get('name','poiname','poiName','title','address')||title||'地图选点 '+xy).trim()
+     if(xy&&n.length<=90&&!/[｜|\r\n]/.test(n))m.set((/^[\u3400-\u9fff]{2,12}$/.test(city)&&city!=='全国'?city+'｜':'')+n,xy)
+    }
+   }catch{}
+  }
  }
  return m
 }
+function pickLink(){return external('高德拾取坐标 ↗','https://lbs.amap.com/tools/picker')}
+function bindUI(host,label,done){
+ const box=node('details',''),title=node('summary','定位 · 粘贴链接或选点')
+ const row=node('div',''),inp=node('input',''),btn=node('button','确认位置'),msg=node('small','')
+ row.className='pinRow';btn.type='button';btn.className='primary'
+ inp.placeholder='高德链接或经度,纬度';inp.maxLength=3000;inp.setAttribute('aria-label',label+' 的位置')
+ box.className='tgBind';msg.role='status'
+ box.append(title,pickLink(),node('small','在高德选点后，复制坐标粘贴到这里。'),row,msg)
+ row.append(inp,btn);host.append(box);if(TogetherMap.pick)TogetherMap.pick(box,label,x=>{inp.value=x;inp.oninput()})
+ let xy=''
+ inp.oninput=()=>{
+  const hits=[...linkedPoints(inp.value)]
+  const share=sharedPlace(inp.value)
+  if(!hits.length&&share){
+   const ref=getPin(share.city+'｜'+share.name)
+   if(ref)hits.push([share.name,ref[0]])
+  }
+  xy=point(inp.value)||(hits.length===1?hits[0][1]:'')
+  btn.disabled=!xy
+  msg.textContent=xy?(hits[0]?.[0]||label)+' · '+xy:!inp.value?'':hits.length>1?'请一次只绑定一个位置。':'没有读到坐标。短链接需打开后复制该地点坐标。'
+  if(xy)msg.append(' ',external('查看标记 ↗',amap('marker',{markers:xy+',选点',callnative:'0'})))
+ }
+ btn.disabled=true
+ btn.onclick=()=>{if(xy){done(xy);box.open=false;title.textContent='已定位 · 更换位置'}}
+ return box
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function rememberPoint(name,city,xy){
  if(point(xy))pendingPoints.set((city||'')+'｜'+name,point(xy))
 }
@@ -1120,7 +1234,7 @@ function inMap(host,src,title){
  const frame=node('iframe','')
  frame.title=title;frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true
  frame.src=src;frame.className='amapFrame'
- host.replaceChildren(frame,node('small','地图由高德提供。如遇白屏或加载受限，请点「在高德打开」。'))
+ host.replaceChildren(frame,node('small','地图只供预览，无法回传选点。如遇白屏或加载受限，请点「在高德打开」。'))
 }
 function searchUrl(city,keyword){return amap('search',{city,keyword,view:'map',callnative:'0'})}
 function sampleResults(city,word){
@@ -1132,7 +1246,7 @@ function addHit(p,box){
   const before=namesIn().length
   addLine(p.name,p.city)
   if(namesIn().length>before||namesIn().some((v,i)=>{const q=resolvePlace(v,i);return q.name===p.name&&q.city===p.city})){
-   rememberPoint(p.name,p.city,p.location)
+   rememberPoint(p.name,p.city,p.location);fillMatches()
    if(p.address)pendingAddresses.set(p.city+'｜'+p.name,p.address)
    b.disabled=true;b.textContent='✓ 已在清单 · '+p.name
   }else warn('清单已满','每人最多添加 30 个地点。','search')
@@ -1147,6 +1261,10 @@ function addHit(p,box){
   };box.append(origin)
  }
 }
+$('searchWord').addEventListener('paste',e=>{
+ const text=e.clipboardData?.getData('text/plain')||''
+ if(/https?:\/\/(?:[\w-]+\.)*amap\.com\//i.test(text)){e.preventDefault();reviewShare(text)}
+})
 function clearSearch(){$('results').replaceChildren();$('find').disabled=false;searchTicket++}
 let searchTicket=0
 $('searchWord').oninput=$('searchCity').oninput=clearSearch
@@ -1154,6 +1272,9 @@ $('searchWord').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefau
 $('find').onclick=async()=>{
  const ver=formVersion,city=cityName($('searchCity').value),word=$('searchWord').value.trim(),box=$('results')
  clearSearch();const id=searchTicket
+ if(/https?:\/\//i.test(word)){reviewShare(word);return}
+ const parts=splitPlaces(word)
+ if(parts.length>1){reviewShare(parts.map(n=>city&&!/[｜|]/.test(n)?city+'｜'+quotedPlace(n):quotedPlace(n)).join('\n'));return}
  if(!word||/[|｜\r\n]/.test(word))return warn('请填写地点名','请输入有效的景点、地标或门店名称。','search')
  const matches=sampleResults(city,word)
  const chosenCity=city||citiesKnown().find(c=>word.startsWith(c+'市')||word.startsWith(c+' '))||business(word)?.city||([...new Set(matches.map(x=>x.city))].length===1?matches[0].city:'')
@@ -1463,7 +1584,7 @@ function jumps(){
    if(lng&&lat)Object.assign(params,{lng,lat})
    src=amap('ssr/embed/search',params)
    href=searchUrl(city,word)
-   note='高德搜索 · '+word+'（请核对分店）'
+    note='预览 · '+word+'（请在下方确认位置）'
    if(pin){
     src=amap('ssr/embed/place',{lng,lat,name:pin[1],platform:'pc'})
     href=amap('marker',{markers:packed(pin),callnative:'0'});note=pin[1]
@@ -1511,7 +1632,7 @@ function jumps(){
    locate.hidden=false
    add('strong',edit?'调整位置':end?'还需定位 '+missing.length+' 处才能显示路线':'核对地点','',locate)
    if(edit){const back=add('button','取消','quiet',locate);back.onclick=()=>paint()}
-   add('small','可匹配高德地点并核对分店，也可粘贴含坐标的高德链接或经纬度。','',locate)
+   add('small','上方地图仅供预览。打开高德拾取坐标，选点后复制坐标，或粘贴含坐标的高德链接。','',locate)
    const rows=edit?[...new Set(keys)]:missing
    rows.forEach((key,i)=>{
     const line=add('div','','pinLabel',locate)
@@ -1534,17 +1655,24 @@ function jumps(){
       }catch{out.textContent='匹配未完成，请打开高德查找。'}finally{lookup.disabled=false}
      }
     }
-    line.append(mapLink(key,'高德查找 ↗'))
+    line.append(mapLink(key,'高德查找 ↗'));line.append(pickLink());if(TogetherMap.pick)TogetherMap.pick(locate,placeName(key),x=>{input.value=x;input.oninput();ok.click()},centers[cityOf(key)])
     if(room.addresses?.[key])add('small',room.addresses[key],'',locate)
     const row=add('div','','pinRow',locate)
     const input=add('input','','',row);input.placeholder='高德位置链接或经度,纬度';input.maxLength=1400;input.setAttribute('aria-label',placeName(key)+' 坐标')
     if(edit)input.value=getPin(key)?.[0]||''
     const ok=add('button','绑定','primary',row),err=add('small','','',locate);err.role='status'
+    input.oninput=()=>{ok.dataset.confirm='';ok.textContent='绑定';err.textContent=''}
     ok.onclick=()=>{
      const found=[...linkedPoints(input.value.trim())]
+     const share=sharedPlace(input.value.trim())
+     if(!found.length&&share){
+      const label=(share.city||cityOf(key))+'｜'+share.name
+      const ref=getPin(label)
+      if(ref)found.push([label,ref[0]])
+     }
      const xy=point(input.value.trim())||(found.length===1?found[0][1]:'')
-     if(!xy){err.textContent='请填入一个高德标记链接或经度、纬度。';return}
-     if(found.length&&ok.dataset.confirm!==input.value){ok.dataset.confirm=input.value;err.textContent='确认用「'+found[0][0]+'」定位「'+placeName(key)+'」？';ok.textContent='确认';return}
+     if(!xy){err.textContent=found.length>1?'一次只绑定一个地点。':'未读到坐标。短链接或纯文字地址请用「高德拾取坐标」选点后粘贴经纬度。';return}
+     if(ok.dataset.confirm!==input.value){ok.dataset.confirm=input.value;err.textContent='确认用「'+(found[0]?.[0]||xy)+'」定位「'+placeName(key)+'」？';err.append(' ',external('高德查看标记 ↗',amap('marker',{markers:xy+',选点',callnative:'0'})));ok.textContent='确认';return}
      room.coordinates??={};room.coordinates[key]=xy;if(!finalized&&!room.manual){currentLeg=null;focusStop=0;if(mode==="local")variant=0;render();return}saveTrip();paint()
     }
    })
@@ -1553,127 +1681,127 @@ function jumps(){
  host.append(root);paint()
 }
 
-// Read exported lists locally. No third-party scripts, uploads, formulas or external resources.
-function csvRows(s){
- const sep=s.split(/\r?\n/)[0].includes('\t')?'\t':','
- const rows=[];let row=[],field='',quote=false
- for(let i=0;i<=s.length;i++){
-  const c=s[i]??'\n'
-  if(c==='"'){
-   if(quote&&s[i+1]==='"'){field+='"';i++}else quote=!quote
-  }else if(!quote&&(c===sep||c==='\n')){
-   row.push(field.trim());field=''
-   if(row.length>256)throw Error('列数过多，请只保留地点、城市和坐标列。')
-   if(c==='\n'){rows.push(row);row=[];if(rows.length>5002)throw Error('请分成每份 5000 行以内的表格。')}
-  }else field+=c
- }
- if(quote)throw Error('请检查 CSV 的引号，或另存为 XLSX。')
- return rows
-}
-async function xlsxRows(buf){
- const bytes=new Uint8Array(buf),dv=new DataView(buf),u16=p=>dv.getUint16(p,true),u32=p=>dv.getUint32(p,true),dec=new TextDecoder()
- let end=bytes.length-22
- while(end>=Math.max(0,bytes.length-65557)&&u32(end)!==0x06054b50)end--
- if(end<0||u32(end)!==0x06054b50||u16(end+10)>1000)throw Error('不是可读取的 XLSX 文件。')
- const files=new Map()
- for(let i=0,p=u32(end+16);i<u16(end+10);i++){
-  if(u32(p)!==0x02014b50)throw Error('表格目录损坏。')
-  const filename=dec.decode(bytes.subarray(p+46,p+46+u16(p+28)))
-  if(/^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/.test(filename))files.set(filename,{at:u32(p+42),size:u32(p+20),method:u16(p+10)})
-  p+=46+u16(p+28)+u16(p+30)+u16(p+32)
- }
- let left=10*1024*1024
- async function xml(file){
-  const {at,size,method}=files.get(file)
-  if(u32(at)!==0x04034b50||![0,8].includes(method)||u16(at+6)&1)throw Error('请使用未加密的标准 Excel 文件。')
-  const start=at+30+u16(at+26)+u16(at+28)
-  let stream=new Blob([bytes.subarray(start,start+size)]).stream()
-  if(method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
-  const reader=stream.getReader(),chunks=[]
-  while(true){
-   const {value,done}=await reader.read()
-   if(done)break
-   if((left-=value.length)<0){reader.cancel();throw Error('表格解压后过大，请只保留地点列。')}
-   chunks.push(value)
-  }
-  const raw=await new Blob(chunks).text()
-  if(/<!DOCTYPE|<!ENTITY/i.test(raw))throw Error('不支持这种表格结构。')
-  const doc=new DOMParser().parseFromString(raw,'application/xml')
-  if(doc.querySelector('parsererror'))throw Error('无法读取表格内容。')
-  return doc
- }
- const nodes=(el,k)=>Array.from(el.getElementsByTagNameNS('*',k))
- const textOf=el=>nodes(el,'t').map(t=>t.textContent).join('')
- const strings=files.has('xl/sharedStrings.xml')?nodes(await xml('xl/sharedStrings.xml'),'si').map(textOf):[]
- const pages=[...files.keys()].filter(n=>n.includes('worksheets')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
- const result=[]
- for(const page of pages.slice(0,10)){
-  const rows=[]
-  for(const row of nodes(await xml(page),'row')){
-   if(rows.length>=5001)throw Error('表格行数太多，请先筛选。')
-   let r=[]
-   for(const c of nodes(row,'c')){
-    if(nodes(c,'f').length)continue
-    const col=(c.getAttribute('r')||'').match(/^[A-Z]+/)?.[0]
-    const i=col?Array.from(col).reduce((v,ch)=>v*26+ch.charCodeAt(0)-64,0)-1:r.length
-    if(i>255)continue
-    const type=c.getAttribute('t'),v=nodes(c,'v')[0]?.textContent||''
-    r[i]=type==='s'?strings[Number(v)]||'':type==='inlineStr'?textOf(c):v
-   }
-   rows.push(r)
-  }
-  result.push(rows)
- }
- return result
-}
-function tableEntries(tables){
- const found=new Map()
- for(const rows of tables){
-  let head=-1,name=-1,city=-1,lng=-1,lat=-1,xy=-1
-  for(let i=0;i<Math.min(20,rows.length);i++){
-   const index=re=>rows[i].findIndex(v=>re.test(String(v||'').trim().replace(/[\s*＊]/g,'')))
-   name=index(/^(?:地点名称|地名|地点|名称|标记名称|标记名|点位名称|位置名称|收藏名称|标题|门店名称|店名|POI名称|景点名称|name|title)(?:[（(].*)?$/i)
-   if(name<0)continue
-   head=i;city=index(/^(城市|所在城市|市|城市名|地级市|city|cityname)$/i)
-   lng=index(/^(经度|longitude|lng|lon|高德经度)(?:[（(].*)?$/i)
-   lat=index(/^(纬度|latitude|lat|高德纬度)(?:[（(].*)?$/i)
-   xy=index(/^(经纬度|位置坐标|坐标|location|高德坐标)(?:[（(].*)?$/i)
-   break
-  }
-  if(head<0)continue
-  for(const row of rows.slice(head+1)){
-   const n=String(row[name]||'').trim(),c=cityName(String(row[city]||''))
-   if(!n||n.length>70||c.length>14||/[\r\n|｜]|https?:\/\/|^[=+@]/i.test(n+c))continue
-   const line=c?c+'｜'+n:n
-   const pair=point(row[xy])||point([row[lng],row[lat]])
-   if(!found.has(line)||pair)found.set(line,pair)
-  }
- }
- return found
-}
-$('tableFile').onchange=async()=>{
- const file=$('tableFile').files[0];$('tableFile').value=''
- if(!file)return
- const ticket=++epoch
- try{
-  if(file.size>4*1024*1024||!/\.(xlsx|tsv|csv)$/i.test(file.name))throw Error('请使用 4 MB 内的 XLSX 或 UTF-8 CSV。')
-  txt('ocrNote','正在本机读取地点表格…')
-  const buf=await file.arrayBuffer()
-  const tables=/\.xlsx$/i.test(file.name)?await xlsxRows(buf):[csvRows(new TextDecoder('utf-8',{fatal:true}).decode(buf))]
-  if(ticket!==epoch||!$('form').open)return
-  const data=tableEntries(tables)
-  if(!data.size)throw Error('未找到地点列。请将第一行的地点列标题改为「名称」，也可复制地点名称直接粘贴。')
-  clearImport()
-  const lines=Array.from(data.keys()).slice(0,500)
-  $('photoText').value=lines.slice(0,30).join('\n').slice(0,16000)
-  parsePhoto(false,lines,data)
-  txt('ocrNote','共读取 '+data.size+' 个地点。'+(data.size>500?'显示前 500 个，请先在表格中筛选。':'')+'每人最多加入 30 个地点，请核对所在城市和高德坐标。')
- }catch(e){
-  if(ticket!==epoch||!$('form').open)return
-  const msg=/^[\u3400-\u9fff]/.test(e.message)?e.message:'请将文件另存为 UTF-8 CSV，或复制地点列粘贴。'
-  txt('ocrNote',msg);warn('未能导入表格',msg,'text')
- }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 let epoch=0,previewUrl='',review=[]
 function jump(el){el.focus({preventScroll:true});el.scrollIntoView({block:'center'})}
@@ -1694,7 +1822,7 @@ function warn(title,message,type='photo'){
  if(!$('feedback').open)$('feedback').showModal()
 }
 $('dismiss').onclick=()=>$('feedback').close()
-$('faves').onclick=()=>{$('ocrBox').open=true;$('lookup').open=false;jump($('tableFile'))}
+$('faves').onclick=()=>{$('ocrBox').open=true;$('lookup').open=false;$('ocrBox').scrollIntoView({block:'start'})}
 function resetReview(){
  review=[];$('photoLines').replaceChildren();show('chooseBar',false);show('append',false);txt('ocrNote','')
 }
@@ -1719,7 +1847,7 @@ function candidates(raw,auto=false){
   if(/^(?:全部|全部收藏|我的收藏夹?|收藏地点|收藏的地点|收藏夹?|关注|分享|点赞|评论|展开|首页|推荐|搜索|打卡|地图|已关注|返回|导航|取消|我的|附近|路线|编辑|高德地图|小红书|大众点评|打开|图片|截图|已收藏|收藏列表|新建收藏夹|去这里|距离.*|\d+(?:\.\d+)?\s*(?:km|m|米|公里|条评论|人收藏|个地点))$/i.test(s))return
   const hits=known.filter(n=>s.includes(n))
   if(s.includes('｜')||s.includes('|')){if(/^[^|｜]{1,14}[|｜][^|｜]+$/.test(s))out.add(s.replace('|','｜'));return}
-  if(hits.length&&!/(餐厅|饭店|咖啡|酒楼|茶馆|酒店|店|分店|公寓)/.test(s)){hits.forEach(n=>out.add(n));return}
+  if(auto&&hits.length&&!/(餐厅|饭店|咖啡|酒楼|茶馆|酒店|店|分店|公寓)/.test(s)){hits.forEach(n=>out.add(n));return}
   if(!auto||/(公园|地铁站|车站|博物馆|美术馆|广场|故居|中心|机场|码头|景区|乐园|酒店|民宿|咖啡|餐厅|茶馆|酒楼|饭店|大厦|大桥|古镇|书店|大学|寺|庙|路|街|巷|园|湖|山|店|馆|塔|岛|湾|站|城|村|桥|坊|场|院|寺|区)(?:[（(].*[)）])?$/.test(s))out.add(s)
  }
  for(let line of raw.split(/\r?\n/)){
@@ -1737,7 +1865,7 @@ function candidates(raw,auto=false){
   }
   const titles=[...line.matchAll(/【([^】]+)】/g)].map(m=>m[1]).filter(n=>!['高德地图','位置','收藏夹','地点'].includes(n))
   if(titles.length)titles.forEach(take)
-  else line.replace(/【(高德地图|位置|收藏夹|地点)】/g,'').split(/[、；;→]/).forEach(take)
+  else {const plain=line.replace(/【(高德地图|位置|收藏夹|地点)】/g,'');(auto||urls.length?plain.split(/[、；;→]/):splitPlaces(plain)).forEach(take)}
  }
  return [...out].slice(0,30)
 }
@@ -1770,11 +1898,26 @@ function drawReview(){
   const city=node('small',item.city+(item.xy?' · 有坐标':''))
   t.oninput=()=>{item.line=t.value.trim();item.xy='';item.city=resolvePlace(item.line,-1).city||'待核对';city.textContent=item.city}
   row.append(tick,t,city);target.append(row)
+  const tools=node('div','');tools.className='tgTools';target.append(tools)
+  function updateReview(){
+   tools.replaceChildren()
+   const p=resolvePlace(item.line,-1)
+   const ref=getPin((p.city||'')+'｜'+p.name)
+   if(!item.xy&&ref&&(!item.address||item.share)){item.xy=ref[0];city.textContent=item.city+' · 已有坐标'}
+   const href=item.xy?amap('marker',{markers:item.xy+','+p.name,callnative:'0'}):searchUrl(p.city||'',p.name)
+   if(item.share)tools.append(external('查看高德原地点 ↗',item.share))
+   const check=node('button',item.xy?'确认位置':'确认名称，稍后定位')
+   check.type='button';check.onclick=()=>{tick.checked=item.checked=true;refresh();check.textContent='已勾选'}
+   tools.append(external(item.xy?'高德查看标记 ↗':'高德核对地点 ↗',href),check)
+   bindUI(tools,p.name,xy=>{item.xy=xy;city.textContent=item.city+' · 已定位';tick.checked=item.checked=true;refresh();updateReview()})
+  }
+  t.addEventListener('input',updateReview);updateReview()
+
   if(item.address){
    const box=node('div','');box.className='verifyAddr'
    const addr=node('input','');addr.value=item.address;addr.maxLength=95;addr.setAttribute('aria-label','核对详细地址')
    const link=external('在高德核对地址',searchUrl(item.city==='待核对'?'':item.city,addr.value))
-   const sync=()=>{item.address=addr.value.trim();link.href=searchUrl(item.city==='待核对'?'':item.city,item.address);link.hidden=!item.address}
+   const sync=()=>{item.address=addr.value.trim();item.xy='';city.textContent=item.city;updateReview();link.href=searchUrl(item.city==='待核对'?'':item.city,item.address);link.hidden=!item.address}
    addr.oninput=sync;t.addEventListener('input',sync)
    box.append(node('small','详细地址 · 与店名一起保存，请核对楼层和铺号'),addr,link);target.append(box)
    if(TogetherMap.active){
@@ -1794,7 +1937,7 @@ function drawReview(){
       results.textContent=pois.length?'请点选对应分店，保留截图地址':'未匹配到，请修改店名后再查。'
       for(const hit of rankBranches(pois,p.name,item.address)){
        const b=node('button',hit.name+' · '+hit.address);b.type='button'
-       b.onclick=()=>{item.xy=hit.location;item.checked=tick.checked=true;city.textContent=p.city+' · 已定位';results.textContent='已选 '+hit.name;find.textContent='更换门店';refresh()}
+       b.onclick=()=>{item.xy=hit.location;item.checked=tick.checked=true;city.textContent=p.city+' · 已定位';results.textContent='已选 '+hit.name;find.textContent='更换门店';refresh();updateReview()}
        results.append(b)
       }
      }catch{if(ticket===id)results.textContent='暂时无法匹配，可先保存地址。'}finally{if(id===ticket)find.disabled=false}
@@ -1809,12 +1952,12 @@ $('filterCity').onchange=drawReview
 function parsePhoto(auto=false,tableLines=null,tablePins=null){
  resetReview()
  const raw=$('photoText').value
- const store=tableLines?null:business(raw)
+ const store=sharedPlace(raw)||((auto||previewUrl)?business(raw):null)
  const pins=tablePins||linkedPoints(raw)
  const lines=tableLines||[...new Set([...pins.keys(),...candidates(raw.split('\n').filter(l=>!linkedPoints(l).size).join('\n'),auto)])].slice(0,30)
- review=store?[{line:(store.city?store.city+'｜':'')+store.name,city:store.city||resolvePlace(store.name,-1).city||'待核对',address:store.address,checked:false}]:lines.map(line=>({line,xy:pins.get(line),city:resolvePlace(line,-1).city||'待核对',checked:false}))
+ review=store?[{line:(store.city?store.city+'｜':'')+store.name,city:store.city||resolvePlace(store.name,-1).city||'待核对',address:store.address,share:store.url,checked:false}]:lines.map(line=>({line,xy:pins.get(line),city:resolvePlace(line,-1).city||'待核对',checked:false}))
  if(!review.length){
-  const msg=auto?'请保留完整店名及地址，裁掉海报后重试。也可以用手机相册提取文字，粘贴到输入框。':/https?:\/\//.test(raw)?'链接中没有可读取的地点名。请复制带名称的分享文字，或选择收藏夹列表截图。':'请粘贴清晰的地名，每行一个，例如「拙政园」。'
+  const msg=auto?'请保留完整店名及地址，裁掉海报后重试。也可以用手机相册提取文字，粘贴到输入框。':/https?:\/\//.test(raw)?'短链接中没有地点名或坐标。请粘贴含店名的完整分享文字，或上传门店截图。':'请粘贴清晰的地名，用空格或换行分隔，例如「拙政园」。'
   txt('ocrNote',msg);if(auto)txt('fileResult','已选图，未识别到地点')
   warn(auto?'未识别到地点':'未提取到地点',msg,auto?'photo':'text');return
  }
@@ -1822,7 +1965,7 @@ function parsePhoto(auto=false,tableLines=null,tablePins=null){
  for(const city of new Set(review.map(x=>x.city)))menu.add(new Option(city,city))
  show('chooseBar',true);show('append',true);drawReview()
  txt('ocrNote','找到 '+review.length+' 个候选地点。请核对后勾选，城市可在加入后修改。'+(review.length===30?' 本次仅显示前 30 个。':''))
- if(store)txt('ocrNote','已提取门店信息。请先核对城市、店名和地址，再勾选加入。地址尚未定位。')
+ if(store)txt('ocrNote',review[0].xy?'已找到位置，请核对高德标记后确认。':'请核对地点和地址，确认名称后也可以稍后定位。')
  if(auto)txt('fileResult','找到 '+review.length+' 个候选地点，请核对')
  $('ocrNote').scrollIntoView({block:'center'})
 }
@@ -1833,7 +1976,7 @@ $('append').onclick=()=>{
   if(!item.checked||($('filterCity').value&&item.city!==$('filterCity').value))continue
   const p=resolvePlace(item.line,-1)
   if(!p.name||/https?:\/\//i.test(p.name)){skipped++;continue}
-  const before=namesIn().length;addLine(p.name,p.city);rememberPoint(p.name,p.city,item.xy)
+  const before=namesIn().length;addLine(p.name,p.city);rememberPoint(p.name,p.city,item.xy);fillMatches()
   if(item.address&&namesIn().length>before)pendingAddresses.set((p.city||'')+'｜'+p.name,item.address)
   if(namesIn().length>before){item.checked=false;count++}else skipped++
  }
@@ -1899,7 +2042,7 @@ async function browserOCR(image,active){
  if(location.protocol==='file:')throw Error('file')
  if(stopRead)stopRead()
  if(!reader)reader=new Worker('./reader.js')
- txt('fileResult','正在加载中文识别组件，首次约 21 MB…')
+ txt('fileResult','正在加载中文识别组件，首次使用请稍候…')
  return new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>finish(null,'time'),110000)
   function finish(lines,err){
@@ -1963,7 +2106,7 @@ $('photo').onchange=async()=>{
   if(!active())return
   txt('fileResult','图片处理失败');txt('ocrNote',msg);warn('无法识别这张图片',msg)
  }
- if(file.size>8388608)return fail('图片超过 8 MB。请裁剪后重新选图。')
+ if(file.size>8388608)return fail('图片过大。请裁剪后重新选图。')
  if(!file.size||(!/^image\/(?:png|jpeg|webp|gif|bmp|avif|heic|heif)$/i.test(file.type)&&!(!file.type&&/\.(png|jpe?g|webp|heic|heif)$/i.test(file.name))))return fail('请选取有效的图片，建议使用 PNG 或 JPG 截图。')
  try{
   previewUrl=URL.createObjectURL(file)
@@ -2120,6 +2263,7 @@ $('save').onclick=()=>act(()=>{
  if(!name)throw Error('请填写昵称。')
  if(room.people.some(p=>p.id!==who.id&&p.name===name))throw Error('昵称重复，请换一个。')
  const rows=namesIn().map(resolvePlace)
+ if(rows.some(p=>/https?:\/\//i.test(p.name)))return warn('请先解析链接','在「导入收藏」中粘贴分享文字，再点提取地点。','text')
  const found=[...new Set(rows.map(p=>p.city).filter(Boolean))];if(mode==='local'&&found.length===1)for(const p of rows)if(!p.city)p.city=found[0]
  if(rows.length>30)throw Error('每位成员最多填写 30 个地点。')
  if(rows.some(p=>!p.city||!p.name||p.city.length>14||p.name.length>90||/[|｜]/.test(p.city)))return warn('请核对地点和城市','部分地点未匹配到城市或格式有误。请在清单下方补充或修改城市。','cities')
@@ -2364,4 +2508,3 @@ for(const k of ['nick','cities'])$(k).onkeydown=e=>{if(e.key==='Enter'&&!e.isCom
 
 loadTrips();home()
 </script></html>
-
