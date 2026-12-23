@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.7.1 · 网页体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V3.8.0 · 网页体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -569,6 +569,73 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 #room .tgStage small{font-size:12px}
 .atlas .travelModes{flex:1 1 320px;min-width:0}
 @media(max-width:650px){#form .formGrid{grid-template-columns:minmax(0,1fr)}.tgTop{align-items:center}.tgTop strong{font-size:15px}.tgTop label{font-size:12px}.tgJourney{padding:10px}.tgCards button{padding:8px 10px}.tgRun button{flex:1 1 140px}.tgRun{max-height:145px;overflow:auto}.tgStage{font-size:13px}}
+#room .atlas [hidden]{display:none!important}
+#room .atlas{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.atlas>*{min-width:0}
+#room .routeSummary{grid-column:1/-1;margin:0}
+.panel38,.rail38{min-width:0}
+.panel38{position:relative}
+.switch38{display:flex;width:fit-content;gap:3px;background:#edf3f1;padding:4px;border-radius:14px;margin-bottom:10px}
+#room .switch38 button{font-size:13px;border:none;background:transparent;padding:8px 16px;border-radius:11px;color:#41635d}
+#room .switch38 button[aria-pressed=true]{color:#125b51;background:white;box-shadow:0 2px 6px #062c2415;font-weight:700}
+#room .atlas .map38,#room .atlas .amapFrame{height:clamp(350px,48svh,610px);border-radius:18px}
+#room .panel38 .atlasView:empty{display:none}
+#room .tgStage small:empty{display:none}
+#room .panel38 .atlasView:has(.amapFrame){padding:0}
+#room .atlas .switch38 button:last-child{order:-1}
+.map38{position:relative;overflow:hidden;background:#ebf4f1 radial-gradient(#abc7bf 0.8px,transparent 1px) 0 0/18px 18px}
+.map38>svg{width:100%;height:100%;display:block}
+#room .map38 .marker38{color:white;display:grid;place-items:center;position:relative;border:2px solid white;border-radius:30px;min-height:32px;min-width:32px;padding:0 6px;line-height:1;font-size:13px;box-shadow:0 3px 9px #153e3640}
+#room .map38>.marker38{position:absolute;transform:translate(-50%,-50%)}
+.marker38 span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);background:white;color:#173b34;border-radius:7px;box-shadow:0 2px 6px #163e3620;padding:4px 6px;font-size:12px;font-weight:650;white-space:nowrap;max-width:98px;text-overflow:ellipsis;overflow:hidden}
+.legend38{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:34px;color:#53716a;font-size:12px}
+.detail38{font-size:13px;font-weight:600;color:#14665a}
+.drawer38{background:#fff;border:1px solid #dfeae6;border-radius:18px;padding:14px}
+.drawer38 summary{cursor:pointer;font-size:15px;font-weight:650;color:#163e36}
+#room .tgRun{display:grid;gap:8px;overflow:visible;padding:12px 0 0}
+#room .tgRun button{border:0;border-left:3px solid #b7d7cd;border-radius:0 12px 12px 0;background:#f6f9f8;color:#25463f;padding:12px 12px 12px 16px;line-height:1.55;width:100%}
+#room .tgRun button[aria-pressed=true]{background:#def3eb;color:#00594d;border-color:#007465}
+#room .tgRun span{font-size:12px}
+#room .tgRun .tgCaption{font-size:12px;line-height:1.65;color:#647c76}
+#room .tgJourney{margin:0 0 12px;padding:14px;border-radius:18px}
+#room .tgCards button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#room .tgStage{margin:7px 0 10px;gap:5px 12px}
+#room .tgStage strong{flex:1 1 100%;font-size:16px;color:#143e36}
+#room .atlasTools{margin-bottom:5px}
+#room .travelModes{flex:1 1 100%;order:-1}
+#room .transport{padding:8px 2px}
+#room .atlas .legPick{flex:1 1 120px;width:0}
+#room .atlasTools .strategy{flex:0 1 112px}
+#room .atlasCaption{display:none}
+@media(min-width:901px){
+ main:has(.planning:not([hidden])){max-width:1400px;width:95%}
+ #room .atlas:has(.tgJourney){grid-template-columns:minmax(300px,32%) minmax(0,1fr);gap:14px 24px}
+ #room .atlas>.pointNotice,#room .atlas>h2{grid-column:1/-1}
+ #room .tgCards{display:grid;max-height:246px}
+ #room .tgCards button{grid-template-columns:minmax(0,1fr) auto}
+ #room .tgCards button span{grid-column:1/-1;grid-row:2}
+ #room .tgCards button small{grid-row:1;grid-column:2}
+ #room .tgTop strong{font-size:15px}
+ .rail38:empty{display:none}
+}
+@media(max-width:900px){
+ .rail38{display:contents}
+ .tgJourney{order:0}
+ #room .tgJourney{padding:10px;margin:0}
+ .panel38{order:1}
+ .drawer38{order:2}
+ #room .atlas{gap:8px}
+ #room .atlas .map38,#room .atlas .amapFrame{height:clamp(295px,40svh,460px)}
+ #room .tgCards button{font-size:12px;padding:8px 10px}
+ #room .tgTop strong{font-size:14px}
+ #room .switch38{margin:0 auto 7px}
+ #room .tgTop label,#room .tgTop small{font-size:12px}
+ #room .atlasTools select{font-size:13px}
+ #room .panel38 .tgStage{position:relative;background:white;box-shadow:0 4px 18px #193c3412;padding:12px;border-radius:16px;border:1px solid #e4eeea}
+ #room .tgStage strong{font-size:14px}
+ #room .tgStage span{font-size:12px}
+ #room .atlasStops{padding:5px 0}
+}
 </style><main>
 <header>
 <div class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path fill="#13635e" d="M1 22 46 2 33 40 20 29l14-17-18 14z"/><path fill="#429789" d="m16 28 14-11-10 13-4 10z"/><circle cx="9" cy="9" r="4.5" fill="#ec8b4c"/></svg>一起出发 <span>TogetherGo</span></div>
@@ -610,7 +677,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V3.7.1　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<footer>一起出发　·　V3.8.0　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>只调整本次路线，未选地点仍保留在成员清单中。</p>
@@ -1341,7 +1408,7 @@ async function refreshDuration(data){
  if(!data)return
  const d=await planAPI(data)
  const entry=tgCache.get(JSON.stringify(data))
- if(entry&&d.seconds>0)entry.minutes=Math.ceil(d.seconds/60)
+ if(entry&&d.seconds>0){entry.minutes=Math.ceil(d.seconds/60);entry.line=d.line}
 }
 
 
@@ -1607,6 +1674,28 @@ function showFullJourney(keys,parts){
  display(0)
 }
 
+let sdk38
+function loadAtlas(){
+ if(window.AMap?.Map)return Promise.resolve(window.AMap)
+ if(!sdk38)sdk38=planAPI({kind:'sdk'}).then(({map})=>new Promise((resolve,reject)=>{
+  if(!map)return reject(Error())
+  window._AMapSecurityConfig={serviceHost:new URL('/_AMapService',tgService).href}
+  const script=document.createElement('script'),cb='tgInit'+Date.now()
+  const timeout=setTimeout(()=>reject(Error()),14000)
+  window[cb]=()=>{clearTimeout(timeout);resolve(window.AMap);delete window[cb]}
+  script.onerror=()=>{clearTimeout(timeout);delete window[cb];reject(Error())}
+  script.src='https://webapi.amap.com/maps?'+new URLSearchParams({v:'2.0',key:map,callback:cb})
+  document.head.append(script)
+ })).catch(e=>{sdk38=null;throw e})
+ return sdk38
+}
+const atlasInstances=new Map()
+function cleanAtlas(){
+ for(const [el,m] of atlasInstances)if(!el.isConnected){m.destroy();atlasInstances.delete(el)}
+}
+if(document.body&&typeof MutationObserver!=='undefined')new MutationObserver(cleanAtlas).observe(document.body,{childList:true,subtree:true})
+
+
 function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  if(!stops.length)return
  const inline=!!notify
@@ -1732,6 +1821,11 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
     add('span',leg.label+' · '+minutesLabel(t),'',b)
    }
   }
+  const arrive=focus===0?(rows.length?rows[0].from-(room.pauseMinutes??60):at):rows[focus-1]?.at
+  detail.textContent='第 '+(focus+1)+' 站 · '+placeName(stops[focus])+(commute&&Number.isFinite(arrive)?' · '+clock(arrive)+' '+(focus?'到达':'集合')+' · 停留 '+(room.pauseMinutes??60)+' 分钟':'')
+  if(commute&&Number.isFinite(at))heading.textContent='游玩时间轴 · '+stops.length+' 站 · 约 '+clock(at+(room.pauseMinutes??60))+' 结束'
+  if(commute&&!Number.isFinite(at))heading.textContent='游玩时间轴 · '+stops.length+' 站'
+  draw38()
   add('small','估算按直线距离和常用速度计算。高德用时按查询时路线计算，计划时刻供参考。','tgCaption',run)
  }
  function refreshTimes(){
@@ -1755,6 +1849,155 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  const view=add('div','','atlasView')
  const meta=add('div','','atlasMeta')
  const locate=add('div','','locate')
+ function schematic(){
+  canvas.replaceChildren()
+  const points=[...originPairs.map((p,i)=>({xy:coord(p.start),name:p.person.name,i,p})),...stops38()].filter(s=>s.xy)
+  if(!points.length)return
+  const w=Math.max(260,canvas.clientWidth),h=Math.max(300,canvas.clientHeight)
+  const xs=points.map(x=>x.xy[0]),ys=points.map(x=>x.xy[1])
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cos=Math.cos((y0+y1)*Math.PI/360)
+  const scale=Math.min((w-112)/Math.max(.00001,(x1-x0)*cos),(h-108)/Math.max(.00001,y1-y0))
+  const xy=([x,y])=>[w/2+(x-(x0+x1)/2)*scale*cos,h/2-((y-(y0+y1)/2)*scale)]
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  canvas.append(svg)
+  for(const p of edges){
+   const a=coord(p.start),b=coord(p.end)
+   if(!a||!b)continue
+   const path=document.createElementNS(svg.namespaceURI,'polyline')
+   const line=tgCache.get(JSON.stringify(data38(p)))?.line
+   path.setAttribute('points',(line?.length>1?line:[a,b]).map(pt=>xy(pt).join(',')).join(' '))
+   path.setAttribute('fill','none');path.setAttribute('stroke',p.person?colors[originPairs.indexOf(p)%colors.length]:'#007866')
+   path.setAttribute('stroke-width',p===item?5:3);if(!(line?.length>1))path.setAttribute('stroke-dasharray','7 5')
+   svg.append(path)
+  }
+  const used=[]
+  for(const {name,i,p,xy:location} of points){
+   const [x,y]=xy(location)
+   let top=y
+   for(let k=1;k<points.length&&used.some(([u,v])=>Math.abs(u-x)<88&&Math.abs(v-top)<49);k++)top=Math.max(26,Math.min(h-44,y+(k%2?1:-1)*Math.ceil(k/2)*50))
+   if(top!==y){
+    const link=document.createElementNS(svg.namespaceURI,'line')
+    for(const [key,val] of Object.entries({x1:x,x2:x,y1:y,y2:top,stroke:'#859890'}))link.setAttribute(key,val)
+    svg.append(link)
+   }
+   used.push([x,top])
+   const b=add('button','','marker38',canvas)
+   b.style.cssText='left:'+x+'px;top:'+top+'px;background:'+(p?colors[i%colors.length]:'#006855')
+   b.append(node('b',p?'起':i+1),node('span',name))
+   b.onclick=()=>p?choose(p):chips[i].click()
+  }
+  badge.textContent='位置示意 · 虚线不代表实际道路'
+  const n=edges.filter(available).length;calc.hidden=!n;calc.textContent='核对 '+Math.min(n,5)+' 段用时'
+ }
+
+ const rail=add('div','','rail38'),panel=add('div','','panel38')
+ if(commute)rail.append(commute)
+ const drawer=add('details','','drawer38',rail)
+ drawer.open=typeof matchMedia==='undefined'||matchMedia('(min-width: 901px)').matches
+ const heading=add('summary','游玩时间轴 · '+stops.length+' 站','',drawer)
+ drawer.append(run)
+ if(!commute){drawer.hidden=true;rail.hidden=true}
+ const switcher=add('div','','switch38',panel)
+ const all=add('button','全景地图','',switcher),one=add('button','当前路段','',switcher)
+ const canvas=add('div','','map38',panel)
+ const legend=add('div','','legend38',panel)
+ const badge=add('span','','',legend)
+ const calc=add('button','核对各段','quiet',legend)
+ const detail=add('div','','detail38',panel)
+ detail.setAttribute('aria-live','polite')
+ panel.append(view,stageInfo,controls,meta,locate)
+ root.append(rail,panel)
+ let showAll=false,map38,fit38=true,version38=0,broken=false,ready38=false
+ const originPairs=pairs.filter(p=>p.person),edges=[...originPairs,...legs]
+ const colors=['#7954c9','#df6a32','#296bc0','#b54877','#887217']
+ const coord=k=>getPin(k)?.[0]?.split(',').map(Number)
+ const stops38=()=>stops.map((key,i)=>({name:placeName(key),xy:coord(key),i}))
+ const data38=p=>({kind:'time',city:cityOf(p.start),mode:p===item?how:selectedMode(p),points:[getPin(p.start)?.[0],getPin(p.end)?.[0]],policy:p===item?policy:''})
+ function available(p){return travelTime(p,p===item?how:selectedMode(p),p===item?policy:'').data}
+ function draw38(){
+  if(broken&&showAll&&mapsOn){schematic();return}
+  if(!ready38||!showAll||!mapsOn||!canvas.isConnected)return
+  const A=window.AMap,objects=[],marks=[]
+  map38.clearMap()
+  let dashed=0,missing=0
+  function pin(xy,color,label,name,click,idx){
+   if(!xy){missing++;return}
+   const el=node('button','');el.type='button';el.className='marker38';el.style.background=color
+   el.setAttribute('aria-label',label+' '+name);el.title=name
+   el.append(node('b',label),node('span',name))
+   const m=new A.Marker({position:xy,content:el,anchor:'center',zIndex:idx?220:160})
+   m.on('click',click);marks.push(m)
+  }
+  for(const p of edges){
+   const a=coord(p.start),b=coord(p.end)
+   if(!a||!b||a.join()===b.join())continue
+   const cached=tgCache.get(JSON.stringify(data38(p)))
+   const line=cached?.until>Date.now()?cached.line:null
+   const real=line?.length>1
+   if(!real)dashed++
+   const active=p===item,stroke=p.person?colors[originPairs.indexOf(p)%colors.length]:'#007866'
+   const route=new A.Polyline({path:real?line:[a,b],strokeColor:stroke,strokeWeight:active?7:4,strokeOpacity:active?1:.73,strokeStyle:real?'solid':'dashed',isOutline:!!real,outlineColor:'#ffffff',borderWeight:1,showDir:!!real,zIndex:active?90:35})
+   route.on('click',()=>choose(p));objects.push(route)
+  }
+  originPairs.forEach((p,i)=>pin(coord(p.start),colors[i%colors.length],p.person.name.slice(0,2),p.person.origin,()=>choose(p),p===item))
+  for(const {xy,name,i} of stops38())pin(xy,'#006855',String(i+1),name,()=>chips[i].click(),focus===i)
+  map38.add([...objects,...marks])
+  if(fit38&&marks.length){
+   map38.setFitView(marks,true,[58,74,64,74],15);fit38=false
+  }
+  badge.textContent=(originPairs.length?'彩色起点 · 绿色游玩站':'绿色游玩站')+(dashed?' · 虚线仅示意':'')+(missing?' · '+missing+' 处待定位':'')
+  const n=edges.filter(available).length
+  calc.hidden=!n;calc.textContent='核对 '+Math.min(n,5)+' 段用时'
+ }
+ calc.onclick=async()=>{
+  if(calc.disabled)return
+  calc.disabled=true
+  const id=version38
+  let failed=0
+  for(const d of edges.map(available).filter(Boolean).slice(0,5)){
+   if(id!==version38||!root.isConnected)break
+   try{await refreshDuration(d)}catch{failed++}
+  }
+  calc.disabled=false
+  if(id===version38&&root.isConnected){drawTimes();if(failed)badge.textContent+=' · 部分仍为估算'}
+ }
+ function mapMode(edit=false){
+  const id=++version38
+  const eligible=mapsOn&&!edit&&[...stops,...originPairs.map(p=>p.start)].some(coord)
+  switcher.hidden=!eligible
+  const on=showAll&&eligible
+  all.setAttribute('aria-pressed',String(on));one.setAttribute('aria-pressed',String(!on))
+  view.hidden=on;canvas.hidden=legend.hidden=!on
+  detail.hidden=!eligible
+  if(!eligible){if(!mapsOn||edit)showAll=false;return}
+  if(!on){return}
+  if(broken){schematic();return}
+  if(ready38){map38.resize?.();fit38=true;draw38();return}
+  schematic();badge.textContent='正在加载高德地图 · 虚线仅示意';calc.hidden=true
+  const fallback=()=>{
+   if(id!==version38||!root.isConnected||ready38)return
+   broken=true;schematic()
+  }
+  setTimeout(fallback,16000)
+  requestAnimationFrame(async()=>{
+   try{
+    const A=await loadAtlas()
+    if(id!==version38||!root.isConnected)return
+    if(broken)return
+    if(!map38){
+     canvas.replaceChildren()
+     map38=new A.Map(canvas,{center:coord(stops[0])||stops38().find(x=>x.xy)?.xy||coord(originPairs[0].start),zoom:12,viewMode:'2D',resizeEnable:true,showIndoorMap:false})
+     atlasInstances.set(canvas,map38)
+    }
+    ready38=true;broken=false;draw38()
+   }catch{ready38=false;fallback()}
+  })
+ }
+ all.onclick=()=>{showAll=true;fit38=true;paint()}
+ one.onclick=()=>{showAll=false;paint()}
+
+
  const fit=()=>{const el=chips[focus];if(!el||!strip.isConnected)return
   const a=el.getBoundingClientRect(),b=strip.getBoundingClientRect()
   if(a.left<b.left||a.right>b.right)strip.scrollLeft+=a.left-b.left-(b.width-a.width)/2
@@ -1852,12 +2095,13 @@ function jumps(){
   strategy.value=policy
   controls.hidden=pick.hidden&&modes.hidden&&strategy.hidden
   root.querySelector('.pointNotice')?.remove()
+  mapMode(edit)
   refreshTimes()
   TogetherMap.release(view);view.replaceChildren();meta.replaceChildren();locate.replaceChildren();locate.hidden=true
   if(!mapsOn&&!missing.length){
    const b=add('button',end&&!missing.length?'在这里查看高德路线':'在这里查看高德地图','primary',view)
    b.onclick=()=>{mapsOn=true;paint()}
-   add('small','开启后仅将所选点位或搜索词发送至路线服务及高德。','',view)
+   add('small','开启后将行程起点和站点坐标用于高德地图与路线查询。','',view)
    return
   }
   const single=missing[missingIndex]||keys[0]
@@ -1892,11 +2136,12 @@ function jumps(){
      if(ok||!frame.isConnected)return
      frame.hidden=false;frame.src=src;if(summary)meta.prepend(node('strong',summary));add('small',summary?'备用地图可能显示不同方案':(error||'暂未获得路线')+' · 备用地图','liveFallback',meta);const again=add('button','重新加载','quiet',meta);again.onclick=()=>paint()
     })
-   }else frame.src=src
+   }else if(!view.hidden)frame.src=src
+   else frame.remove()
    const inferred=keys.filter(k=>landmarkAliases[k]&&!room.coordinates?.[k]&&!placeName(landmarkAliases[k]).endsWith(placeName(k)))
    if(inferred.length){
     const warning=add('div','','pointNotice',root)
-    view.before(warning)
+    panel.before(warning)
     const key=inferred[0],pin=getPin(key)
     add('span','「'+placeName(key)+'」暂按'+pin[1]+'（友谊西路 72 号）预览。','',warning)
     const accept=add('button','确认地点','quiet',warning)
