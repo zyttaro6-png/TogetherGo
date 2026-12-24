@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.2.1 · 网页体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.3.0 · 网页体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -733,7 +733,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V4.2.1　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<footer>一起出发　·　V4.3.0　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>只调整本次路线，未选地点仍保留在成员清单中。</p>
@@ -1249,7 +1249,7 @@ async function callLocal(path,body=''){
  const r=await fetch(path,{method:'POST',headers:{'X-Trip':'local'},body,signal:AbortSignal.timeout(28000)})
  const d=await r.json();if(d.error)throw Error(d.error);return d
 }
-TogetherMap.configReady.then(d=>{searchOK=d.search;txt('ocrHelp','图片只在本机识别。首次加载稍慢，网络较慢可直接粘贴文字。');if(d.search){txt('findLabel','高德搜索 · 每次点击查询一次');txt('scope','点击查找会把城市和关键词交给高德，最多显示 5 个结果。')}}).catch(()=>{})
+TogetherMap.configReady.then(d=>{searchOK=d.search;txt('ocrHelp','图片仅在本机处理。首次下载约 21 MB，失败会切换线路。也可复制相册中的店名到高德搜索。');if(d.search){txt('findLabel','高德搜索 · 每次点击查询一次');txt('scope','点击查找会把城市和关键词交给高德，最多显示 5 个结果。')}}).catch(()=>{})
 const referencePoints={
  '广州｜广州白鹅潭万象城':['113.235656,23.103307','广州白鹅潭万象城'],
  '西安｜西安博物院':['108.941673,34.238589','西安博物院'],
@@ -1315,12 +1315,33 @@ function linkedPoints(raw){
  return m
 }
 const tgService='https://togethergo-trips-b26.maltedrose5.chatgpt.site/planner'
+let preferRelay44=false
 const tgCache=new Map()
 async function planAPI(data){
  const key=JSON.stringify(data),prev=tgCache.get(key)
  if(prev&&prev.until>Date.now())return prev.req
- const abort=new AbortController(),kill=setTimeout(()=>abort.abort(),13500)
- const req=fetch(tgService,{method:'POST',body:key,headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal}).then(r=>{if(!r.ok)throw Error(String(r.status));return r.json()}).finally(()=>clearTimeout(kill))
+ async function query(url,ms){
+  const abort=new AbortController(),kill=setTimeout(()=>abort.abort(),ms)
+  try{
+   const r=await fetch(url,{method:'POST',body:key,headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal})
+   if(!r.ok)throw Error(String(r.status))
+   const result=await r.json()
+   if(data.kind==='place'&&!Array.isArray(result.pois))throw Error('format')
+   return result
+  }finally{clearTimeout(kill)}
+ }
+ const relay='https://lkokyivpqoxloepsgmll.supabase.co/functions/v1/tgplaces44'
+ const req=(async()=>{
+  if(data.kind!=='place')return query(tgService,13500)
+  const first=preferRelay44?relay:tgService
+  try{return await query(first,6200)}catch(e){
+   if(['400','429'].includes(e.message))throw e
+   const second=first===relay?tgService:relay
+   const data2=await query(second,11500)
+   preferRelay44=second===relay
+   return data2
+  }
+ })()
  tgCache.set(key,{req,until:Date.now()+600000})
  try{return await req}catch(e){if(tgCache.get(key)?.req===req)tgCache.delete(key);throw e}
 }
@@ -1366,7 +1387,7 @@ function suggestion(input,button,out,city,label,onPick,read=()=>input.value){
   const ok=()=>ticket===seq&&input.isConnected&&raw===(read().trim()||(explicit?label:""))
   if(linkedPoints(raw).size||point(raw))return display(known,'点选确认位置')
   if(!short&&(!scope||word.length<2||word.length>50))return display(known,!scope?'请先填写城市，再搜索地点。':'请输入 2 至 50 个字的地点名。')
-  display(known,'正在查询高德…')
+  display(known,'正在查询高德，连接慢时会自动切换线路…')
   try{
    let data=await planAPI(short||{kind:'place',city:scope,keyword:word})
    if(!ok())return
@@ -1381,7 +1402,7 @@ function suggestion(input,button,out,city,label,onPick,read=()=>input.value){
     const list=data.pois?.length?rankBranches(data.pois,label||word,input.dataset.address||''):known
    display(list,data.pois?.length?'高德地点 · 点击确认':known.length?'可选择内置地点':short?'未解析出位置，请粘贴带名称的完整分享内容。':'没有找到地点，请换关键词。')
   }catch(e){
-   if(ok())display(known,e.message==='429'?'查询次数已达上限，请稍后再试。':known.length?'高德连接暂不可用，可选择内置地点。':'高德连接暂不可用，请稍后重试或粘贴含坐标的链接。')
+   if(ok())display(known,e.message==='429'?'查询次数已达上限，请稍后再试。':known.length?'高德连接暂不可用，可选择内置地点。':'两条搜索线路均未返回结果，可先保存地名，稍后重新定位。')
   }
  }
  const schedule=()=>{
@@ -1421,7 +1442,7 @@ function originSetup(){
  input.maxLength=3000
  input.placeholder='输入地标或粘贴高德分享'
  loc.hidden=!!proxy;loc.disabled=false
- hint.textContent='输入地名会向高德查询。定位只发送约 1 公里精度的位置来识别城市。'
+ hint.textContent='仅用城市和关键词查高德，连接失败时经 Supabase 重试。定位只发送约 1 公里精度的位置来识别城市。'
  const ctl=originCtl=suggestion(input,$('fromBind'),$('fromHits'),()=>cityName(city.value),'出发地',h=>{
   input.value=h.name.slice(0,36);city.value=h.city||city.value
   rememberPoint(input.value,cityName(city.value),h.location)
@@ -2655,10 +2676,14 @@ async function browserOCR(image,active){
  if(!rows.length)return []
  if(location.protocol==='file:')throw Error('file')
  if(stopRead)stopRead()
- if(!reader)reader=new Worker('./reader42.js')
+ if(!reader){
+  const code='const ROOT='+JSON.stringify(new URL('./',location.href).href)+';'+"/* Standalone PP-OCRv4 Chinese text recognition. See credits.txt for licenses. */\nlet ready\nconst hashes={\"ch.onnx\": \"06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0\", \"ort-wasm-simd.wasm\": \"6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071\", \"keys.txt\": \"28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7\", \"ort.wasm.min.js\": \"654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23\"}\nconst roots=[ROOT,'https://cdn.jsdelivr.net/gh/zyttaro6-png/TogetherGo@main/','https://raw.githubusercontent.com/zyttaro6-png/TogetherGo/main/']\nasync function valid(name,buf){\n if(name==='keys.txt')buf=new TextEncoder().encode(new TextDecoder().decode(buf).replace(/\\r\\n/g,'\\n')).buffer\n const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',buf))\n return Array.from(sum,x=>x.toString(16).padStart(2,'0')).join('')===hashes[name]\n}\nasync function asset(name,label){\n const key=ROOT+name\n let cache\n try{\n  cache=await caches.open('tg-ocr-42')\n  const hit=await cache.match(key)\n  if(hit){const bytes=await hit.arrayBuffer();if(await valid(name,bytes))return bytes}\n }catch{}\n for(let i=0;i<roots.length;i++){\n  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),[23000,40000,45000][i])\n  try{\n   postMessage({progress:'加载'+label+' · 线路 '+(i+1)+'/3'})\n   const res=await fetch(roots[i]+name,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer'})\n   if(!res.ok)throw Error()\n   const bytes=await res.arrayBuffer()\n   if(!await valid(name,bytes))throw Error()\n   if(cache)cache.put(key,new Response(bytes)).catch(()=>{})\n   return bytes\n  }catch{if(i===roots.length-1)throw Error('asset:'+label)}\n  finally{clearTimeout(timer)}\n }\n}\nasync function init(){\n if(!self.crypto?.subtle||!self.WebAssembly)throw Error('runtime')\n const [bytes,wasm,keys,engine]=await Promise.all([asset('ch.onnx','中文模型'),asset('ort-wasm-simd.wasm','运算组件'),asset('keys.txt','字典'),asset('ort.wasm.min.js','识别程序')])\n const u=URL.createObjectURL(new Blob([engine],{type:'application/javascript'}))\n try{importScripts(u)}catch{throw Error('worker')}finally{URL.revokeObjectURL(u)}\n ort.env.wasm.numThreads=1\n const wasmURL=URL.createObjectURL(new Blob([wasm],{type:'application/wasm'}))\n ort.env.wasm.wasmPaths={'ort-wasm-simd.wasm':wasmURL}\n ort.env.wasm.simd=true\n ort.env.logLevel='error'\n const dictionary=new TextDecoder().decode(keys)\n ort.env.wasm.wasmBinary=new Uint8Array(wasm)\n postMessage({progress:'识别组件已就绪，正在读取文字…'})\n try{\n const model=await ort.InferenceSession.create(new Uint8Array(bytes),{executionProviders:['wasm'],graphOptimizationLevel:'all'})\n return [model,['',...dictionary.trimEnd().split(/\\r?\\n/),' ']]\n }catch{throw Error(\"runtime\")}\n}\nself.onmessage=async e=>{\n try{\n  const [model,chars]=await (ready??=init())\n  const result=[]\n  for(const [i,line] of e.data.entries()){\n   postMessage({n:i,total:e.data.length})\n   const {w,pixels}=line,N=w*48,f=new Float32Array(N*3)\n   for(let j=0;j<N;j++)for(let c=0;c<3;c++)f[j+N*c]=pixels[4*j+2-c]/127.5-1\n   const value=await model.run({[model.inputNames[0]]:new ort.Tensor('float32',f,[1,3,48,w])})\n   const res=value[model.outputNames[0]],n=res.dims.at(-1),a=res.data\n   let last=0,s='',score=0,count=0\n   for(let offset=0;offset<a.length;offset+=n){\n    let id=0\n    for(let j=1;j<n;j++)if(a[offset+j]>a[offset+id])id=j\n    if(id&&id!==last){s+=chars[id]||'';score+=a[offset+id];count++}\n    last=id\n   }\n   if(count&&score/count>.63)result.push(s.trim())\n  }\n  postMessage({result})\n }catch(err){postMessage({error:String(err).slice(0,240)})}\n}\n"
+  const workerURL=URL.createObjectURL(new Blob([code],{type:'application/javascript'}))
+  try{reader=new Worker(workerURL)}catch{throw Error('worker')}finally{URL.revokeObjectURL(workerURL)}
+ }
  txt('fileResult','正在加载中文识别组件，首次使用请稍候…')
  return new Promise((resolve,reject)=>{
-  const timer=setTimeout(()=>finish(null,'time'),145000)
+  const timer=setTimeout(()=>finish(null,'time'),155000)
   function finish(lines,err){
    clearTimeout(timer);stopRead=null
    reader.onmessage=reader.onerror=null
@@ -2755,7 +2780,12 @@ let lines=[],engine='',loadingError=false,reason=''
   }
   if(!active())return
   if(loadingError&&!lines.length){
-   return fail(location.protocol==='file:'?'双击打开的单文件无法加载中文组件。请使用在线版或通过 Start.cmd 启动，亦可粘贴图片文字。':(reason.includes('runtime')?'当前浏览器无法运行识别组件。':'识别组件下载失败，请换网络重试。')+'请检查网络，使用新版 Edge、Chrome 或 Safari 重试，也可以粘贴相册提取的文字。')
+   const why=reason.includes('asset:')?reason.split('asset:').pop()+'下载或校验失败（已试 3 条线路）':reason.includes('runtime')?'浏览器不支持本机识别运算':reason.includes('worker')?'浏览器未能启动识别程序':reason==='time'?'识别超时':'本机识别未启动'
+   fail(why+'。请在系统浏览器打开，或用相册提取店名，粘贴到高德搜索。')
+   txt('feedbackTitle','未能启动截图识别')
+   txt('manual','粘贴店名搜索')
+   $('manual').onclick=()=>{$('feedback').close();$('lookup').open=true;jump($('searchWord'))}
+   return
   }
   $('photoText').value=lines.join('\n').slice(0,16000)
   try{parsePhoto(true)}catch{fail('文字已读出，请保留店名和地址后点击提取地点。');return}
@@ -3394,7 +3424,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'#tg40='+data
+ return base40()+'?v=4.3.0#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3631,7 +3661,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=4.3.0#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
