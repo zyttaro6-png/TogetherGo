@@ -3714,7 +3714,7 @@ function connect41(trip,host,apply){
 }
 function host41(){
  if(!room?.liveTrip||room.role==='fill'||live41?.trip===room.liveTrip)return
- show('liveBar',true);txt('liveText','连接共享行程…')
+ txt('liveText','连接共享行程…')
  const l=connect41(room.liveTrip,true,(s,l)=>{
   if(room.liveTrip!==l.trip)return
   const t=JSON.parse(localStorage.getItem(prefix+draftId))
@@ -3742,6 +3742,7 @@ function host41(){
    render()
   }else if(room.liveRev!==d.rev){room.liveRev=d.rev;saveTrip()}
  })
+ show('liveBar',true)
  l.run()
 }
 function join41(trip){
