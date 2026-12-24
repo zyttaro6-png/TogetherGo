@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.2.0 · 网页体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.2.1 · 网页体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -733,7 +733,7 @@ dialog.journeyMap{box-sizing:border-box;width:min(1060px,95vw);height:min(740px,
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V4.2.0　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
+<footer>一起出发　·　V4.2.1　 &nbsp; 行程仅存本浏览器 · <a href="./credits.txt" target="_blank" rel="noopener">识别组件许可</a></footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>只调整本次路线，未选地点仍保留在成员清单中。</p>
@@ -1372,7 +1372,13 @@ function suggestion(input,button,out,city,label,onPick,read=()=>input.value){
    if(!ok())return
    if(!data.pois?.length&&short&&scope&&word.length>=2)data=await planAPI({kind:'place',city:scope,keyword:word.slice(0,50)})
    if(!ok())return
-   const list=data.pois?.length?rankBranches(data.pois,label||word,input.dataset.address||''):known
+   if(input.dataset.ocr&&!short&&!data.pois?.length){
+     const alt=word.replace(/蘭/g,'兰').replace(/敘/g,'叙').replace(/廳/g,'厅').replace(/館/g,'馆').replace(/樓/g,'楼').replace(/門/g,'门').replace(/廣/g,'广').replace(/華/g,'华').replace(/臺/g,'台').replace(/園/g,'园').replace(/區/g,'区').replace(/飯/g,'饭')
+     const keyword=alt!==word?alt:word.replace(/(?:自由餐厅|餐厅|咖啡馆|大酒楼|餐馆|饭店|面馆)$/,'')
+     if(keyword!==word&&keyword.length>=2)data=await planAPI({kind:'place',city:scope,keyword})
+     if(!ok())return
+    }
+    const list=data.pois?.length?rankBranches(data.pois,label||word,input.dataset.address||''):known
    display(list,data.pois?.length?'高德地点 · 点击确认':known.length?'可选择内置地点':short?'未解析出位置，请粘贴带名称的完整分享内容。':'没有找到地点，请换关键词。')
   }catch(e){
    if(ok())display(known,e.message==='429'?'查询次数已达上限，请稍后再试。':known.length?'高德连接暂不可用，可选择内置地点。':'高德连接暂不可用，请稍后重试或粘贴含坐标的链接。')
@@ -2492,6 +2498,7 @@ function drawReview(){
      $('filterCity').value='';drawReview();txt('ocrNote','已定位 · '+h.name+'，请点击「加入已选的地点」。')
    },()=>p.city||cityName($('searchCity').value))
    const q=panel.querySelector('input')
+   q.dataset.ocr='1'
    q.dataset.address=item.address||''
    q.value=(p.name.split(/[·•（(]/)[0].length>=2?p.name.split(/[·•（(]/)[0]:p.name).slice(0,50)
   }
@@ -2546,7 +2553,7 @@ function parsePhoto(auto=false,tableLines=null,tablePins=null){
   if(panel)panel.open=true
  }
  txt('ocrNote','找到 '+review.length+' 个候选地点。请核对后勾选，城市可在加入后修改。'+(review.length===30?' 本次仅显示前 30 个。':''))
- if(store)txt('ocrNote',review[0].xy?'已找到位置，请核对高德标记后确认。':'请核对地点和地址，确认名称后也可以稍后定位。')
+ if(store)txt('ocrNote',!store.address&&!review[0].xy?'已提取店名，请从高德候选中确认分店和详细地址。':review[0].xy?'已找到位置，请核对高德标记后确认。':'请核对地点和地址，确认名称后也可以稍后定位。')
  if(auto)txt('fileResult','找到 '+review.length+' 个候选地点，请核对')
  $('ocrNote').scrollIntoView({block:'center'})
 }
@@ -2595,11 +2602,30 @@ function cropRows(image){
   return out
  }
  const out=[],strip=document.createElement('canvas');strip.height=48
+ // Split a thumbnail from a wide result card before finding text rows.
+ let left=0
+ if(w>1.25*h){
+  const col=new Uint32Array(w)
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)col[i]+=mask[j*w+i]
+  let gap=0
+  for(let i=Math.floor(w*.12);i<Math.floor(w*.48);i++){
+   if(col[i]>Math.max(1,h*.012))continue
+   const start=i
+   while(i<w*.5&&col[i]<=Math.max(1,h*.012))i++
+   if(i-start<Math.max(7,w*.012)||i-start<=gap)continue
+   let busy=0
+   for(let k=0;k<start;k++)if(col[k]>h*.12)busy++
+   if(busy>start*.32&&col.slice(i,i+Math.round(w*.17)).some(n=>n>h*.08)){
+    left=Math.floor((start+i)/2);gap=i-start
+   }
+  }
+ }
+ function scan(left,rows){
  for(const [y,Y] of ranges(rows,Math.max(2,Math.round(w*.003)),2,w*.84)){
   const height=Y-y+1
   if(height<9||height>Math.max(95,w*.14))continue
   const cols=new Uint16Array(w)
-  for(let j=y;j<=Y;j++)for(let x=0;x<w;x++)cols[x]+=mask[j*w+x]
+  for(let j=y;j<=Y;j++)for(let x=left;x<w;x++)cols[x]+=mask[j*w+x]
   for(const [x,X] of ranges(cols,Math.ceil(height*.94),1,height)){
    if(X-x<height*.38)continue
    let top=Y,bot=y
@@ -2612,9 +2638,16 @@ function cropRows(image){
    g.fillStyle='white';g.fillRect(0,0,strip.width,48)
    g.drawImage(canvas,x,top,W,H,6,5,sz,38)
    out.push({w:strip.width,pixels:g.getImageData(0,0,strip.width,48).data})
-   if(out.length>=65)return out
+   if(out.length>=65)return
   }
  }
+ }
+ if(left){
+  const clean=new Uint16Array(h)
+  for(let j=0;j<h;j++)for(let i=left;i<w;i++)clean[j]+=mask[j*w+i]
+  scan(left,clean)
+ }
+ if(!out.length)scan(0,rows)
  return out
 }
 async function browserOCR(image,active){
@@ -2647,11 +2680,11 @@ async function browserOCR(image,active){
 function business(raw){
  if(/https?:\/\//i.test(raw))return null
  const rows=raw.slice(0,16000).split(/\r?\n/).map(s=>s.trim().replace(/\s+/g,'').replace(/[(【]/g,'（').replace(/[)】]/g,'）').replace(/[>＞〉›》❯〉→]+$/,'').replace(/^(?:地址|详细地址|门店地址|店名|商户名称)[：:]/,'')).filter(Boolean)
- const noisy=/(销量榜|好评榜|收藏榜|排名|排行榜|团购|附近|营业|细则|代金券|买单|买券|套餐|优惠|满减|人均|写评价|发笔记|已收藏|详情|导航|步行\d|距地铁|服务\d|环境\d|口味\d|订单|评分|预订|外卖|[¥￥])/i
+ const noisy=/(人气榜|打卡榜|第\d+名|来源|销量榜|好评榜|收藏榜|排名|排行榜|团购|附近|营业|细则|代金券|买单|买券|套餐|优惠|满减|人均|写评价|发笔记|已收藏|详情|导航|步行\d|距地铁|服务\d|环境\d|口味\d|订单|评分|预订|外卖|[¥￥])/i
  const names=[],addresses=[]
  for(let i=0;i<rows.length;i++){
   let s=rows[i]
-  if(noisy.test(s)||s.length>90||/[|｜]/.test(s))continue
+  if(noisy.test(s)||/^(?:茶餐厅|餐厅|咖啡|面馆|火锅|西餐|粤菜|海鲜|小吃|快餐).{1,18}[/／]/.test(s)||s.length>90||/[|｜]/.test(s))continue
   if(s.includes('（')&&!s.includes('）')&&rows[i+1]?.length<=22&&!noisy.test(rows[i+1])&&/店|）/.test(rows[i+1]))s+=rows[++i]
   s=s.replace(/(店）).+$/,'$1').replace(/[·•]+\s*$/,'')
   if(s.length>2&&s.length<=70&&/[\u4e00-\u9fa5]/.test(s)&&/(?:店）?$|店[（(].+）$|火锅|小馆|烤肉|茶餐厅|咖啡|酒楼|海鲜|烘焙|餐厅|餐馆|饭店|茶楼|酒店|民宿|料理|面馆|烧烤|分馆）?$)/.test(s)&&!/(?:号楼|楼层|大道|路\d|街道|购物中心.区)/.test(s)){
@@ -2667,12 +2700,13 @@ function business(raw){
  if(locs.length>1||unique.length>1&&branches.length!==1)return null
  if(branches.length===1)unique[0]=branches[0]
  const name=unique[0]||'',address=locs[0]||''
- if(!address&&(!name||(!noisy.test(raw)&&rows.length>2)))return null
+ const card=/([￥¥]\d+|人气榜|\d+条|\/人|打卡|来源|人均)/.test(raw)
+ if(!address&&(!name||(!card&&!noisy.test(raw)&&rows.length>2)))return null
  if(!name&&rows.length>1&&!noisy.test(raw)&&!/(号|层|座|栋|楼)/.test(address))return null
  
  const districts={深圳:['福田区','南山区','罗湖区','盐田区','龙岗区','光明区','宝安区','坪山区'],广州:['天河区','越秀区','白云区','荔湾区','海珠区','番禺区','黄埔区','增城区'],北京:['海淀区','东城区','西城区','丰台区'],上海:['黄浦区','浦东新区','静安区','徐汇区'],杭州:['上城区','拱墅区','滨江区'],成都:['锦江区','武侯区','青羊区'],苏州:['姑苏区','吴中区'],无锡:['梁溪区','锡山区','滨湖区']}
  const explicit=address.replace(/^.{2,5}省/,'').match(/^([\u4e00-\u9fff]{2,6})市/)?.[1]
- const city=explicit||Object.keys(districts).find(c=>districts[c].some(k=>address.startsWith(k)))||''
+ const city=explicit||Object.keys(districts).find(c=>districts[c].some(k=>address.startsWith(k)))||rows.find(v=>Object.hasOwn(districts,v.replace(/市$/,'')))?.replace(/市$/,'')||''
  return {name:name||address,address:name?address:'',city}
 }
 
