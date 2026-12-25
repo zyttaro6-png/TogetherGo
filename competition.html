@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.8.1 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.8.2 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -881,7 +881,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V4.8.1　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V4.8.2　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -3358,7 +3358,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=4.8.1#tg40='+data
+ return base40()+'?v=4.8.2#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3581,7 +3581,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.8.1'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.8.2'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3600,7 +3600,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=4.8.1#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=4.8.2#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3739,7 +3739,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.8.1'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.8.2'))
  $('start').before(note)
 }
 function check50(x){
@@ -4146,16 +4146,15 @@ function parse48(raw){
 }
 
 async function public48(url){
- const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),5500)
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000)
  try{
- const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
- if(!r.ok||!/^https:\/\/(?:www\.)?xiaohongshu\.com\/(?:explore|discovery\/item)\//.test(r.url))return ''
- const html=(await r.text()).slice(0,300000)
- for(const tag of html.match(/<meta\s[^>]{1,12000}>/gi)||[]){if(/(?:property|name)=["'](?:og:)?description["']/i.test(tag))return (tag.match(/content="([^"]+)"/i)?.[1]||'').replace(/&#(?:10|x[aA]);/g,'\n').replace(/&gt;/g,'>')}
- }catch{}finally{clearTimeout(timer)}return ''
+ const r=await fetch('https://lkokyivpqoxloepsgmll.supabase.co/functions/v1/tgnotes48',{method:'POST',body:url,credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
+ if(r.status===429)return {reason:'limit'}
+ if(r.ok)return await r.json()
+ }catch{}finally{clearTimeout(timer)}return {reason:'unavailable'}
 }
 function import48(){
- const d=panel40('导入小红书攻略');el39(d,'p','粘贴一篇笔记的分享链接或正文。若网页限制读取，请复制原文中每天去哪玩的段落。')
+ const d=panel40('导入小红书攻略');el39(d,'p','粘贴一篇笔记的分享链接或正文。建议直接粘贴每日路线。仅提供链接时会尝试读取公开摘要，受限时可改为粘贴正文。')
  const a=el39(d,'textarea');a.rows=5;a.maxLength=12000;a.placeholder='小红书链接或路线正文\nDay 1 拙政园 → 平江路\nDay 2 虎丘 → 山塘街'
  const go=action40(d,'读取行程',read),msg=el39(d,'p'),box=el39(d,'div');msg.setAttribute('role','status');a.oninput=()=>{box.replaceChildren();msg.textContent=''}
  async function read(){
@@ -4165,9 +4164,9 @@ function import48(){
  const url=links[0]?.replace(/^http:/i,'https:'),id=url?.split('/').pop(),note=notes51.find((n,i)=>n.id===id||ids48[i]===id)
  if(note){msg.textContent='已匹配搭子攻略中整理的原帖路线。';noteCard51(d,note,box);return}
  let res=parse48(raw.replace(/(?:复制内容|复制后|复制这段|戳【|先复制|前往【|存下口令)[^\n]*/g,'')),online=false
- if(url&&!res.days.flat().length){go.disabled=true;msg.textContent='正在尝试读取公开笔记…';let body=await public48(url);go.disabled=false;if(raw!==a.value.trim()||!d.open)return;if(body){res=parse48(body);online=true}}
+ if(url&&(!res.days.flat().length||(!res.marked&&!/[→➡➜➝📍、\n]/u.test(raw)))){go.disabled=true;msg.textContent='正在尝试读取公开笔记…';let result=await public48(url),body=result.text;go.disabled=false;if(raw!==a.value.trim()||!d.open)return;if(body){res=parse48(body);online=true}else{msg.textContent=({limit:'读取次数较多，请稍后再试。',restricted:'小红书未提供可读取的公开摘要。',unavailable:'暂时无法连接读取服务。'}[result.reason]||'链接未能读取到具体站点。')+'请打开笔记，复制每日路线粘贴到上方，再点「读取行程」。';box.append(external('打开原帖复制正文 ↗',url));action40(box,'改为粘贴正文',()=>{a.value='';a.placeholder='第1天 平江路 → 拙政园\n第2天 虎丘 → 山塘街';a.focus();box.replaceChildren();msg.textContent='粘贴每日路线后，点击「读取行程」。'},'quiet');return}}
  if(!res.days.flat().length){msg.textContent=(url?'链接未能读取到具体站点。':'未识别到具体站点。')+'请粘贴路线正文，例如「第1天 平江路 → 拙政园」。仅有标题或图片时无法还原行程。';if(url)box.append(external('打开原帖复制正文 ↗',url));return}
- msg.textContent=(online?'来自公开摘要。':'来自粘贴文字。')+'根据读取到的行程信息展示哦，请核对城市和站点，删除误识别内容。'+(!res.marked?'未标明日期，暂放在第 1 天。':'')+(res.limit?'仅展示前 14 天。':'')
+ msg.textContent=(online?'来自公开摘要，内容可能不完整。':'来自粘贴文字。')+'根据读取到的行程信息展示哦，请核对城市和站点，删除误识别内容。'+(!res.marked?'未标明日期，暂放在第 1 天。':'')+(res.limit?'仅展示前 14 天。':'')
  const cities=$('cities').value.trim().split(/[,，、\s]+/).filter(Boolean),rows=[]
  function add(list=[]){if(rows.length>=14)return;const row=el39(box,'div','','edit48'),i=rows.length;el39(row,'b','第 '+(i+1)+' 天');const c=el39(row,'input');c.placeholder='城市（必填）';c.maxLength=14;c.value=rows[i-1]?.[0].value||(cities.length===1?cities[0]:'');const f=el39(row,'textarea');f.rows=2;f.placeholder='暂无站点，可补充或留空。用 → 分隔';f.value=list.join(' → ');rows.push([c,f]);if(more){more.before(row);more.hidden=rows.length>=14}}
  let more;res.days.forEach(add);more=action40(box,'＋ 增加一天',()=>add(),'quiet');more.hidden=rows.length>=14
