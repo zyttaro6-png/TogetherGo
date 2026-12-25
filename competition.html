@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.5.0 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.6.0 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -750,10 +750,10 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 #form #fromHint,#form #scope,#form #sample,#form #privacy40{font-weight:400;color:#58716d;line-height:1.55;font-size:12px;margin:6px 0 0}
 #form #guestBar{background:#edf7f1;padding:12px 14px;overflow-wrap:anywhere}
 #guestText{font-size:12px;margin-top:4px}
-#form #favBox,#form #lookup,#form #ocrBox{margin:0;border-radius:0;padding:13px 0;border:0;border-top:1px solid var(--edge);background:white}
+#form #lookup,#form #ocrBox{margin:0;border-radius:0;padding:13px 0;border:0;border-top:1px solid var(--edge);background:white}
 #form #ocrBox{border-bottom:1px solid var(--edge)}
-#form #favBox summary,#form #lookup summary,#form #ocrBox summary{display:flex;align-items:center;gap:8px;color:#205b51;min-height:28px}
-#form #favBox summary:after,#form #lookup summary:after,#form #ocrBox summary:after{margin:0 6px 0 auto;flex-shrink:0}
+#form #lookup summary,#form #ocrBox summary{display:flex;align-items:center;gap:8px;color:#205b51;min-height:28px}
+#form #lookup summary:after,#form #ocrBox summary:after{margin:0 6px 0 auto;flex-shrink:0}
 #form .lookup{display:grid;grid-template-columns: minmax(0,1fr) 92px auto;gap:7px;margin-top:10px}
 #form #searchCity{width:100%;padding-inline:8px}
 #form .tgResults{background:#f4f8f6;border:1px solid #dbece3;border-radius:12px;gap:0}
@@ -841,25 +841,36 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <button class=primary id=create>创建行程</button>
 <button id=quick type=button><svg class=icon aria-hidden=true viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M10 7.5 17 12l-7 4.5Z"/></svg><span id=quickText>体验示例 · 广州一日游</span></button>
 </section></div>
-<section id=archive>
+<style>
+#ideas50{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(110deg,#e4f3ec,#f6f4e7);padding:16px 18px;border:1px solid #dcebe1;margin:0 0 23px;color:#124f46;border-radius:16px;font-size:17px}
+#ideas50 small{display:block;font-size:13px;font-weight:400;color:#47665d;margin-top:5px}
+#ideas50 b{font-size:22px}
+#share50{font-size:13px;color:#0c6255;padding:7px 12px;margin:5px 0;border:1px solid #cde6da;background:#eff9f4;border-radius:24px}
+.inv40 .card50{background:#f5f9f6;padding:16px;border:1px solid #dfebe4;border-radius:16px;margin-top:14px;text-align:left}
+.card50 h3{font-size:19px;margin:6px 0;color:#133e35}
+.card50 small{color:#186859;font-weight:600}
+.card50 .line50{border-left:2px solid #72af98;font-size:14px;line-height:1.7;padding-left:11px;margin:12px 0;overflow-wrap:anywhere}
+.line50 b{display:block;font-size:12px;color:#38675f}
+.card50 button{width:100%}
+</style><section id=archive><button id=ideas50><span>找路线灵感<small>按目的地看玩法，一键复制再修改</small></span><b aria-hidden=true>→</b></button>
 <div class=row><h2><svg viewBox="0 0 24 24" class=icon aria-hidden=true><path d="M3 4v6h6M3.6 10a9 9 0 1 1 0 5M12 7v5l3.5 2"/></svg>历史行程<span id=count></span></h2><span id=presence></span></div>
 <button class=quiet id=receive40>粘贴邀请或回传链接</button><div id=trips></div>
 </section>
 <dialog id=help aria-labelledby=helpTitle>
 <div class=row><h2 id=helpTitle>使用指南</h2><button id=helpClose class=quiet>关闭</button></div><p>先选同城或异地，也可直接打开示例。地图和导航使用高德嵌入页面与外链，实时路线和用时请在高德核对。若手机内置浏览器无法加载地图，请用系统浏览器打开。</p>
-<h3>同城约玩</h3><p>填写资料时，可点定位城市或手动修改。点选出发地后，先比较大家前往第一站的时间，再按游玩顺序查看各段路线。估算不含实时路况，计划时间不代表预订或班次。</p>
+<h3>复制游玩路线</h3><p>在首页填入目的地再点「找路线灵感」，含目的地的路线会排在前面。点「复制为新行程」即可调整。也可以在行程顶部点「分享同款路线」，朋友打开链接就能复制。</p><h3>同城约玩</h3><p>填写资料时，可点定位城市或手动修改。点选出发地后，先比较大家前往第一站的时间，再按游玩顺序查看各段路线。估算不含实时路况，计划时间不代表预订或班次。</p>
 <h3>异地旅行</h3><p>多个城市用顿号隔开。按天调整景点和停留时长，点「已订住宿」可分次填写酒店和日期。确认后选择城际交通。</p>
-<h3>我的收藏</h3><p>在想去的地点旁点「☆ 收藏」，下次打开「我的收藏」即可按目的地选用。收藏仅存在此浏览器，清除网站数据会一并清除。</p><h3>高德收藏导入</h3><p>在填写资料时选择「高德收藏导入」，粘贴完整的高德分享文字。核对地点和城市，勾选后加入清单。</p>
+<h3>高德收藏导入</h3><p>在填写资料时选择「高德收藏导入」，粘贴完整的高德分享文字。核对地点和城市，勾选后加入清单。</p>
 <h3>选择地点</h3><p>点「选地点」调整本次停靠的站点，可用上下箭头换序。「按顺路排序」按同城地点间的直线距离估算，尽量减少折返。待定位的地点保留在原位，实际走法请在高德地图核对。</p><h3>在高德看路线</h3><p>站点列表右侧可打开当天全程。三站起显示起点、途经点和终点，地图按驾车串联。超过十站时可切换地图路段。站名旁的「高德到第 2 站」只打开第一站到第二站，沿用所选交通方式。缺少坐标时请先点「补定位」。</p><h3>地图与保存</h3><p>示例自动加载高德地图。查询地点与路线时，站点会向高德转发必要的城市、地名或坐标。服务端仅记录配额计数，不保存行程。个人行程点选地图或路段后，本次查看中会向高德发送所选点位或关键词。可随时收起地图。无坐标时先显示搜索结果，绑定坐标后即可查路线。</p><p id=retention></p></dialog>
 <div id=room hidden>
-<aside><h1 id=title></h1><p id=status></p></aside>
+<aside><h1 id=title></h1><p id=status></p><button id=share50 hidden>分享同款路线 ↗</button></aside>
 <div id=liveBar hidden><strong id=liveCount>共享行程</strong> <span id=liveText role=status></span><button id=liveRetry hidden>重试</button><button id=liveDiscard hidden>读取云端版</button></div><div id=flow><div><strong id=guide></strong><p id=guideText></p></div><button class=primary id=confirm></button></div><div id=finish hidden></div><div id=workspace><div class=members><div id=host><button id=invite40 class=primary>邀请好友</button><button id=proxy>＋ 帮好友填</button></div>
 <div id=team></div></div><article id=visual hidden></article><div class=grid>
 <div><article><div class=row><h2>同行成员</h2><button id=edit class=primary>我的想去</button></div>
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V4.5.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V4.6.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -868,35 +879,20 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div class=pickBottom><button id=cancelStops>取消</button><button id=applyStops class=primary>应用</button></div>
 </dialog>
 
-<style>
-#favCount{font-size:12px;color:#52776d;font-weight:500}
-#form #favCity{width:100%;margin-top:9px}
-#favList{max-height:265px;overflow:auto}
-#favList>div{display:flex;align-items:center;gap:5px;padding:10px 0;border-bottom:1px solid #ebf1ee}
-#favList>div>div{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
-#favList small{display:block;color:#54726a;font-size:12px}
-#form #favBox button,#form #matches .star49{font-size:13px;padding:6px 8px;min-height:34px;color:#106252;background:#e9f6ee;border:0}
-#form #favList button:last-child{background:white;color:#677975}
-#form #matches .star49[aria-pressed=true]{background:#fff2da;color:#885318}
-#form #saveFav{width:100%;margin:8px 0;color:#0a6656;background:#edf6f1}
-#form #favNote{color:#086350}
-</style><dialog id=form aria-labelledby=editor><div class=row><h2 id=editor></h2><button id=close class=quiet>关闭</button></div>
+<dialog id=form aria-labelledby=editor><div class=row><h2 id=editor></h2><button id=close class=quiet>关闭</button></div>
 <div id=guestBar hidden><strong id=guestList></strong><div id=guestText role=status></div><button id=guestRetry hidden>重试</button><button id=guestDiscard hidden>读取云端版</button></div><div class=formGrid><label>昵称<input id=name maxlength=14 placeholder="怎么称呼你"></label>
 <div id=fromArea class="fromCityBar"><label>出发城市<input id=fromCity list=cityOptions aria-label="出发城市" maxlength=14 placeholder="出发城市"></label><button type=button id=fromGPS>定位</button></div><div id=originLabel><label for=origin style="margin:0" id=originText>出发地</label><div class=originLine><input aria-label="出发地" id=origin maxlength=36><button id=fromBind aria-label="搜索出发地" type=button>搜索</button></div><div id=fromOptions><small id=fromHint></small><div id=fromHits></div></div></div>
 </div><datalist id=cityOptions></datalist>
-<details id=favBox><summary><svg aria-hidden=true class=icon viewBox="0 0 24 24"><path d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg>我的收藏 <span id=favCount></span></summary>
-<p>仅保存在此浏览器。加入清单并提交后，同行人才能看到所选地点。</p>
-<select id=favCity aria-label="按城市筛选收藏"></select><div id=favList></div><p id=favNote role=status></p></details>
 <details id=lookup><summary id=findLabel><svg aria-hidden=true class=icon viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>高德搜索</summary>
 <div class=lookup><input id=searchWord placeholder="地名或高德链接" aria-label="查找地点" maxlength=3000><input id=searchCity aria-label="查找范围" list=cityOptions maxlength=14 placeholder="搜索城市"><button id=find type=button>查找</button></div>
 <p id=scope>点选结果即可加入。也可以直接填写下方清单。</p><div id=results></div></details>
 <details id=ocrBox><summary><svg aria-hidden=true class=icon viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="3"/><rect fill="white" x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6M9 16h5"/></svg>高德收藏导入</summary>
-<p>从高德收藏中复制完整地点分享文字，或批量粘贴地名。勾选后可只收藏或加入行程。跨城可写「苏州｜拙政园」。</p><label for=photoText>地点或分享文字</label>
+<p>从高德收藏中复制完整地点分享文字，或批量粘贴地名。核对后勾选加入行程。跨城可写「苏州｜拙政园」。</p><label for=photoText>地点或分享文字</label>
 <textarea id=photoText rows=3 maxlength=16000 placeholder="空格或换行分隔地点，或粘贴高德分享文字&#10;例如：南长街、拙政园" aria-label="地点清单或高德分享文字"></textarea>
 <div class=row><button id=extract>提取地点</button><button id=clearSource class=quiet>清空导入区</button></div>
 <p id=ocrNote role=status aria-live=polite></p>
 <div id=chooseBar hidden><label><input type=checkbox id=allPlaces>全选</label><select id=filterCity aria-label="筛选候选城市"></select></div>
-<div id=photoLines></div><button id=saveFav hidden>只存入我的收藏</button><button id=append class=primary hidden>加入勾选的地点</button></details>
+<div id=photoLines></div><button id=append class=primary hidden>加入勾选的地点</button></details>
 <label>想去的地点<textarea id=raw rows=3></textarea></label>
 <div id=inlineHits></div><p id=sample></p><div id=matches></div><button id=example>填入演示地点</button><p id=tip role=alert></p>
 <strong id=pool40 hidden>也想去这些地方？</strong><div id=vote></div><p id=privacy40>只在本机保存已选地点、核对后的地址、坐标及同行资料。不会保存导入的文件。</p>
@@ -1237,7 +1233,7 @@ function render(){
  txt('status',phase===3?'✓ 行程已确认':phase===2?'第 2 步 · 已选 '+list.length+' 站':'第 1 步 · 添加地点')
  for(const k of ['workspace','flow'])show(k,!finalized)
  show('finish',finalized);if(!finalized)$('finish').replaceChildren()
- if(!list.length)routeDays=[]
+ show('share50',!!list.length&&d.role==='host');if(!list.length)routeDays=[]
  txt('guide',list.length?'已选 '+list.length+' 站 · 核对游玩顺序':'先添加想去的地方')
  txt('guideText',!list.length?'先填自己的资料，也可以邀请好友或帮好友填。':mode==='local'?'点「选地点」调整顺序，点站名查看路段。':'点「选地点」调整每日安排，确认后选择城际交通。')
  txt('confirm',list.length?(mode==='away'?'确认并选交通':'确认行程'):'添加地点')
@@ -1311,110 +1307,7 @@ function resolvePlace(line,i){
  if(hits.length===1)return {city:hits[0],name}
  return {city:room.cities.length===1?room.cities[0]:mode==='local'?cityName($('fromCity').value):'',name}
 }
-const favKey49='togethergo.personal.places.v1'
-let favScope49='@'
-function valid49(p){
- return p&&typeof p.city==='string'&&typeof p.name==='string'&&p.city.trim()&&p.name.trim()&&p.city.length<=14&&p.name.length<=90&&!/[|｜\r\n“”"]|https?:/i.test(p.city+p.name)
-}
-const key49=p=>cityName(p.city)+'｜'+p.name.trim()
-function read49(){
- const rows=JSON.parse(localStorage.getItem(favKey49)||'[]')
- if(!Array.isArray(rows)||rows.some(p=>!valid49(p)))throw Error()
- return rows
-}
-function write49(list,remove=false){
- if(!list.length||list.some(p=>!valid49(p)))return '请先核对城市与地点，可填写「城市｜地点」。'
- try{
-  const map=new Map(read49().map(p=>[key49(p),p]))
-  for(const p of list){
-   const k=key49(p),old=map.get(k)
-   if(remove){map.delete(k);continue}
-   const xy=point(p.xy)||old?.xy||''
-   map.set(k,{name:p.name.trim(),city:cityName(p.city),xy,address:String(p.address||(xy===old?.xy?old?.address:'')||'').slice(0,95)})
-  }
-  localStorage.setItem(favKey49,JSON.stringify([...map.values()]))
-  render49()
-  return ''
- }catch{return '无法保存收藏，请检查浏览器存储权限或剩余空间。'}
-}
-function target49(){
- const cities=room.cities.length?room.cities:[mode==='local'?$('fromCity').value||$('searchCity').value:$('searchCity').value]
- return [...new Set(cities.map(cityName).filter(Boolean))]
-}
-function render49(){
- const dest=target49(),menu=$('favCity'),box=$('favList')
- box.replaceChildren();menu.replaceChildren()
- let all
- try{all=read49().reverse()}catch{txt('favCount','');txt('favList','暂时无法读取浏览器收藏。');return}
- const cities=[...new Set([...dest,...all.map(p=>p.city)])]
- if(favScope49==='@'&&!dest.length||favScope49!=='@'&&favScope49&&!cities.includes(favScope49))favScope49=''
- if(dest.length)menu.add(new Option('本次目的地 · '+dest.join(' / '),'@'))
- menu.add(new Option('全部城市',''))
- for(const c of cities)menu.add(new Option(c,c))
- menu.value=favScope49;menu.hidden=!all.length
- const rows=all.filter(p=>favScope49==='@'?dest.includes(p.city):!favScope49||favScope49===p.city)
- txt('favCount',all.length?(dest.length?'目的地 '+all.filter(p=>dest.includes(p.city)).length+' / ':'')+'共 '+all.length:'')
- if(!rows.length)box.append(node('p',all.length?'该城市还没有收藏，可切换到「全部城市」。':'在想去的地点旁点「☆ 收藏」，或从高德分享文字导入。'))
- const selected=new Set(namesIn().map(resolvePlace).map(key49))
- for(const p of rows){
-  const k=key49(p),row=node('div',''),title=node('div',p.name),inTrip=selected.has(k)
-  title.append(node('small',[p.city,p.address].filter(Boolean).join(' · ')))
-  const add=node('button',inTrip?'已加入':'＋ 加入'),del=node('button','移除')
-  add.disabled=inTrip
-  add.setAttribute('aria-label','加入 '+k);del.setAttribute('aria-label','移除收藏 '+k)
-  add.onclick=()=>{
-   if(namesIn().length>=30)return txt('favNote','每位成员最多添加 30 个地点。')
-   if(mode==='local'&&target49().length&&!target49().includes(p.city))return txt('favNote','同城行程请选同一城市的地点。')
-   if(!pendingPoints.has(k)&&!room.coordinates?.[k]){
-    rememberPoint(p.name,p.city,p.xy)
-    if(p.address)pendingAddresses.set(k,p.address)
-   }
-   addLine(p.name,p.city);txt('favNote',p.name+' 已加入清单，保存行程后生效。')
-  }
-  del.onclick=()=>{
-   const err=write49([p],true)
-   if(err)return txt('favNote',err)
-   fillMatches();txt('favNote','已移除收藏，行程不变。')
-   const undo=node('button','撤销')
-   undo.onclick=()=>{const e=write49([p]);txt('favNote',e||'已恢复收藏。');fillMatches()}
-   $('favNote').append(undo)
-  }
-  row.append(title,add,del);box.append(row)
- }
-}
-function star49(container,line,i){
- const star=node('button','☆ 收藏');star.className='star49'
- function paint(){
-  const p=resolvePlace(line,i)
-  let on=false
-  try{on=read49().some(r=>key49(r)===key49(p))}catch{}
-  star.textContent=on?'★ 已收藏':'☆ 收藏'
-  star.setAttribute('aria-pressed',String(on));star.setAttribute('aria-label',star.textContent+' '+p.name)
- }
- star.onclick=()=>{
-  const p=resolvePlace(line,i),k=key49(p)
-  let on
-  try{on=read49().some(r=>key49(r)===k)}catch{return txt('tip','无法读取本机收藏。')}
-  const err=write49([{...p,xy:pendingPoints.get(k)||getPin(k)?.[0],address:pendingAddresses.get(k)||room.addresses?.[k]}],on)
-  txt('tip',err);if(err){star.textContent='请核对城市或存储权限';return}
-  paint();txt('favNote','')
- }
- paint();container.append(star);return paint
-}
-$('favCity').onchange=()=>{favScope49=$('favCity').value;txt('favNote','');render49()}
-$('favBox').ontoggle=()=>{if($('favBox').open)render49()}
-for(const id of ['fromCity','searchCity'])$(id).addEventListener('change',()=>{if(!room.cities.length){favScope49='@';render49()}})
-window.addEventListener('storage',e=>{if(e.key===favKey49&&$('form').open)render49()})
-$('saveFav').onclick=()=>{
- const list=review.filter(x=>x.checked&&(!$('filterCity').value||x.city===$('filterCity').value)).map(x=>({...resolvePlace(x.line,-1),xy:x.xy,address:x.address}))
- const err=write49(list)
- if(!err){favScope49='';fillMatches();txt('favNote','')}
- txt('ocrNote',err||'已存入我的收藏，未加入行程。可继续点「加入已选的地点」。')
- $('ocrNote').scrollIntoView({block:'nearest'})
-}
-
 function fillMatches(){
- render49()
  inline42.clear()
  const target=$('matches');target.replaceChildren()
  const lines=namesIn()
@@ -1432,10 +1325,10 @@ function fillMatches(){
   row.append(l,field);target.append(row)
   const key=city+'｜'+name
   const pos=node('small',pendingPoints.get(key)||getPin(key)?.[0]?'已定位':'待定位')
-  l.append(pos);const paintStar=star49(l,line,i);field.addEventListener("change",()=>{paintStar();render49()})
+  l.append(pos)
   const panel=bindUI(target,name,(xy,h)=>{
    const c=cityName(field.value)||cityName($('searchCity').value)
-   if(h.city&&h.city!==cityName(field.value)){field.value=h.city;choices.set(geoKey(line,i),h.city)};rememberPoint(name,h.city||c,xy);pos.textContent='已定位 · '+h.name;if(h.address)pendingAddresses.set((h.city||c||'')+'｜'+name,h.address);paintStar();render49()
+   if(h.city&&h.city!==cityName(field.value)){field.value=h.city;choices.set(geoKey(line,i),h.city)};rememberPoint(name,h.city||c,xy);pos.textContent='已定位 · '+h.name;if(h.address)pendingAddresses.set((h.city||c||'')+'｜'+name,h.address)
   },()=>cityName(field.value)||cityName($('searchCity').value))
   if(pendingPoints.get(key)||getPin(key))panel.querySelector('summary').textContent='更换位置'
 
@@ -1449,7 +1342,7 @@ function addLine(name,city){
  $('raw').value=[...all,name].map(quotedPlace).join('\n');fillMatches()
 }
 function beginPlaces(p){
- formVersion++;choices.clear();clearImport();favScope49='@';txt('favNote','');$('favBox').open=false
+ formVersion++;choices.clear();clearImport()
  const options=$('cityOptions');options.replaceChildren()
  for(const c of citiesKnown()){const el=node('option','');el.value=c;options.append(el)}
  $('originText').textContent=mode==='away'?'从哪座城市出发？':'出发地 · 请填公共地标'
@@ -2660,7 +2553,7 @@ function warn(title,message,type='photo'){
 }
 $('dismiss').onclick=()=>$('feedback').close()
 function resetReview(){
- review=[];$('photoLines').replaceChildren();show('chooseBar',false);show('saveFav',false);show('append',false);txt('ocrNote','')
+ review=[];$('photoLines').replaceChildren();show('chooseBar',false);show('append',false);txt('ocrNote','')
 }
 function clearImport(){epoch++;resetReview();$('photoText').value=''}
 $('form').addEventListener('close',()=>{if(!$('form').open){formVersion++;clearImport()}})
@@ -2716,7 +2609,7 @@ function drawReview(){
  const refresh=()=>{
   const count=visible.filter(item=>item.checked).length
   $('allPlaces').checked=!!count&&count===visible.length;$('allPlaces').indeterminate=!!count&&count<visible.length
-  txt('append',count?'加入已选的 '+count+' 个地点':'请先勾选地点');$('append').disabled=!count;$('saveFav').disabled=!count
+  txt('append',count?'加入已选的 '+count+' 个地点':'请先勾选地点');$('append').disabled=!count
  }
  for(const item of visible){
   const row=node('div','');row.className='ocrLine'
@@ -2797,7 +2690,7 @@ function parsePhoto(auto=false,tableLines=null,tablePins=null){
  }
  const menu=$('filterCity');menu.replaceChildren(new Option('全部城市',''))
  for(const city of new Set(review.map(x=>x.city)))menu.add(new Option(city,city))
- show('chooseBar',true);show('saveFav',true);show('append',true);drawReview()
+ show('chooseBar',true);show('append',true);drawReview()
  if((auto||store?.url)&&review.length===1&&!review[0].xy&&(review[0].city!=='待核对'||$('searchCity').value)){
   const panel=$('photoLines').querySelector('.tgBind')
   if(panel)panel.open=true
@@ -2945,7 +2838,7 @@ function openForm(isProxy,p={}){
  proxy=isProxy;who=p;txt('editor',proxy?'帮好友填':'我的想去');$('name').value=p.name||'';$('origin').value=p.origin||''
  $('vote').replaceChildren();txt('tip','')
  beginPlaces(p)
- originSetup();favScope49="@";render49()
+ originSetup()
  const guest=room.role==='fill'
  if(guest)txt('editor',(mode==='local'?'同城约玩':'异地旅行')+' · '+(room.cities.join(' / ')||'好友邀请'))
  txt('privacy40',guest?'回传链接含昵称、出发地、所选地点和已绑定坐标。请填公共地标，仅发给发起人。重新打开原邀请可在本浏览器修改。':'资料保存在此浏览器，开启共享后按邀请说明同步。')
@@ -3454,7 +3347,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=4.5.0#tg40='+data
+ return base40()+'?v=4.6.0#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3677,7 +3570,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.5.0'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.6.0'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3696,7 +3589,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=4.5.0#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=4.6.0#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3835,8 +3728,98 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.5.0'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.6.0'))
  $('start').before(note)
 }
-loadTrips();home();if(location.hash.startsWith("#join41="))act(join41);;if(location.hash.startsWith("#tg40="))read40()
+const ideas50=[
+ ['老西关的骑楼与江风','从祠堂看岭南木雕，穿过西关街巷，到沙面散步。',['广州','陈家祠','永庆坊','沙面']],
+ ['沿珠江看日落','下午看展，沿广场散步，再到江边等亮灯。',['广州','广东省博物馆','花城广场','广州塔']],
+ ['两座城的运河慢游','无锡逛古镇、看夜景，第二天留给苏州园林。',['无锡','惠山古镇','南长街'],['苏州','拙政园','平江路']],
+ ['苏州园林与老街','第一天留给园林和博物馆，第二天沿山塘街看水巷。',['苏州','拙政园','苏州博物馆','平江路'],['苏州','虎丘','山塘街']],
+ ['无锡湖畔一日','早上沿湖散步，傍晚去南长街吃饭。',['无锡','鼋头渚','蠡园','南长街']],
+ ['从梧桐街道到外滩','从街角建筑逛到老城厢，最后看浦江夜景。',['上海','武康路','豫园','外滩']],
+ ['深圳山海半日','登高看市中心，再转到海边看落日。',['深圳','莲花山公园','深圳湾公园']]
+]
+function check50(x){
+ const clean=(v,n)=>typeof v==='string'&&v.length&&v.length<=n&&v.trim()===v&&!/[<>|｜"“”\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(v)&&!/(?:https?:|www\.)/i.test(v)
+ const ok=x&&['local','away'].includes(x.m)&&Array.isArray(x.d)&&x.d.length&&x.d.length<15&&
+   (x.m==='away'||x.d.length===1)&&x.d.every(g=>Array.isArray(g)&&g.length&&clean(g[0],14)&&g.slice(1).every(n=>clean(n,90)))
+ check40(ok,'路线格式有误，请重新复制完整链接。')
+ const cities=[...new Set(x.d.map(g=>g[0]))],stops=x.d.flatMap(([c,...a])=>a.map(n=>c+'｜'+n))
+ check40(cities.length<=5&&stops.length&&stops.length<=30&&new Set(stops).size===stops.length,'可复制 1 至 30 个不同地点，最多 5 座城市。')
+ check40(cities.every(c=>x.d.some(g=>g[0]===c&&g.length>1)),'每座城市至少需要一个游玩地点。')
+ return {cities,stops}
+}
+function clone50(x){
+ const {cities,stops}=check50(x)
+ if(room)saveTrip()
+ const name=$('nick').value.trim()||'小禾'
+ clearView();draftId=uuid();mode=x.m
+ const me={id:uuid(),role:'host',name,origin:'',places:stops.slice(),modes:[]}
+ room={cities,mode,people:[me],me:me.id,role:'host',order:stops.slice(),manual:true}
+ if(mode==='away'){
+  tripDays=x.d.length;room.cityDays39=x.d.map(g=>g[0])
+  room.days39=x.d.map(([c,...names])=>names.map(n=>c+'｜'+n))
+ }
+ render();window.scrollTo(0,0)
+ txt('notice','已新建独立行程。点「我的想去」补充出发地，或点「选地点」调整路线。')
+}
+function card50(d,x,title,desc,canCopy){
+ const {cities,stops}=check50(x)
+ const card=el39(d,'div','','card50')
+ el39(card,'small',cities.join(' · ')+'　'+x.d.length+' 天 · '+stops.length+' 站')
+ el39(card,'h3',title)
+ if(desc)el39(card,'p',desc)
+ x.d.forEach(([c,...names],i)=>{
+  const row=el39(card,'div','','line50')
+  if(x.m==='away')el39(row,'b','第 '+(i+1)+' 天 · '+c)
+  el39(row,'span',names.join(' → ')||'自由安排')
+ })
+ if(canCopy)action40(card,'复制为新行程',()=>{d.close();clone50(x)})
+}
+function gallery50(){
+ const d=panel40('找路线灵感')
+ const cities=$('cities').value.split(/[,，、\s]+/).filter(Boolean).map(cityName)
+ const score=a=>a.slice(2).reduce((n,g)=>n+Number(cities.includes(g[0])),0)
+ const picks=ideas50.filter(score)
+ el39(d,'p',(cities.length?(picks.length?'优先展示含 '+cities.join('、')+' 的路线。':'暂无对应路线，先看看其他城市。'):'')+'以下为一起出发示例。复制后可换站、改顺序。')
+ const sorted=ideas50.slice().sort((a,b)=>score(b)-score(a)||Number((a.length>3)!==(mode==='away'))-Number((b.length>3)!==(mode==='away')))
+ for(const [t,p,...days] of sorted)card50(d,{m:days.length>1||mode==='away'?'away':'local',d:days},t,p,true)
+}
+function current50(){
+ const x={m:mode,d:routeDays.map((g,i)=>[mode==='away'?cityDays39[i]:cityOf(g[0]),...g.map(placeName)])}
+ check50(x);return x
+}
+function link50(x){
+ check50(x)
+ return pack40({m:x.m,d:x.d}).replace('#tg40=','#route=')
+}
+function share50(){
+ const x=current50(),url=link50(x)
+ const d=panel40('分享同款路线')
+ el39(d,'p','打开链接的人可复制这份路线。仅分享城市、天数和站名顺序，不含成员、出发地字段、酒店预订和行程编辑权限。请确认站名不含私人地址。')
+ card50(d,x,'分享预览','',false)
+ share40(d,url,'复制路线链接')
+}
+function unpack50(hash){
+ const a=hash.slice(7)
+ check40(hash.startsWith('#route=')&&a.length<=24000&&/^[\w-]+$/.test(a))
+ const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(a.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
+ check50(x);return x
+}
+function view50(){
+ if(!location.hash.startsWith('#route='))return
+ try{
+  const x=unpack50(location.hash)
+  const d=panel40('朋友分享的路线')
+  el39(d,'p','复制后可自己修改，朋友的原行程保持不变。地点按名称复制，出发前请核对位置。')
+  card50(d,x,'一起走这条线','',true)
+  d.addEventListener('close',()=>{if(location.hash.startsWith('#route='))history.replaceState(null,'',location.pathname+location.search)})
+ }catch{txt('notice','路线链接不完整或格式有误，请让朋友重新分享。')}
+}
+$('ideas50').onclick=gallery50
+$('share50').onclick=()=>act(share50)
+window.addEventListener('hashchange',view50)
+
+loadTrips();home();view50();if(location.hash.startsWith("#join41="))act(join41);;if(location.hash.startsWith("#tg40="))read40()
 </script></html>
