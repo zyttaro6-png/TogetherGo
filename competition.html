@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.0.0 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.0.1 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -39,6 +39,19 @@
 #form #fromHint{display:block;font-size:12px;line-height:1.5}
 #form #fromArea[hidden],#form #fromOptions[hidden],#form #fromGPS[hidden]{display:none}
 
+
+#room .mapShell501{position:relative;min-width:0;isolation:isolate;container-type:inline-size}
+#room .mapShell501[hidden]{display:none}
+#room .station501{display:flex;align-items:center;gap:7px;width:fit-content;max-width:95%;padding:4px 5px 4px 11px;margin:4px 0 4px auto;border:1px solid #123c3520;background:#fffffff7;color:#124e47;border-radius:16px;box-shadow:0 2px 10px #1139341c;font-size:12px;font-weight:650;line-height:1.4}
+#room .mapShell501:has(.amapFrame,.liveRoute) .station501{position:absolute;top:10px;right:10px;z-index:10;margin:0}
+#room .station501>span:first-child{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#room .station501 .hopJump>*{font:inherit;padding:7px 9px;min-height:32px;border-radius:12px;background:#e2f4ee;color:#09685c;white-space:nowrap;display:inline-flex;align-items:center}
+#room .station501:has(.hopJump[hidden]){padding:8px 11px}
+@container (max-width:620px){
+ #room .mapShell501:has(.amapFrame,.liveRoute) .station501{top:8px;right:7px;flex-direction:column;gap:3px;padding:5px;max-width:38%;border-radius:12px;font-size:11px}
+ #room .station501>span:first-child{max-width:100%;padding:1px 3px}
+ #room .station501 .hopJump>*{padding:6px}
+}
 </style><style>
 #form #faves{display:block;background:#fff;text-align:left;border-radius:12px;border-color:#cce0d9;width:100%;margin:10px 0;color:#07594d;white-space:normal}
 #faves small,.uploadArea small,#proof small{display:block;font-weight:400;font-size:13px}
@@ -881,7 +894,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V5.0.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V5.0.1　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -2096,19 +2109,6 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
     if(!item.via)add('small',minutesLabel(travelTime(item,k,k===how?policy:'')),'',b)
    }
   }
-  if(mapsOn&&item.end&&!item.via&&getPin(item.start)&&getPin(item.end)){
-   const compare=add('button','比较高德用时','quiet',stageInfo)
-   compare.type='button'
-   compare.onclick=async()=>{
-    const v=reqNo
-    compare.disabled=true;compare.textContent='查询中…'
-    const tasks=Object.keys(buttons).map(k=>travelTime(item,k,k===how?policy:'').data).filter(Boolean)
-    const res=await Promise.allSettled(tasks.map(refreshDuration))
-    if(!root.isConnected||v!==reqNo)return
-    drawTimes()
-    if(res.some(r=>r.status==='rejected'))add('small','部分路线无返回，已标注估算。','',stageInfo)
-   }
-  }
   if(commute&&rows.length){
    for(const {leg,method,t,from,at} of rows){
     const b=add('button','','',run);b.onclick=()=>choose(leg);b.setAttribute('aria-pressed',String(item===leg))
@@ -2174,7 +2174,13 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
   state49.textContent=[room.addresses?.[key]||match,pending].filter(Boolean).join(' · ')
  }
  detail.setAttribute('aria-live','polite')
- panel.append(view,stageInfo,controls,meta,locate)
+ const mapShell=inline?node('div',''):view
+ const stationTag=node('div',''),tagName=node('span','')
+ if(inline){
+  mapShell.className='mapShell501';stationTag.className='station501'
+  stationTag.append(tagName,hop);mapShell.append(view,stationTag)
+ }
+ panel.append(mapShell,stageInfo,controls,meta,locate)
  root.append(rail,panel)
  let showAll=false,version38=0,first381=0
  const originPairs=pairs.filter(p=>p.person),edges=[...originPairs,...legs]
@@ -2278,7 +2284,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
   editing49=edit;label49()
   if(!eligible)showAll=false
   all.setAttribute('aria-pressed',String(showAll));one.setAttribute('aria-pressed',String(!showAll))
-  view.hidden=showAll;canvas.hidden=legend.hidden=options381.hidden=!showAll
+  if(inline)mapShell.hidden=showAll;view.hidden=showAll;canvas.hidden=legend.hidden=options381.hidden=!showAll
   focus49.hidden=edit
   controls.hidden=showAll||controls.hidden;stageInfo.hidden=showAll
   meta.hidden=showAll
@@ -2357,6 +2363,10 @@ function jumps(){
    const missing=!getPin(stops[focus])?focus:!getPin(stops[next])?next:-1
    if(missing>=0)locateStation(hop,missing,'本段 · 补定位')
    else link(hop,stops.slice(focus,next+1),travel,item.person||item.via?'':policy,'高德到第 '+(inline?next+1:routeDays.flat().indexOf(stops[next])+1)+' 站')
+  }
+  if(inline){
+   tagName.textContent='第 '+(focus+1)+' 站 · '+placeName(stops[focus])
+   tagName.title=tagName.textContent
   }
   hop.hidden=!hop.childElementCount
  }
@@ -3154,8 +3164,7 @@ function drawTrip(d,list,force=false){
  function updateSheet(){
  vis.querySelector('.sheet')?.remove()
  const sheet=add('div','','sheet'),now=stops[focusStop]
- const stationTitle=add('div','','stationTitle',sheet)
- add('strong',(away&&firstDay?dateAt(variant)+' · ':'')+'第 '+(focusStop+1)+' 站 · '+name(now),'accent',stationTitle);stationTitle.append(hop)
+ if(away&&firstDay)add('small',dateAt(variant),'',sheet)
  add('p',support(now).join('、')+' 想去 · '+(known[name(now)]||classify(name(now))||'自选地点'),'',sheet)
    if(!away)add('p',stops.length+' 站 · 预计游玩 '+stops.length*(room.pauseMinutes??60)+' 分钟，不含交通','',sheet)
  if(room.addresses?.[now])add('p',room.addresses[now],'street',sheet)
@@ -3329,7 +3338,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=5.0.0#tg40='+data
+ return base40()+'?v=5.0.1#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3552,7 +3561,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.0'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.1'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3571,7 +3580,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=5.0.0#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=5.0.1#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3710,7 +3719,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.0'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.1'))
  $('start').before(note)
 }
 function check50(x){
