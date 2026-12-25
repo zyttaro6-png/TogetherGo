@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.7.0 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.8.0 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -855,7 +855,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 .inv40 .creator51 p,.byDay51 p{font-size:13px;color:#49645e;line-height:1.6;margin:8px 0}
 .food51 small{display:block;color:#586560;margin:9px 0}
 .food51 a{display:inline-block;padding:7px 9px;background:white;border:1px solid #d8e8dd;border-radius:9px;margin:0 5px 6px 0}
-#ideas50{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(110deg,#e4f3ec,#f6f4e7);padding:16px 18px;border:1px solid #dcebe1;margin:0 0 23px;color:#124f46;border-radius:16px;font-size:17px}
+.shelf48{display:flex;overflow-x:auto;gap:12px;padding:4px 0 10px;scroll-snap-type:x proximity;scrollbar-width:thin}.tile48{flex:0 0 clamp(130px,37%,198px);min-width:0;padding:0;text-align:left;background:transparent;color:#163e36;scroll-snap-align:start;white-space:normal;border:none;box-shadow:none}.pic48{width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:contain;vertical-align:middle}.tile48 b{display:block;margin:8px 2px;font-size:14px}.creator51>.pic48{max-width:270px;margin:0 auto 14px}.creator51>.pic48:not([hidden]){display:block}.add48{width:100%;margin:0 0 22px}.edit48{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin:12px 0}.edit48 textarea{grid-column:1/-1}.days51 summary{padding:6px 0;font-weight:600}.days51[open] summary{margin-bottom:10px}#ideas50{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(110deg,#e4f3ec,#f6f4e7);padding:16px 18px;border:1px solid #dcebe1;margin:0 0 23px;color:#124f46;border-radius:16px;font-size:17px}
 #ideas50 small{display:block;font-size:13px;font-weight:400;color:#47665d;margin-top:5px}
 #ideas50 b{font-size:22px}
 #share50{font-size:13px;color:#0c6255;padding:7px 12px;margin:5px 0;border:1px solid #cde6da;background:#eff9f4;border-radius:24px}
@@ -865,13 +865,13 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 .card50 .line50{border-left:2px solid #72af98;font-size:14px;line-height:1.7;padding-left:11px;margin:12px 0;overflow-wrap:anywhere}
 .line50 b{display:block;font-size:12px;color:#38675f}
 .card50 button{width:100%}
-</style><section id=archive><button id=ideas50><span>找路线灵感<small>看博主攻略和示例，复制后自己改</small></span><b aria-hidden=true>→</b></button>
+</style><section id=archive><button id=ideas50><span>达子攻略<small>看每日路线，复制同款行程</small></span><b aria-hidden=true>→</b></button>
 <div class=row><h2><svg viewBox="0 0 24 24" class=icon aria-hidden=true><path d="M3 4v6h6M3.6 10a9 9 0 1 1 0 5M12 7v5l3.5 2"/></svg>历史行程<span id=count></span></h2><span id=presence></span></div>
 <button class=quiet id=receive40>粘贴邀请或回传链接</button><div id=trips></div>
 </section>
 <dialog id=help aria-labelledby=helpTitle>
 <div class=row><h2 id=helpTitle>使用指南</h2><button id=helpClose class=quiet>关闭</button></div><p>先选同城或异地，也可直接打开示例。地图和导航使用高德嵌入页面与外链，实时路线和用时请在高德核对。若手机内置浏览器无法加载地图，请用系统浏览器打开。</p>
-<h3>复制游玩路线</h3><p>在首页填入目的地再点「找路线灵感」，含目的地的路线会排在前面。点「复制为新行程」即可调整。也可以在行程顶部点「分享同款路线」，朋友打开链接就能复制。</p><h3>同城约玩</h3><p>填写资料时，可点定位城市或手动修改。点选出发地后，先比较大家前往第一站的时间，再按游玩顺序查看各段路线。估算不含实时路况，计划时间不代表预订或班次。</p>
+<h3>复制游玩路线</h3><p>在首页填入目的地再点「达子攻略」，含目的地的路线会排在前面。点「复制为新行程」即可调整。也可以在行程顶部点「分享同款路线」，朋友打开链接就能复制。</p><h3>同城约玩</h3><p>填写资料时，可点定位城市或手动修改。点选出发地后，先比较大家前往第一站的时间，再按游玩顺序查看各段路线。估算不含实时路况，计划时间不代表预订或班次。</p>
 <h3>异地旅行</h3><p>多个城市用顿号隔开。按天调整景点和停留时长，点「已订住宿」可分次填写酒店和日期。确认后选择城际交通。</p>
 <h3>高德收藏导入</h3><p>在填写资料时选择「高德收藏导入」，粘贴完整的高德分享文字。核对地点和城市，勾选后加入清单。</p>
 <h3>选择地点</h3><p>点「选地点」调整本次停靠的站点，可用上下箭头换序。「按顺路排序」按同城地点间的直线距离估算，尽量减少折返。待定位的地点保留在原位，实际走法请在高德地图核对。</p><h3>在高德看路线</h3><p>站点列表右侧可打开当天全程。三站起显示起点、途经点和终点，地图按驾车串联。超过十站时可切换地图路段。站名旁的「高德到第 2 站」只打开第一站到第二站，沿用所选交通方式。缺少坐标时请先点「补定位」。</p><h3>地图与保存</h3><p>示例自动加载高德地图。查询地点与路线时，站点会向高德转发必要的城市、地名或坐标。服务端仅记录配额计数，不保存行程。个人行程点选地图或路段后，本次查看中会向高德发送所选点位或关键词。可随时收起地图。无坐标时先显示搜索结果，绑定坐标后即可查路线。</p><p id=retention></p></dialog>
@@ -883,7 +883,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V4.7.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V4.8.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -3360,7 +3360,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=4.7.0#tg40='+data
+ return base40()+'?v=4.8.0#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3583,7 +3583,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.7.0'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.8.0'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3602,7 +3602,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=4.7.0#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=4.8.0#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3741,18 +3741,9 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.7.0'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.8.0'))
  $('start').before(note)
 }
-const ideas50=[
- ['老西关的骑楼与江风','从祠堂看岭南木雕，穿过西关街巷，到沙面散步。',['广州','陈家祠','永庆坊','沙面']],
- ['沿珠江看日落','下午看展，沿广场散步，再到江边等亮灯。',['广州','广东省博物馆','花城广场','广州塔']],
- ['两座城的运河慢游','无锡逛古镇、看夜景，第二天留给苏州园林。',['无锡','惠山古镇','南长街'],['苏州','拙政园','平江路']],
- ['苏州园林与老街','第一天留给园林和博物馆，第二天沿山塘街看水巷。',['苏州','拙政园','苏州博物馆','平江路'],['苏州','虎丘','山塘街']],
- ['无锡湖畔一日','早上沿湖散步，傍晚去南长街吃饭。',['无锡','鼋头渚','蠡园','南长街']],
- ['从梧桐街道到外滩','从街角建筑逛到老城厢，最后看浦江夜景。',['上海','武康路','豫园','外滩']],
- ['深圳山海半日','登高看市中心，再转到海边看落日。',['深圳','莲花山公园','深圳湾公园']]
-]
 function check50(x){
  const clean=(v,n)=>typeof v==='string'&&v.length&&v.length<=n&&v.trim()===v&&!/[<>|｜"“”\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(v)&&!/(?:https?:|www\.)/i.test(v)
  const ok=x&&['local','away'].includes(x.m)&&Array.isArray(x.d)&&x.d.length&&x.d.length<15&&
@@ -4087,14 +4078,14 @@ function byDay51(host,i){
  if(days?.length===tripDays&&days[i]?.[0]===c)tip51(box,n,i,days)
  food51(box,n,c);box.append(source51(n))
 }
-function noteCard51(host,n){
- const card=el39(host,'section','','card50 creator51'),cities=[...new Set(n.days.map(a=>a[0]))]
- const meta=el39(card,'small')
+function noteCard51(host,n,parent=host){
+ const card=el39(parent,'section','','card50 creator51'),cities=[...new Set(n.days.map(a=>a[0]))]
+ cover48(card,n);const meta=el39(card,'small')
  el39(card,'h3',n.title)
  el39(card,'div','芋头冲冲冲😎','by51').append(source51(n))
  el39(card,'p',n.intro)
- const details=el39(card,'details','','days51'),sum=el39(details,'summary','查看每日路线与美食'),body=el39(details,'div')
- details.ontoggle=()=>sum.textContent=details.open?'收起每日路线':'查看每日路线与美食'
+ const details=el39(card,'details','','days51'),sum=el39(details,'summary','查看每日路线'),body=el39(details,'div')
+ details.ontoggle=()=>sum.textContent=details.open?'收起每日路线':'查看每日路线'
  let days=n.days
  function paint(){
   body.replaceChildren();meta.textContent=cities.join(' · ')+'　'+days.length+' 天　'+n.tag
@@ -4110,22 +4101,80 @@ function noteCard51(host,n){
  },'quiet')}
  const copy=action40(card,'复制 '+days.length+' 天行程',()=>{host.close();clone50({m:'away',d:days},n.id)})
 }
-function gallery50(){
- const d=panel40('找路线灵感')
- const cities=[...new Set($('cities').value.split(/[,，、\s]+/).filter(Boolean).map(cityName))]
- const score=days=>cities.filter(c=>days.some(g=>g[0]===c||(c==='上饶'&&g[0]==='婺源')||(c==='石狮'&&g[0]==='泉州'))).length
- const notes=notes51.slice().sort((a,b)=>score(b.days)-score(a.days))
- const ideas=ideas50.slice().sort((a,b)=>score(b.slice(2))-score(a.slice(2))||Number((a.length>3)!==(mode==='away'))-Number((b.length>3)!==(mode==='away')))
- const nav=el39(d,'div','','switch51'),info=el39(d,'p'),list=el39(d,'div')
- const blog=action40(nav,'博主攻略',()=>paint(true),'quiet'),sample=action40(nav,'示例路线',()=>paint(false),'quiet')
- function paint(real){
-  list.replaceChildren();blog.setAttribute('aria-pressed',String(real));sample.setAttribute('aria-pressed',String(!real))
-  const hit=real?score(notes[0].days):score(ideas[0].slice(2))
-  info.textContent=(cities.length?(hit?'优先展示含 '+cities.join('、')+' 的路线。':'暂无匹配，看看其他城市。'):'')+(real?'按原文整理游玩站点。复制后可换站，出发前请核对位置。':'一起出发示例，可复制后调整。')
-  if(real)for(const n of notes)noteCard51(d,n)
-  else for(const [t,p,...days] of ideas)card50(d,{m:days.length>1||mode==='away'?'away':'local',d:days},t,p,true)
+
+const ids48=["6a282b9500000000060345a9","685ab72f000000002201c8ab","6841a6c70000000021004352","688b7fd8000000002302bfee","69a6ca440000000028009f4c","6aa96b10000000002601f03c"]
+let pics48
+function cover48(host,n){
+ const img=el39(host,'img','','pic48');img.alt=n.title;img.hidden=true
+ if(!pics48)pics48=fetch('./guide-covers48.json').then(r=>r.json()).catch(()=>{pics48=null;return {}})
+ pics48.then(data=>{if(data[n.id]?.startsWith('data:image/jpeg;base64,')){img.onload=()=>img.hidden=false;img.src=data[n.id]}})
+}
+function sorted48(){
+ const cities=$('cities').value.split(/[,，、\s]+/).filter(Boolean).map(cityName)
+ const score=n=>cities.filter(c=>n.days.some(g=>g[0]===c||(c==='上饶'&&g[0]==='婺源')||(c==='石狮'&&g[0]==='泉州'))).length
+ return notes51.slice().sort((a,b)=>score(b)-score(a))
+}
+function gallery50(pick){
+ const d=panel40('达子攻略')
+ action40(d,'导入小红书攻略',()=>{d.close();import48()},'quiet')
+ for(const n of pick?.days?[pick]:sorted48())noteCard51(d,n)
+ if(pick?.days)action40(d,'浏览全部攻略',()=>{d.close();gallery50()},'quiet')
+}
+function shelf48(){
+ const row=document.createElement('div');row.className='shelf48';$('ideas50').after(row)
+ const renderShelf=()=>{row.replaceChildren();for(const n of sorted48()){
+ const b=action40(row,'',()=>gallery50(n),'tile48');cover48(b,n);el39(b,'b',[...new Set(n.days.map(a=>a[0]))].join(' · ')+' / '+n.days.length+'天')
+ }row.scrollLeft=0}
+ renderShelf();$('cities').addEventListener('input',renderShelf)
+ const b=document.createElement('button');b.textContent='＋ 导入小红书攻略';b.className='quiet add48';b.onclick=import48;row.after(b)
+}
+function split48(s){return s.split(/(?:→|➡|➜|➝|⟶|->|[-—–~～、，,;；\n]|📍)+/u).map(x=>x.trim()).filter(Boolean)}
+function parse48(raw){
+ let day=0,days=[],marked=false,limit=false
+ const cn='零一二三四五六七八九十'
+ const clean=raw.normalize('NFKC').replace(/[\ufe0f\u20e3]/g,'').replace(/https?:\/\/\S+/g,' ').replace(/#[^\s#]*/g,'').replace(/(?:\bday\s*|\bd\s*|第\s*)(\d{1,2}|十[一二三四]?|[一二三四五六七八九])\s*(?:天|日)?(?!\d)/gi,(_,a)=>'\n§'+(Number(a)|| (a.length===2?10+cn.indexOf(a[1]):cn.indexOf(a)))+'§')
+ for(let line of clean.split(/\n/)){
+ const m=line.match(/^§(\d+)§/);if(m){day=+m[1]-1;marked=true;line=line.slice(m[0].length);if(day<0||day>13)limit=true;else days[day]??=[]}
+ if(day<0||day>13)continue
+ line=line.replace(/^\s*(?:行程|路线|游玩路线|打卡|景点)?\s*[:：]?\s*/,'').replace(/(?:复制内容|复制后|戳这里|打开小红书|人均|门票|建议|注意事项|攻略|\.\.\.).*$/,'').trim()
+ if(!line||/^(?:住宿|预算|交通|费用|小贴士|酒店|美食|tips)/i.test(line))continue
+ const parts=split48(line)
+ for(let p of parts){p=p.replace(/^(?:\d+[.、]|上午|下午|中午|傍晚|晚上|早上|第一站|第二站|第三站|先去|再去|出发去|前往|打卡|游览|抵达|到达|去|[:：\s])+/g,'').replace(/[(（].*$/,'').trim()
+ if(!/^[\p{L}\p{N}· ]{2,28}$/u.test(p)||/我们|推荐|旅游|旅行|分享|复制|小红书|攻略|可以|不要|小时|分钟|出发|返程|自由行|好吃|适合|住宿|周末|附手绘/.test(p))continue
+ if(parts.length===1&&!marked&&!line.includes('📍')&&!/(园|寺|馆|街|路|山|湖|桥|塔|楼|村|镇|广场|景区|古城|海滩|码头|车站)$/.test(p))continue
+ ;(days[day]??=[]).push(p)
+ }}
+ return {days:Array.from({length:days.length},(_,i)=>days[i]||[]),marked,limit}
+}
+
+async function public48(url){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),5500)
+ try{
+ const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctl.signal})
+ if(!r.ok||!/^https:\/\/(?:www\.)?xiaohongshu\.com\/(?:explore|discovery\/item)\//.test(r.url))return ''
+ const html=(await r.text()).slice(0,300000)
+ for(const tag of html.match(/<meta\s[^>]{1,12000}>/gi)||[]){if(/(?:property|name)=["'](?:og:)?description["']/i.test(tag))return (tag.match(/content="([^"]+)"/i)?.[1]||'').replace(/&#(?:10|x[aA]);/g,'\n').replace(/&gt;/g,'>')}
+ }catch{}finally{clearTimeout(timer)}return ''
+}
+function import48(){
+ const d=panel40('导入小红书攻略');el39(d,'p','粘贴一篇笔记的分享链接或正文。若网页限制读取，请复制原文中每天去哪玩的段落。')
+ const a=el39(d,'textarea');a.rows=5;a.maxLength=12000;a.placeholder='小红书链接或路线正文\nDay 1 拙政园 → 平江路\nDay 2 虎丘 → 山塘街'
+ const go=action40(d,'读取行程',read),msg=el39(d,'p'),box=el39(d,'div');msg.setAttribute('role','status');a.oninput=()=>{box.replaceChildren();msg.textContent=''}
+ async function read(){
+ const raw=a.value.trim();box.replaceChildren();if(!raw){msg.textContent='请先粘贴链接或路线正文。';return}
+ const links=raw.match(/https?:\/\/(?:xhslink\.com\/(?:o\/)?[a-z0-9_-]+|(?:www\.)?xiaohongshu\.com\/(?:explore|discovery\/item)\/[a-f0-9]{24})(?=[/?#\s，。！!]|$)/ig)||[]
+ if(links.length>1){msg.textContent='一次请导入一篇笔记。';return}
+ const url=links[0]?.replace(/^http:/i,'https:'),id=url?.split('/').pop(),note=notes51.find((n,i)=>n.id===id||ids48[i]===id)
+ if(note){msg.textContent='已匹配达子攻略中整理的原帖路线。';noteCard51(d,note,box);return}
+ let res=parse48(raw.replace(/(?:复制内容|复制后|复制这段|戳【|先复制|前往【|存下口令)[^\n]*/g,'')),online=false
+ if(url&&!res.days.flat().length){go.disabled=true;msg.textContent='正在尝试读取公开笔记…';let body=await public48(url);go.disabled=false;if(raw!==a.value.trim()||!d.open)return;if(body){res=parse48(body);online=true}}
+ if(!res.days.flat().length){msg.textContent=(url?'链接未能读取到具体站点。':'未识别到具体站点。')+'请粘贴路线正文，例如「第1天 平江路 → 拙政园」。仅有标题或图片时无法还原行程。';if(url)box.append(external('打开原帖复制正文 ↗',url));return}
+ msg.textContent=(online?'来自公开摘要。':'来自粘贴文字。')+'根据读取到的行程信息展示哦，请核对城市和站点，删除误识别内容。'+(!res.marked?'未标明日期，暂放在第 1 天。':'')+(res.limit?'仅展示前 14 天。':'')
+ const cities=$('cities').value.trim().split(/[,，、\s]+/).filter(Boolean),rows=[]
+ function add(list=[]){if(rows.length>=14)return;const row=el39(box,'div','','edit48'),i=rows.length;el39(row,'b','第 '+(i+1)+' 天');const c=el39(row,'input');c.placeholder='城市（必填）';c.maxLength=14;c.value=rows[i-1]?.[0].value||(cities.length===1?cities[0]:'');const f=el39(row,'textarea');f.rows=2;f.placeholder='暂无站点，可补充或留空。用 → 分隔';f.value=list.join(' → ');rows.push([c,f]);if(more){more.before(row);more.hidden=rows.length>=14}}
+ let more;res.days.forEach(add);more=action40(box,'＋ 增加一天',()=>add(),'quiet');more.hidden=rows.length>=14
+ action40(box,'复制为新行程',()=>{const x={m:'away',d:rows.map(([c,f])=>[cityName(c.value),...split48(f.value)])};check40(x.d.every(g=>g[0]),'请为每一天填写目的地城市。');check50(x);d.close();clone50(x)})
  }
- paint(!cities.length||score(notes[0].days)>=score(ideas[0].slice(2)))
 }
 function current50(){
  const x={m:mode,d:routeDays.map((g,i)=>[mode==='away'?cityDays39[i]:cityOf(g[0]),...g.map(placeName)])}
@@ -4162,5 +4211,5 @@ $('ideas50').onclick=gallery50
 $('share50').onclick=()=>act(share50)
 window.addEventListener('hashchange',view50)
 
-loadTrips();home();view50();if(location.hash.startsWith("#join41="))act(join41);;if(location.hash.startsWith("#tg40="))read40()
+loadTrips();home();shelf48();view50();if(location.hash.startsWith("#join41="))act(join41);;if(location.hash.startsWith("#tg40="))read40()
 </script></html>
