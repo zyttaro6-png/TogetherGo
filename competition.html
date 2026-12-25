@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V4.9.2 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.0.0 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -881,7 +881,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V4.9.2　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V5.0.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -1389,6 +1389,10 @@ async function callLocal(path,body=''){
  const r=await fetch(path,{method:'POST',headers:{'X-Trip':'local'},body,signal:AbortSignal.timeout(28000)})
  const d=await r.json();if(d.error)throw Error(d.error);return d
 }
+const guidePins53={"贵阳｜贵阳东站": ["106.744611,26.664717", "贵阳东站", "乌当区"], "贵阳｜圆通街": ["106.715090,26.582678", "圆通街", "云岩区"], "贵阳｜民生路": ["106.715828,26.579231", "民生路", "云岩区"], "贵阳｜文昌阁": ["106.719288,26.578690", "文昌阁", "云岩区"], "贵阳｜青云集市": ["106.714609,26.564437", "青云广场", "南明区"], "贵阳｜贵阳北天主教堂": ["106.714110,26.589972", "贵阳北天主教堂钟楼", "云岩区"], "贵阳｜贵州省博物馆": ["106.642467,26.647605", "贵州省博物馆", "观山湖区"], "贵阳｜贵州省地质博物馆": ["106.606919,26.622894", "贵州省地质博物馆", "观山湖区"], "贵阳｜东山寺": ["106.727618,26.578084", "东山寺", "南明区"], "贵阳｜堰塘街": ["106.716801,26.581947", "堰塘街", "云岩区"], "贵阳｜贵阳北站": ["106.674554,26.619478", "贵阳北站", "观山湖区"], "苏州｜报恩寺": ["120.619753,31.322737", "报恩寺", "姑苏区"], "苏州｜虎丘": ["120.580016,31.334584", "虎丘山风景区", "姑苏区"], "苏州｜苏州博物馆": ["120.627856,31.322948", "苏州博物馆(本馆)", "姑苏区"], "苏州｜网师园": ["120.633770,31.298075", "网师园", "姑苏区"], "苏州｜十全街": ["120.634425,31.299014", "十全街", "姑苏区"], "苏州｜西园寺": ["120.587334,31.314823", "西园戒幢律寺", "姑苏区"], "苏州｜苏州万象天地": ["120.598886,31.311502", "苏州万象天地", "姑苏区"], "郴州｜高椅岭旅游区": ["113.159452,25.958421", "高椅岭旅游区", "苏仙区"], "郴州｜小东江": ["113.279264,25.913670", "小东江观雾栈道", "资兴市"], "郴州｜711时光小镇": ["113.074625,25.884862", "711时光小镇", "苏仙区"], "郴州｜郴州西站": ["112.969956,25.736613", "郴州西站", "北湖区"], "梧州｜梧州骑楼城": ["111.318875,23.471775", "骑楼城旅游商品特色步行街", "万秀区"], "梧州｜梧州白云山景区": ["111.332199,23.487035", "白云山景区", "万秀区"], "梧州｜明珠塔": ["111.338714,23.481606", "西江明珠塔", "万秀区"], "梧州｜八方糖甜品": ["111.302087,23.479959", "八方糖甜品", "万秀区"], "梧州｜好有味牛肠酸": ["111.316011,23.473428", "贺州公会牛肠酸(大中路店)", "万秀区"], "梧州｜冠记豆腐花": ["111.305105,23.480220", "冠记豆腐花", "万秀区"], "梧州｜梧州市博物馆": ["111.307511,23.473065", "梧州市博物馆", "万秀区"], "梧州｜昌记粉店": ["111.294948,23.475557", "昌记粉店(潘塘路店)", "万秀区"], "梧州｜潘塘公园": ["111.299956,23.474657", "潘塘公园", "万秀区"], "泉州｜泉州站": ["118.567400,24.972310", "泉州站", "丰泽区"], "泉州｜西街": ["118.579733,24.920341", "泉州西街", "鲤城区"], "泉州｜开元寺": ["118.585519,24.914168", "泉州大开元寺", "鲤城区"], "泉州｜承天禅寺": ["118.594935,24.908466", "承天寺", "鲤城区"], "泉州｜泉州钟楼": ["118.591034,24.912291", "泉州钟楼", "鲤城区"], "泉州｜中山中路": ["118.589967,24.908472", "中山中路", "鲤城区"], "泉州｜通淮关岳庙": ["118.592796,24.901753", "通淮关岳庙", "鲤城区"], "泉州｜郑成功公园": ["118.623451,24.901815", "郑成功公园", "丰泽区"], "泉州｜中国闽台缘博物馆": ["118.589887,24.934989", "中国闽台缘博物馆", "丰泽区"], "泉州｜东湖公园": ["118.605968,24.910127", "东湖公园", "丰泽区"], "泉州｜泉州木偶剧院": ["118.593653,24.933095", "泉州木偶剧院", "丰泽区"], "泉州｜洛伽寺": ["118.712625,24.673470", "洛伽寺", "石狮市"], "泉州｜永宁古镇": ["118.697096,24.677622", "永宁古城", "石狮市"], "婺源｜弦高城": ["117.855428,29.250052", "弦高城景区游客中心", "婺源县"], "婺源｜石门村": ["117.881731,29.303699", "石门村鸟巢博物馆", "婺源县"], "婺源｜月亮湾": ["117.885576,29.301538", "月亮湾", "婺源县"], "婺源｜大鄣山卧龙谷": ["117.756366,29.510770", "大鄣山卧龙谷", "婺源县"], "婺源｜婺女洲度假区": ["117.858482,29.284812", "婺女洲度假区", "婺源县"], "景德镇｜窑亦窑陶瓷折扣仓": ["117.199781,29.275297", "窑亦窑·陶瓷折扣仓库", "昌江区"], "景德镇｜雕塑瓷厂": ["117.254415,29.303167", "陶溪川雕塑瓷厂", "珠山区"], "景德镇｜陶溪川文创街区": ["117.236957,29.296921", "陶溪川文创街区", "珠山区"], "景德镇｜三宝村": ["117.265340,29.247141", "景德镇陶源谷·三宝旅游度假区·三宝国际陶艺村", "珠山区"], "景德镇｜抚州弄": ["117.209927,29.292932", "抚州弄", "珠山区"], "南昌｜八一广场": ["115.904477,28.673856", "八一广场", "东湖区"], "南昌｜江西省美术馆": ["115.902603,28.673859", "江西省美术馆", "西湖区"], "南昌｜万寿宫历史文化街区": ["115.887019,28.674121", "万寿宫历史文化街区", "西湖区"], "南昌｜滕王阁": ["115.881197,28.681332", "滕王阁", "东湖区"], "南昌｜江西省博物馆": ["115.881823,28.705900", "江西省博物馆", "红谷滩区"]}
+function guide53(k){return (room?.import49||room?.note51)?guidePins53[k]:null}
+function left53(keys){return [...new Set(keys)].filter(k=>!getPin(k)).length}
+function progress53(keys){const n=new Set(keys).size,m=left53(keys);return '全程已定位 '+(n-m)+' / '+n+' 站'+(m?' · '+m+' 站待定位':'')}
 const referencePoints={
  '广州｜广州白鹅潭万象城':['113.235656,23.103307','广州白鹅潭万象城'],
  '西安｜西安博物院':['108.941673,34.238589','西安博物院'],
@@ -1704,7 +1708,7 @@ function commitPoints(){
 }
 function getPin(key){
  const value=point(room.coordinates?.[key])
- return value?[value,placeName(key)]:referencePoints[key]||referencePoints[landmarkAliases[key]]||null
+ return value?[value,placeName(key)]:guide53(key)?.slice(0,2)||referencePoints[key]||referencePoints[landmarkAliases[key]]||null
 }
 function packed(pin){return pin[0]+','+pin[1].replace(/[,;|]/g,' ')}
 function amap(path,params){
@@ -1930,7 +1934,7 @@ function loadPins50(owner,stops,update){
  let job=loaders50.get(owner)
  if(!job){job={running:false,queue:[],tried:new Set(),retried:new Set(),after:0};loaders50.set(owner,job)}
  job.update=update
- const list=[...new Set([...stops,...routeDays.flat()])].slice(0,30)
+ const list=[...new Set([...stops,...routeDays.flat()])]
  job.queue=list.filter(k=>!getPin(k)&&!job.tried.has(k))
  if(job.running){update(job);return}
  if(!job.queue.length){update(job);return}
@@ -2164,8 +2168,10 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
   if(inline&&mode==='away'&&fields50.dataset.key!==key){fields50.dataset.key=key;controls50(fields50,key)}
   edit49.title='修订定位 · '+placeName(key)
   chips.forEach((b,i)=>b.title=placeName(stops[i])+(getPin(stops[i])?'':' · 待确认'))
-  const pending=busy49?(loaders50.get(room)?.after>Date.now()?'稍后自动重试…':'正在匹配高德地点…'):missing.length?missing.length+' 站待确认 · '+missing.map(placeName).join('、'):''
-  state49.textContent=[room.addresses?.[key],pending].filter(Boolean).join(' · ')
+  const pending=busy49?(loaders50.get(room)?.after>Date.now()?'稍后自动重试…':'正在匹配高德地点…'):missing.length?'当天 '+missing.length+' 站待定位 · '+missing.map(placeName).join('、'):''
+  const pin=room.coordinates?.[key]?null:guide53(key)
+  const match=pin?((key==='梧州｜好有味牛肠酸'?'未找到原店，备选为':'高德匹配 · ')+pin[1]+' · '+pin[2]):''
+  state49.textContent=[room.addresses?.[key]||match,pending].filter(Boolean).join(' · ')
  }
  detail.setAttribute('aria-live','polite')
  panel.append(view,stageInfo,controls,meta,locate)
@@ -2407,7 +2413,7 @@ function jumps(){
    const u=new URL(links.src);if(policy)u.searchParams.set('policy',policy)
    src=u.href;href=policy?src:links.href;note=pins.map(p=>p[1]).join(' → ')
   }
-  if(!edit&&mapsOn){
+  if(!edit&&mapsOn&&!missing.length){
    const frame=add('iframe','','amapFrame',view)
    frame.title=(missing.length?'高德搜索 · ':'高德地图 · ')+item.label
    frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true
@@ -2441,7 +2447,7 @@ function jumps(){
   }
   if(!showAll&&(edit||missing.length)){
    locate.hidden=false
-   add('strong',edit?'调整位置':end?'还需定位 '+missing.length+' 处才能显示路线':'核对地点','',locate)
+   add('strong',edit?'调整位置':'本段 '+missing.length+' 站待定位','',locate)
    if(edit){const back=add('button','取消','quiet',locate);back.onclick=()=>paint()}
    add('small','输入地点名称或粘贴高德分享，点击下方地址确认。','',locate)
    const rows=edit?[...new Set(keys)]:missing
@@ -2497,9 +2503,14 @@ function jumps(){
   }
  }
  host.append(root);paint()
- if(room.import49&&mapsOn){
+ if(room.import49&&mapsOn&&stops.length){
   loadPins50(room,stops,(job,batch=[])=>{
    if(!root.isConnected)return
+   if(batch.length){
+    const h=document.getElementById('progress53')
+    if(h)h.textContent=progress53(routeDays.flat())
+    routeDays.forEach(g=>{if(batch.some(k=>g.includes(k)))sync39(g)})
+   }
    busy49=stops.some(k=>!getPin(k)&&(job.queue.includes(k)||job.batch?.includes(k)))
    label49()
    if(batch.some(k=>stops.includes(k)&&getPin(k))&&!editing49&&mapsOn&&!locate.contains(document.activeElement)&&!locate.querySelector('.tgResults button'))paint()
@@ -2867,8 +2878,9 @@ function total39(g){
   travel+=t.min
   if(t.data){estimated++;requests.push(t.data)}
  }
- const label=!g.length?'自由安排':missing?'已知 '+fmt39(play+travel)+' · '+missing+' 段待定位':'约 '+fmt39(play+travel)
- return {play,travel,requests,label,missing,estimated,parts:'游玩 '+fmt39(play)+' · 站间交通 '+fmt39(travel)+(estimated?'（含估算）':'')+(missing?' · 未计未定位路段':'')}
+ const count=left53(g)
+ const label=!g.length?'自由安排':count?'已知 '+fmt39(play+travel)+' · 当天 '+count+' 站待定位':'约 '+fmt39(play+travel)
+ return {play,travel,requests,label,missing,estimated,parts:'游玩 '+fmt39(play)+(missing&&missing===g.length-1?' · 站间交通待计算':' · 站间交通 '+fmt39(travel))+(estimated?'（含估算）':'')+(missing?' · 未计未定位路段':'')}
 }
 // Preserve ordered visits. Minimize variance in daily loads and unnecessary intraday transfers.
 function split39(g,n){
@@ -3112,7 +3124,7 @@ function drawTrip(d,list,force=false){
  const head=add('div','','routeHead',row)
  add('h2',away?'每天怎么玩':'一起走哪条线','',head)
  const missing=list.filter(k=>!coords(k)).length
- add('small',(missing===list.length?'待定位 · 可手动排序':(room.manual?'手动排序':!away&&variant?'反向游玩':list.length===1?'已选 1 站':'顺路排序 · 直线估算')+(missing?' · '+missing+' 站待定位':'')),'',head)
+ add('small',progress53(list),'',head).id='progress53'
  const actions=add('div','','pickActions',row)
  const pick=add('button','选地点 '+list.length+'/'+spots().length,'pickStops',actions);pick.onclick=arrangePlaces;pick.setAttribute('aria-haspopup','dialog')
 
@@ -3317,7 +3329,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=4.9.2#tg40='+data
+ return base40()+'?v=5.0.0#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3540,7 +3552,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.9.2'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.0'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3559,7 +3571,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=4.9.2#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=5.0.0#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3698,7 +3710,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=4.9.2'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.0'))
  $('start').before(note)
 }
 function check50(x){
@@ -3724,7 +3736,7 @@ function clone50(x,noteId){
   room.days39=x.d.map(([c,...names])=>names.map(n=>c+'｜'+n))
  }
  render();window.scrollTo(0,0)
- txt('notice','已导入行程，自动选取高德首个同城结果。请核对地址，点站名可调整定位和停留时间。')
+ txt('notice','已导入行程，点站名可修订定位和停留时间。'+(stops.includes('梧州｜好有味牛肠酸')?'好有味牛肠酸未匹配，暂用贺州公会牛肠酸（大中路店），请核对。':stops.includes('贵阳｜青云集市')?'青云集市暂按青云广场定位，请核对。':'')+'')
 }
 function card50(d,x,title,desc,canCopy){
  const {cities,stops}=check50(x)
