@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.0.1 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.0.2 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -52,6 +52,12 @@
  #room .station501>span:first-child{max-width:100%;padding:1px 3px}
  #room .station501 .hopJump>*{padding:6px}
 }
+
+#room .detail49 .wish502{margin-left:auto;background:#eaf5f1;color:#11675b;border-radius:99px;font-size:12px;line-height:1.5;padding:5px 11px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+#room .wish502:empty{display:none}
+#room .atlas summary.line502{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+#room .line502 .duration502{margin-left:auto;font-size:13px;line-height:1.6;color:#42665f;font-weight:500}
+@media(max-width:620px){#room .line502 .duration502{margin:0;flex-basis:100%;font-size:12px}}
 </style><style>
 #form #faves{display:block;background:#fff;text-align:left;border-radius:12px;border-color:#cce0d9;width:100%;margin:10px 0;color:#07594d;white-space:normal}
 #faves small,.uploadArea small,#proof small{display:block;font-weight:400;font-size:13px}
@@ -894,7 +900,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V5.0.1　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V5.0.2　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -2118,8 +2124,12 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
   }
   const arrive=focus===0?(rows.length?rows[0].from-(room.pauseMinutes??60):at):rows[focus-1]?.at
   detail.textContent='第 '+(focus+1)+' 站 · '+placeName(stops[focus])+(commute&&Number.isFinite(arrive)?' · '+clock(arrive)+' '+(focus?'到达':'集合')+' · 停留 '+(room.pauseMinutes??60)+' 分钟':'')
-  if(commute&&Number.isFinite(at))heading.textContent='游玩时间轴 · '+stops.length+' 站 · 约 '+clock(at+(room.pauseMinutes??60))+' 结束'
-  if(commute&&!Number.isFinite(at))heading.textContent='游玩时间轴 · '+stops.length+' 站'
+  if(commute){
+   const stay=room.pauseMinutes??60,finish=at+stay
+   heading.replaceChildren(node('span','游玩时间轴 · '+stops.length+' 站'+(Number.isFinite(finish)?' · 约 '+clock(finish)+' 结束':'')))
+   const duration=node('span','游玩 '+fmt39(stops.length*stay)+(Number.isFinite(finish)?' · 含交通约 '+fmt39(Math.round(finish-startMin)):' · 交通待计算'))
+   duration.className='duration502';heading.classList.add('line502');heading.append(duration)
+  }
   draw38();sync39(stops)
   add('small','估算按直线距离和常用速度计算。高德用时按查询时路线计算，计划时刻供参考。','tgCaption',run)
  }
@@ -2161,11 +2171,15 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  const detail=add('div','','detail38',focus49)
  const edit49=add('button','✎ 修订定位','',focus49),state49=add('small','','',focus49)
  edit49.onclick=()=>editPin49(stops[focus])
+ const wish502=add('span','','wish502',focus49)
  const fields50=add('div','','edit50',focus49)
  let busy49=false,editing49=false
  function label49(){
   const key=stops[focus],missing=stops.filter(k=>!getPin(k))
   if(inline&&mode==='away'&&fields50.dataset.key!==key){fields50.dataset.key=key;controls50(fields50,key)}
+  const names502=room.people.filter(p=>p.places.includes(key)).map(p=>p.name).filter(Boolean)
+  wish502.textContent=names502.length?(names502.length>2?names502[0]+'等 '+names502.length+' 人':names502.join('、'))+'想去':''
+  wish502.title=names502.join('、')
   edit49.title='修订定位 · '+placeName(key)
   chips.forEach((b,i)=>b.title=placeName(stops[i])+(getPin(stops[i])?'':' · 待确认'))
   const pending=busy49?(loaders50.get(room)?.after>Date.now()?'稍后自动重试…':'正在匹配高德地点…'):missing.length?'当天 '+missing.length+' 站待定位 · '+missing.map(placeName).join('、'):''
@@ -3118,7 +3132,7 @@ function drawTrip(d,list,force=false){
  const redraw=()=>{drawTrip(d,list,true);saveTrip()}
  const cities=[...new Set(splitCities(list).map(g=>cityOf(g[0])))]
  const name=s=>s.split('｜')[1]
- const support=s=>d.people.filter(p=>p.places.includes(s)).map(p=>p.name)
+
  let stops=list.slice(),days=[]
  const dateAt=i=>firstDay?new Date(Date.parse(firstDay)+i*86400000).toISOString().slice(0,10):''
  if(away){
@@ -3163,14 +3177,12 @@ function drawTrip(d,list,force=false){
  routeBox(vis,stops,focusStop,'',i=>{focusStop=i;updateSheet();saveTrip()},hop)
  function updateSheet(){
  vis.querySelector('.sheet')?.remove()
+ if(!away)return
  const sheet=add('div','','sheet'),now=stops[focusStop]
- if(away&&firstDay)add('small',dateAt(variant),'',sheet)
- add('p',support(now).join('、')+' 想去 · '+(known[name(now)]||classify(name(now))||'自选地点'),'',sheet)
-   if(!away)add('p',stops.length+' 站 · 预计游玩 '+stops.length*(room.pauseMinutes??60)+' 分钟，不含交通','',sheet)
+ if(firstDay)add('small',dateAt(variant),'',sheet)
  if(room.addresses?.[now])add('p',room.addresses[now],'street',sheet)
  const note=add('p','','',sheet)
  function refreshNote(){
-  if(!away){note.textContent='集合点 · '+name(stops[0])+'';return}
   note.className='night'
     note.textContent=night39(variant).label
  }
@@ -3338,7 +3350,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=5.0.1#tg40='+data
+ return base40()+'?v=5.0.2#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3561,7 +3573,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.1'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.2'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3580,7 +3592,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=5.0.1#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=5.0.2#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3719,7 +3731,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.1'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.2'))
  $('start').before(note)
 }
 function check50(x){
