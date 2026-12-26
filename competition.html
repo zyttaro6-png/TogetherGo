@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.0.2 · 比赛体验版</title>
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>一起出发 · 旅行清单 V5.1.0 · 比赛体验版</title>
 <style>.liveRoute{width:100%;height:100%;display:flex;flex-direction:column;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:#eef6f2}
 .liveStage{width:100%;min-height:0;flex:1;text-align:left;position:relative}
 .liveInfo{padding:10px 12px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;text-align:left;background:#edf7f3;color:#11534c;font-size:14px;line-height:1.5}
@@ -882,7 +882,39 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 .card50 .line50{border-left:2px solid #72af98;font-size:14px;line-height:1.7;padding-left:11px;margin:12px 0;overflow-wrap:anywhere}
 .line50 b{display:block;font-size:12px;color:#38675f}
 .card50 button{width:100%}
-#room .atlas .routeSummary{grid-template-columns:minmax(0,1fr) auto;gap:7px 8px}#room .routeSummary .views50{display:flex;width:max-content;gap:2px;padding:3px;border-radius:13px;background:#edf4f1}#room .routeSummary .views50 .tab49{background:transparent;padding:9px 12px;font-size:13px}#room .routeSummary .views50 .tab49[aria-pressed=true]{background:#10685f;color:white;box-shadow:0 2px 5px #153e3615}#room .atlas .routeSummary .atlasStops{grid-column:1/-1;grid-row:2;min-width:0;border-bottom:1px solid #e0ebe6;padding:5px 0 9px}#room .atlas .detail49{gap:6px 10px;margin:0 0 12px}#room .detail49 small{order:4;flex-basis:100%;overflow-wrap:anywhere}#room .detail49 small:empty{display:none}#room .detail49 .edit50{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}#room .edit50 label{display:flex;align-items:center;gap:5px;font-size:13px;margin:0;color:#46645c;white-space:nowrap}#room .edit50 input,#room .edit50 select{margin:0;height:38px;padding:5px 7px;font-size:14px;border-radius:10px;min-width:0}#room .edit50 input{width:68px;text-align:center}#room .edit50 select{width:auto}#room .edit50 .link39{background:transparent;padding:8px 4px}#room .detail49 .edit50:empty{display:none}@media(max-width:640px){#room .detail49 .edit50{margin-left:0;flex-basis:100%;gap:6px}#room .routeSummary .views50 .tab49{padding:9px 8px}#room .routeSummary .fullJump .mapJump{padding:8px 6px;font-size:12px}#room .edit50 input{font-size:16px;width:58px}#room .edit50 label{font-size:12px}}</style><section id=archive><h2 id=ideas50>搭子攻略</h2>
+#room .atlas .routeSummary{grid-template-columns:minmax(0,1fr) auto;gap:7px 8px}#room .routeSummary .views50{display:flex;width:max-content;gap:2px;padding:3px;border-radius:13px;background:#edf4f1}#room .routeSummary .views50 .tab49{background:transparent;padding:9px 12px;font-size:13px}#room .routeSummary .views50 .tab49[aria-pressed=true]{background:#10685f;color:white;box-shadow:0 2px 5px #153e3615}#room .atlas .routeSummary .atlasStops{grid-column:1/-1;grid-row:2;min-width:0;border-bottom:1px solid #e0ebe6;padding:5px 0 9px}#room .atlas .detail49{gap:6px 10px;margin:0 0 12px}#room .detail49 small{order:4;flex-basis:100%;overflow-wrap:anywhere}#room .detail49 small:empty{display:none}#room .detail49 .edit50{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}#room .edit50 label{display:flex;align-items:center;gap:5px;font-size:13px;margin:0;color:#46645c;white-space:nowrap}#room .edit50 input,#room .edit50 select{margin:0;height:38px;padding:5px 7px;font-size:14px;border-radius:10px;min-width:0}#room .edit50 input{width:68px;text-align:center}#room .edit50 select{width:auto}#room .edit50 .link39{background:transparent;padding:8px 4px}#room .detail49 .edit50:empty{display:none}@media(max-width:640px){#room .detail49 .edit50{margin-left:0;flex-basis:100%;gap:6px}#room .routeSummary .views50 .tab49{padding:9px 8px}#room .routeSummary .fullJump .mapJump{padding:8px 6px;font-size:12px}#room .edit50 input{font-size:16px;width:58px}#room .edit50 label{font-size:12px}}
+#room .routeSummary .hint53{font-size:11px;color:#50726b;grid-column:1/-1;line-height:1.2;margin:0}
+#room .bar53{display:flex;align-items:center;gap:12px;margin:10px 0}
+#room .bar53 .days39{flex:1;min-width:0;margin:0;overflow-x:auto}
+#room .manage53,#chooseStops .badge53,#room .list53{background:#e5f3ee;color:#08665d;border-radius:10px;padding:8px 11px;white-space:nowrap;font-size:13px;font-weight:650}
+#chooseStops .badge53{display:inline-block;font-size:11px;padding:2px 8px;margin-left:9px}
+#room .list53{display:inline-block;white-space:normal;overflow-wrap:anywhere}
+#room .log39[hidden],#room .log39 summary[hidden],#room .detail49 .quick53,#room .atlasTools .legPick[hidden]{display:none!important}
+#room .atlas .detail49 .wish502{order:3;margin-left:auto}
+#room .atlas .detail49 .edit50{order:2;margin-left:auto}
+#room .atlas .detail49 .edit50:not(:empty)+.quick53{order:2}
+#room .atlas .detail49 .edit50:not(:empty){margin-right:0}
+#room .atlas .detail49:has(.edit50:not(:empty)) .wish502{margin-left:0}
+#room .atlas .detail49 small{order:5}
+#room .atlasStops .movable53{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#room .atlasStops .drag53{opacity:.6;cursor:grabbing}
+#room .atlasStops .target53{background:#cdeee1;box-shadow:inset 0 0 0 2px #168076;border-radius:9px}
+#room .atlasStops .hotel53{color:#965315}
+#room .atlasStops .hotel53 .num{background:#ffe4ba;color:#864511}
+.pop53,.preset53{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:16px 0}
+.pop53 label{display:flex;align-items:center;gap:8px}
+.pop53 input,.pop53 select{max-width:106px}
+.preset53 button{background:#edf7f3;color:#16554c;padding:8px;border-radius:12px}
+@media(max-width:760px){
+ #room .atlas .detail49 .edit50{display:none!important}
+ #room .atlas .detail49 .quick53:not([hidden]){display:inline-flex!important;order:2}
+ #room .atlas .detail49 .wish502{margin-left:auto!important}
+ #room .atlas .detail49{gap:6px;flex-wrap:wrap}
+ #room .atlas .detail49 button{padding:8px 6px;font-size:12px;white-space:nowrap}
+ #room .atlas .detail49 .wish502{font-size:11px;padding:5px 7px}
+ #room .bar53 .manage53{padding:9px 7px;font-size:12px}
+}
+</style><section id=archive><h2 id=ideas50>搭子攻略</h2>
 <div class=row><h2><svg viewBox="0 0 24 24" class=icon aria-hidden=true><path d="M3 4v6h6M3.6 10a9 9 0 1 1 0 5M12 7v5l3.5 2"/></svg>历史行程<span id=count></span></h2><span id=presence></span></div>
 <button class=quiet id=receive40>粘贴邀请或回传链接</button><div id=trips></div>
 </section>
@@ -900,7 +932,7 @@ dialog::backdrop{background:#092f2c60;backdrop-filter:blur(5px)}
 <div id=people></div><p id=hint></p></article>
 </div></div>
 </div><button id=newTrip>新建其他行程</button></div>
-<footer>一起出发　·　V5.0.2　 &nbsp; 行程默认保存在当前浏览器</footer></main>
+<footer>一起出发　·　V5.1.0　 &nbsp; 行程默认保存在当前浏览器</footer></main>
 <dialog id=chooseStops aria-labelledby=pickTitle>
 <div class=row><h2 id=pickTitle>大家想去的地方</h2><button id=toggleStops>全选</button></div>
 <p>未选的地点会留在清单里，随时可以加回来。</p>
@@ -1022,6 +1054,7 @@ function openTrip(t){
  clearView()
  room=JSON.parse(JSON.stringify(t.room));draftId=t.id;plan=t.plan||'A'
  mode=room.mode;variant=t.variant||0;focusStop=t.focusStop||0;tripDays=t.tripDays||0
+ if(room.import49&&location.protocol!=='file:')mapsOn=true
  firstDay=t.firstDay||'';arrival=t.arrival||'';leave=t.leave||'';hotel=t.hotel||''
  selected=t.selected||0;finalized=!!t.finalized
  render()
@@ -1162,9 +1195,116 @@ function activeStops(){
  if(mode==='local'&&room.order.length<2)variant=0
  return room.order.slice()
 }
+
+function hotel53(k){return typeof k==='string'&&k.split('｜')[2]==='住宿'}
+function nightKey53(i){
+ if(mode!=='away'||i<0||!firstDay||i>=routeDays.length)return ''
+ const dt=day39(i),b=room.hotels39?.find(x=>dt>=x.start&&dt<x.end)
+ if(!b)return ''
+ const city=b.city||cityDays39[Math.max(0,Math.round((Date.parse(b.start)-Date.parse(firstDay))/86400000))]||cityDays39[i]
+ return city+'｜'+b.name.replaceAll('｜',' ')+'｜住宿'
+}
+function path53(i){
+ const g=routeDays[i]||[]
+ if(mode!=='away')return g
+ const a=nightKey53(i-1),b=nightKey53(i)
+ return [a,...g,!g.length&&a===b?'':b].filter(Boolean)
+}
+function all53(){return routeDays.flatMap((_,i)=>path53(i))}
+function nightRange53(b){
+ const ids=routeDays.map((_,i)=>day39(i)>=b.start&&day39(i)<b.end?i+1:0).filter(Boolean)
+ return (ids.length?'D'+ids[0]+(ids.length>1?'–D'+ids.at(-1):'')+' 晚':'日期待核对')+' · '+b.name+' · '+b.start+' 至 '+b.end
+}
+function drag53(chips,strip,stops,panorama){
+ let active=null,suppress=false,timer,delta=0
+ function hover(x,y){
+  const rect=strip.getBoundingClientRect()
+  delta=x<rect.left+28?-8:x>rect.right-28?8:0
+  const i=chips.findIndex(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top-15&&y<=r.bottom+15})
+  active.to=i>=0&&!hotel53(stops[i])?i:-1
+  chips.forEach((b,j)=>b.classList.toggle('target53',j===active.to))
+ }
+ function done(ok){
+  if(!active)return
+  const {i,to,moved}=active;active=null;clearInterval(timer)
+  chips.forEach(b=>b.classList.remove('target53','drag53'))
+  if(!moved)return
+  suppress=true;setTimeout(()=>suppress=false,350)
+  // A touch browser can retarget its compatibility click to the newly drawn station.
+  const guard=new AbortController(),opts={capture:true,signal:guard.signal}
+  document.addEventListener('click',e=>{if(e.detail){e.preventDefault();e.stopImmediatePropagation()}guard.abort()},opts)
+  document.addEventListener('pointerdown',()=>guard.abort(),opts)
+  setTimeout(()=>guard.abort(),400)
+  if(!ok||to<0||to===i)return
+  const a=stops.slice(),k=a.splice(i,1)[0];a.splice(to,0,k)
+  focusStop=to;currentLeg=null;mapsOn=true
+  if(mode==='away'){
+   const groups=routeDays.map(g=>g.slice());groups[variant]=a.filter(k=>!hotel53(k))
+   room.days39=groups;room.cityDays39=cityDays39.slice();room.order=groups.flat()
+  }else{room.order=a;variant=0}
+  room.manual=true
+  const was=panorama();render()
+  if(was)$('visual').querySelector('.views50 button:last-child')?.click()
+ }
+ chips.forEach((b,i)=>{
+  if(hotel53(stops[i]))return
+  b.classList.add('movable53')
+  b.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopImmediatePropagation()}},true)
+  b.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary||active)return
+   suppress=false;active={i,x:e.clientX,y:e.clientY,to:i};b.setPointerCapture(e.pointerId)
+  }
+  b.onpointerleave=e=>{if(active?.i===i&&!active.moved&&!b.hasPointerCapture(e.pointerId))done(false)}
+  b.onpointermove=e=>{
+   if(!active||active.i!==i||!e.isPrimary)return
+   if(!active.moved){
+    if(Math.hypot(e.clientX-active.x,e.clientY-active.y)<8)return
+    active.moved=true;b.classList.add('drag53')
+    timer=setInterval(()=>{if(!b.isConnected)return done(false);if(delta){strip.scrollLeft+=delta;hover(active.x,active.y)}},35)
+   }
+   active.x=e.clientX;active.y=e.clientY;hover(active.x,active.y)
+  }
+  b.onpointerup=e=>{if(active?.i===i){
+   const tap=e.pointerType==='touch'&&!active.moved
+   if(active.moved)hover(e.clientX,e.clientY)
+   done(true)
+   if(tap){b.click();suppress=true;setTimeout(()=>suppress=false,350)}
+  }}
+  b.onpointercancel=b.onlostpointercapture=()=>{if(active?.i===i)done(false)}
+ })
+}
+function shareText53(){
+ const digit=n=>String(n).split('').map(x=>x+'️⃣').join('')
+ const icon=k=>({'高铁 / 动车':'🚄','普通火车':'🚆','飞机':'✈️','自驾':'🚗','长途巴士':'🚌'})[k]||'🚐'
+ return routeDays.map((g,i)=>{
+  const city=mode==='away'?cityDays39[i]:cityOf(g[0]),trans=legs().filter(l=>l.day===i)
+  const cities=[...new Set([...trans.map(t=>t.a),city])]
+  const out=['Day'+digit(i+1)+' '+cities.join('、')+(firstDay&&mode==='away'?'  '+day39(i):'')]
+  for(const z of trans){
+   const t=room.transfers?.[z.key]||{}
+   out.push([icon(t.kind),t.time,z.a+' → '+z.b,t.kind||'交通待定',t.note].filter(Boolean).join(' '))
+  }
+  const prev=nightKey53(i-1),tonight=nightKey53(i)
+  out.push('📍 '+(mode==='local'&&room.startAt?room.startAt+' ':'')+([prev,...g].filter(Boolean).map(placeName).join(' → ')||'自由安排'))
+  if(tonight)out.push('🏠住宿：'+placeName(tonight))
+  return out.join('\n')
+ }).join('\n\n')
+}
+
 function arrangePlaces(){
  const dlg=$('chooseStops'),wrap=$('stopsBody'),all=spots(),votes=new Map(all)
  let ordered=room.order.slice(),manual=!!room.manual
+ const preview53=()=>{
+  if(mode!=='away')return []
+  const days=routeDays.map(()=>[])
+  for(const c of new Set(cityDays39)){
+   const indices=cityDays39.map((v,i)=>v===c?i:-1).filter(i=>i>=0)
+   const pool=ordered.filter(k=>cityOf(k)===c)
+   for(const i of indices)days[i]=pool.splice(0,routeDays[i].filter(k=>ordered.includes(k)).length)
+   days[indices.at(-1)].push(...pool)
+  }
+  return days
+ }
  if(mode==='local'&&variant){ordered.reverse();manual=true}
  const button=(label,fn,title)=>{
   const b=node('button',label);b.type='button';b.onclick=fn
@@ -1174,6 +1314,7 @@ function arrangePlaces(){
  const paint=(focusKey='',control='')=>{
   const scroll=wrap.scrollTop;wrap.replaceChildren()
   const missing=ordered.filter(k=>!coords(k)).length
+  const preview=preview53()
   const count=ordered.length
   $('applyStops').disabled=!count
   txt('applyStops',count?'应用 '+count+' 站':'请至少选一站')
@@ -1197,6 +1338,7 @@ function arrangePlaces(){
     const words=node('span',''),title=node('strong',(active?(idx+1)+'　':'')+name)
     const names=votes.get(key)
     const details=node('small',names.join('、')+' · '+names.length+' 人想去'+(!coords(key)?' · 待定位':''))
+    if(active&&mode==='away'){const day=preview.findIndex(g=>g.includes(key));if(day>=0)el39(title,'span','D'+(day+1),'badge53')}
     words.append(title,details);label.append(check,words);line.append(label)
     if(key===focusKey&&control==='check')toFocus=check
     if(active){
@@ -1223,6 +1365,9 @@ function arrangePlaces(){
   if(!ordered.length)return
   room.omit=all.map(([s])=>s).filter(k=>!ordered.includes(k))
   room.order=ordered.slice();room.manual=manual;delete room.days39
+  if(mode==='away'&&preview53().flat().length===ordered.length){
+   room.days39=preview53();room.cityDays39=cityDays39.slice()
+  }
   variant=focusStop=selected=0;currentLeg=null
   dlg.close();render()
  }
@@ -1294,6 +1439,7 @@ const transportChoices=[
  ['高铁 / 动车','先核对出发站、到达站和接驳时间。'],
  ['普通火车','可比较卧铺与夜间班次，注意跨日到达。'],
  ['飞机','先查两地附近机场及航班，再加上市区接驳和候机时间。'],
+  ['长途巴士','核对客运站及发车时间。'],
  ['自驾','按实际道路核对车程、过路费和停车条件。']
 ]
 const cityName=c=>c.trim().replace(/市$/,'')
@@ -1727,6 +1873,7 @@ function commitPoints(){
 }
 function getPin(key){
  const value=point(room.coordinates?.[key])
+ if(!value&&hotel53(key))return getPin(key.slice(0,-3))
  return value?[value,placeName(key)]:guide53(key)?.slice(0,2)||referencePoints[key]||referencePoints[landmarkAliases[key]]||null
 }
 function packed(pin){return pin[0]+','+pin[1].replace(/[,;|]/g,' ')}
@@ -1953,7 +2100,7 @@ function loadPins50(owner,stops,update){
  let job=loaders50.get(owner)
  if(!job){job={running:false,queue:[],tried:new Set(),retried:new Set(),after:0};loaders50.set(owner,job)}
  job.update=update
- const list=[...new Set([...stops,...routeDays.flat()])]
+ const list=[...new Set([...stops,...all53()])]
  job.queue=list.filter(k=>!getPin(k)&&!job.tried.has(k))
  if(job.running){update(job);return}
  if(!job.queue.length){update(job);return}
@@ -1985,12 +2132,12 @@ function loadPins50(owner,stops,update){
 function resolve49(k){
  const id=JSON.stringify([draftId,k]),owner=room
  if(pinJobs49.has(id))return pinJobs49.get(id)
- if(attempted49.has(id)||getPin(k)||!owner.import49||location.protocol==='file:')return null
+ if(attempted49.has(id)||getPin(k)||(!owner.import49&&!hotel53(k))||location.protocol==='file:')return null
  const word=placeName(k),city=cityOf(k)
  if(!city||word.length<2||word.length>50)return null
  attempted49.add(id)
  const task=planAPI({kind:'place',city:cityName(city),keyword:word}).then(data=>{
-  if(room!==owner||getPin(k)||!owner.people.some(p=>p.places.includes(k)))return
+  if(room!==owner||getPin(k)||!(hotel53(k)?all53().includes(k):owner.people.some(p=>p.places.includes(k))))return
   const h=match49(k,data.pois||[]);if(!h)return
   owner.coordinates??={};owner.addresses??={};owner.coordinates[k]=point(h.location);owner.addresses[k]=[h.name,h.address].filter(Boolean).join(' · ');saveTrip()
  }).catch(e=>e.message==='429'?'limited':e.message==='400'?'invalid':'network').finally(()=>pinJobs49.delete(id))
@@ -2028,14 +2175,19 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  const overview=add('div','','routeSummary')
  const strip=add('div','','atlasStops',overview)
  const whole=add('div','','fullJump',overview)
+ if(inline&&stops.filter(k=>!hotel53(k)).length>1)strip.title='拖动站点调整顺序，住宿固定在首尾'
  const chips=stops.map((key,i)=>{
   if(i)add('span','→','between',strip)
   const b=add('button','','station',strip)
-  add('span',i+1,'num',b);add('span',placeName(key),'stationName',b)
+  add('span',hotel53(key)?'宿':i+1,'num',b);add('span',placeName(key),'stationName',b)
+  if(hotel53(key))b.classList.add('hotel53')
   b.title=placeName(key)
   b.onclick=()=>choose(pairs[Math.min(i,Math.max(0,legs.length-1))],i)
   return b
  })
+ if(inline)drag53(chips,strip,stops,()=>showAll)
+ if(inline&&stops.filter(k=>!hotel53(k)).length>1){const tip=add('small','拖动站点排序','hint53',overview);tip.title='也可点选地点使用上下箭头'}
+ if(inline&&stops.filter(k=>!hotel53(k)).length>1)strip.setAttribute('aria-label','拖动站点调整顺序')
  const controls=add('div','','atlasTools')
  const pick=add('select','','legPick',controls)
  pick.setAttribute('aria-label','选择游玩路段或同行人到集合点的路线')
@@ -2051,9 +2203,9 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
   const b=buttons[code]=add('button',name,'transport',modes)
   b.onclick=()=>{how=code;room.segmentModes??={};room.segmentModes[segmentKey(item)]=code;saveTrip();policy='';mapsOn=true;paint()}
  }
- const strategy=add('select','','strategy',controls)
- strategy.setAttribute('aria-label','路线偏好')
- strategy.onchange=()=>{policy=strategy.value;mapsOn=true;paint()}
+
+
+
  const commute=people.length?add('section','','tgJourney'):null
  const peopleBtns=new Map()
  const segmentKey=p=>JSON.stringify([p.person?.id,p.start,p.end])
@@ -2123,14 +2275,14 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
    }
   }
   const arrive=focus===0?(rows.length?rows[0].from-(room.pauseMinutes??60):at):rows[focus-1]?.at
-  detail.textContent='第 '+(focus+1)+' 站 · '+placeName(stops[focus])+(commute&&Number.isFinite(arrive)?' · '+clock(arrive)+' '+(focus?'到达':'集合')+' · 停留 '+(room.pauseMinutes??60)+' 分钟':'')
+  if(hotel53(stops[focus]))detail.textContent=(focus===0?'出发住宿':'当晚住宿')+' · '+placeName(stops[focus]);else detail.textContent='第 '+(focus+1)+' 站 · '+placeName(stops[focus])+(commute&&Number.isFinite(arrive)?' · '+clock(arrive)+' '+(focus?'到达':'集合')+' · 停留 '+(room.pauseMinutes??60)+' 分钟':'')
   if(commute){
    const stay=room.pauseMinutes??60,finish=at+stay
    heading.replaceChildren(node('span','游玩时间轴 · '+stops.length+' 站'+(Number.isFinite(finish)?' · 约 '+clock(finish)+' 结束':'')))
    const duration=node('span','游玩 '+fmt39(stops.length*stay)+(Number.isFinite(finish)?' · 含交通约 '+fmt39(Math.round(finish-startMin)):' · 交通待计算'))
    duration.className='duration502';heading.classList.add('line502');heading.append(duration)
   }
-  draw38();sync39(stops)
+  draw38();sync39(inline&&mode==='away'?routeDays[variant]:stops)
   add('small','估算按直线距离和常用速度计算。高德用时按查询时路线计算，计划时刻供参考。','tgCaption',run)
  }
  function refreshTimes(){
@@ -2162,7 +2314,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  drawer.append(run)
  if(!commute){drawer.hidden=true;rail.hidden=true}
  const all=add('button','全景地图','tab49',overview),one=add('button','当前路段','tab49',overview)
- const views50=add('div','','views50',overview);views50.append(one,all);overview.replaceChildren(views50,whole,strip)
+ const views50=add('div','','views50',overview);views50.append(one,all);overview.replaceChildren(views50,whole,strip,...overview.querySelectorAll('.hint53'))
  const focus49=add('div','','detail49',panel)
  const canvas=add('div','','map38',panel)
  const legend=add('div','','legend38',panel)
@@ -2173,15 +2325,31 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
  edit49.onclick=()=>editPin49(stops[focus])
  const wish502=add('span','','wish502',focus49)
  const fields50=add('div','','edit50',focus49)
+ const quick=add('button','','quick53',focus49)
+ quick.onclick=()=>{
+  const k=stops[focus],d=dialog39('编辑游玩 · '+placeName(k))
+  el39(d,'p','第 '+(variant+1)+' 天 · '+cityDays39[variant])
+  const holder=el39(d,'div','','pop53')
+  controls50(holder,k,d)
+  const choices=el39(d,'div','','preset53')
+  for(const v of [30,60,90,120,180])el39(choices,'button',fmt39(v),'').onclick=()=>{
+   const input=holder.querySelector('input');input.value=v;input.onchange()
+  }
+  el39(d,'button','完成','primary').onclick=()=>d.close()
+  d.showModal()
+ }
  let busy49=false,editing49=false
  function label49(){
-  const key=stops[focus],missing=stops.filter(k=>!getPin(k))
-  if(inline&&mode==='away'&&fields50.dataset.key!==key){fields50.dataset.key=key;controls50(fields50,key)}
+  const key=stops[focus],missing=[...new Set(stops.filter(k=>!getPin(k)))]
+  if(inline&&mode==='away'&&fields50.dataset.key!==key){fields50.dataset.key=key;if(hotel53(key))fields50.replaceChildren();else controls50(fields50,key)}
+  quick.hidden=!inline||mode!=='away'||hotel53(key)
+  if(!quick.hidden){quick.textContent='✎ '+stay39(key)+' 分钟';quick.title='编辑预计游玩时长和日期'}
+  if(hotel53(key))detail.textContent=(focus===0?'出发住宿':'当晚住宿')+' · '+placeName(key)
   const names502=room.people.filter(p=>p.places.includes(key)).map(p=>p.name).filter(Boolean)
   wish502.textContent=names502.length?(names502.length>2?names502[0]+'等 '+names502.length+' 人':names502.join('、'))+'想去':''
   wish502.title=names502.join('、')
   edit49.title='修订定位 · '+placeName(key)
-  chips.forEach((b,i)=>b.title=placeName(stops[i])+(getPin(stops[i])?'':' · 待确认'))
+  chips.forEach((b,i)=>b.title=(inline&&!hotel53(stops[i])?'拖动排序 · ':'')+placeName(stops[i])+(getPin(stops[i])?'':' · 待确认'))
   const pending=busy49?(loaders50.get(room)?.after>Date.now()?'稍后自动重试…':'正在匹配高德地点…'):missing.length?'当天 '+missing.length+' 站待定位 · '+missing.map(placeName).join('、'):''
   const pin=room.coordinates?.[key]?null:guide53(key)
   const match=pin?((key==='梧州｜好有味牛肠酸'?'未找到原店，备选为':'高德匹配 · ')+pin[1]+' · '+pin[2]):''
@@ -2312,7 +2480,7 @@ function routeBox(host,stops,focus=0,dayLabel='',notify,hop){
   if(a.left<b.left||a.right>b.right)strip.scrollLeft+=a.left-b.left-(b.width-a.width)/2
  }
  function initial(p){return p.via?'car':selectedMode(p)}
- let how=retain?currentLeg.how:initial(item),policy=retain?currentLeg.policy:''
+ let how=retain?currentLeg.how:initial(item),policy=''
  function choose(next,i=next.index){
   showAll=false;item=next;focus=i;how=initial(item);policy='';mapsOn=true
   if(inline)notify(focus)
@@ -2398,15 +2566,15 @@ function jumps(){
    b.classList.toggle('included',!!item.via||(!person&&i>=item.index&&i<=item.index+1))
   })
   requestAnimationFrame(fit)
-  pick.hidden=pairs.length<2
+  pick.hidden=true
   const active=end&&!missing.length&&!edit
   modes.hidden=!active||!!item.via
   for(const [k,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(k===how))
-  strategy.hidden=!active||!['car','bus'].includes(how)
-  strategy.replaceChildren()
-  for(const [v,n] of (how==='bus'?[['','推荐路线'],['2','少换乘'],['3','少步行'],['5','不坐地铁']]:[['','推荐路线'],['2','躲避拥堵'],['3','不走高速'],['4','避免收费']]))strategy.add(new Option(n,v))
-  strategy.value=policy
-  controls.hidden=pick.hidden&&modes.hidden&&strategy.hidden
+  controls.hidden=pick.hidden&&modes.hidden
+
+
+
+
   root.querySelector('.pointNotice')?.remove()
   mapMode(edit)
   refreshTimes()
@@ -2527,13 +2695,13 @@ function jumps(){
   }
  }
  host.append(root);paint()
- if(room.import49&&mapsOn&&stops.length){
+ if((room.import49||stops.some(hotel53))&&mapsOn&&stops.length){
   loadPins50(room,stops,(job,batch=[])=>{
    if(!root.isConnected)return
    if(batch.length){
     const h=document.getElementById('progress53')
-    if(h)h.textContent=progress53(routeDays.flat())
-    routeDays.forEach(g=>{if(batch.some(k=>g.includes(k)))sync39(g)})
+    if(h)h.textContent=progress53(all53())
+    routeDays.forEach((g,i)=>{if(batch.some(k=>path53(i).includes(k)))sync39(g)})
    }
    busy49=stops.some(k=>!getPin(k)&&(job.queue.includes(k)||job.batch?.includes(k)))
    label49()
@@ -2727,31 +2895,43 @@ $('append').onclick=()=>{
 
 
 function legs(){
- const stops=routeDays.filter(day=>day.length).map(day=>day[0].split('｜')[0]).filter((c,i,a)=>c!==a[i-1])
+ const stops=mode==='away'?cityDays39:[]
  if(mode!=='away'||!stops.length)return []
  const travelers=new Map()
  for(const p of room.people){
   const origin=cityName(p.origin||'')
   if(origin&&origin!==stops[0])travelers.set(origin,[...(travelers.get(origin)||[]),p.name])
  }
- const entries=[...travelers].map(([a,who])=>({a,b:stops[0],who:who.join('、')}))
- for(let i=1;i<stops.length;i++)entries.push({a:stops[i-1],b:stops[i],who:'同行转场'})
- return entries.map(z=>({...z,key:z.a+'→'+z.b}))
+ const entries=[...travelers].map(([a,who])=>({day:0,a,b:stops[0],who:who.join('、')}))
+ for(let i=1;i<stops.length;i++)if(stops[i]!==stops[i-1])entries.push({day:i,a:stops[i-1],b:stops[i],who:'同行转场'})
+ return entries.map(z=>({...z,key:(z.day?'D'+(z.day+1)+' ':'')+z.a+'→'+z.b}))
 }
 function intercity(box){
  if(mode!=='away')return
  const panel=node('article','');panel.className='travel'
  panel.append(node('h2','怎么去 · 城际交通'),node('p','根据出发城市和游玩顺序列出待选方式。请自行核实车次、航班、票价与实际车程。'))
  const noOrigin=room.people.filter(p=>!p.origin.trim()).map(p=>p.name)
- if(noOrigin.length)panel.append(node('p',noOrigin.join('、')+' 尚未填出发城市，可返回修改。'))
+ if(noOrigin.length)panel.append(node('p',noOrigin.join('、')+' 尚未填出发城市。'))
+ if(!room.people.find(p=>p.id===room.me)?.origin){
+  const me=room.people.find(p=>p.id===room.me)
+  if(me){
+   const form=el39(panel,'div','','pinRow'),input=el39(form,'input')
+   input.placeholder='我的出发城市';input.maxLength=24;input.setAttribute('aria-label','我的出发城市')
+   el39(form,'button','添加','primary').onclick=()=>{
+    const v=cityName(input.value)
+    if(!v||/[|｜,，、]/.test(v)){input.focus();return}
+    me.origin=v;finish();saveTrip()
+   }
+  }
+ }
  const groups=legs()
  if(!groups.length&&!noOrigin.length)panel.append(node('p','所有人均从目的地出发，无需城际交通。'))
  room.transfers??={}
  for(const z of groups){
   const row=node('div','');row.className='leg'
-  row.append(node('strong',z.a+' → '+z.b),node('small',' · '+z.who))
+  row.append(node('strong','D'+(z.day+1)+' · '+z.a+' → '+z.b),node('small',' · '+z.who))
   const buttons=node('div',''),info=node('p','')
-  const entry=room.transfers[z.key]??={kind:'',note:''}
+  const entry=room.transfers[z.key]??={...(room.transfers[z.a+'→'+z.b]||{kind:'',note:''})}
   const update=()=>{
    for(const b of buttons.children){const on=b.textContent===entry.kind;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))}
    info.textContent=transportChoices.find(([k])=>k===entry.kind)?.[1]||'点击选择意向方式，可稍后决定。'
@@ -2761,7 +2941,9 @@ function intercity(box){
    b.onclick=()=>{entry.kind=entry.kind===kind?'':kind;update();saveTrip()}
    buttons.append(b)
   }
-  const note=node('input','');note.placeholder='可选 · 记下已核实的班次、时间或车站';note.value=entry.note;note.maxLength=70
+  const when=el39(row,'label','出发时间（可选）'),time=el39(when,'input')
+  time.type='time';time.value=entry.time||'';time.oninput=()=>{entry.time=time.value;saveTrip()}
+  const note=node('input','');note.placeholder='可选 · 记下已核实的班次或车站';note.value=entry.note||'';note.maxLength=70
   note.setAttribute('aria-label',z.key+' 备注')
   note.oninput=()=>{entry.note=note.value;saveTrip()}
   update();row.append(buttons,info,note);panel.append(row)
@@ -2781,52 +2963,58 @@ function finish(){
  const start=node('article','');start.className='ready'
  start.append(node('small','规划完成 · '+room.people.length+' 位同行人 · '+all.length+' 站'+(mode==='away'?' · '+routeDays.length+' 天':'')))
  const stationTitle=node('div',''),hop=node('span','');stationTitle.className='stationTitle';hop.className='hopJump';start.append(stationTitle)
- stationTitle.append(node('h2',(selected?'第 '+(selected+1)+' 站':'首站'+(mode==='local'?'集合':''))+' · '+placeName(current)),hop)
- start.append(node('p','出发前请在高德核对地点。站名旁可查看下一段，路线列表右侧可查看当天全程。'))
+ if(mode==='local'){ stationTitle.append(node('h2',(selected?'第 '+(selected+1)+' 站':'首站'+(mode==='local'?'集合':''))+' · '+placeName(current)),hop)}else stationTitle.append(node('h2','行程已确认'))
+ if(mode==='local')start.append(node('p','出发前请在高德核对地点。站名旁可查看下一段，路线列表右侧可查看当天全程。'))
  const actions=node('div','');actions.className='actions'
- const a=mapLink(current,selected?'用高德查看本站':'用高德查看首站');a.className='primary cta';actions.append(a)
+ if(mode==='local'){ const a=mapLink(current,selected?'用高德查看本站':'用高德查看首站');a.className='primary cta';actions.append(a)}
  const edit=node('button','返回修改')
  edit.onclick=()=>{finalized=false;visualSig='';render();window.scrollTo(0,0)}
  const copy=node('button','复制行程')
  copy.onclick=async()=>{
-    const message=[...travelSummary(),...routeDays.map((g,i)=>mode==='away'?['第 '+(i+1)+' 天 · '+day39(i)+' '+cityDays39[i],g.map(placeName).join(' → ')||'自由安排',total39(g).label+' · '+total39(g).parts,night39(i).label].join('\n'):cityOf(g[0])+' '+g.map(placeName).join(' → ')),...(mode==='away'?['时间不含酒店往返、城际交通和额外休息。']:[])].join('\n')
+  const message=shareText53()
   try{await navigator.clipboard.writeText(message);copy.textContent='已复制路线'}
   catch{const ta=node('textarea','');ta.readOnly=true;ta.value=message;start.append(ta);ta.select();copy.textContent='请手动复制'}
  }
  actions.append(copy,edit);start.append(actions)
  start.append(node('small',persistent?'已保存到首页的「历史行程」。可直接返回首页，无需打开高德。':'已保留在本页的「历史行程」。关闭前请先复制路线。'))
  box.append(start);const day=routeDays.findIndex(g=>g.includes(current))
- if(mode==='away'&&day>=0){
-  const jump=el39(start,'div','','switch days39')
-  routeDays.forEach((g,i)=>{
-   const b=el39(jump,'button','第 '+(i+1)+' 天 · '+cityDays39[i]+(g.length?'':' · 自由安排'),i===day?'active':'')
-   b.disabled=!g.length
-   b.onclick=()=>{selected=all.indexOf(g[0]);currentLeg=null;finish();saveTrip()}
-  })
-  const totals=el39(start,'div','','metric39');totals.dataset.day39=day;summary39(totals,day)
-  el39(start,'p',night39(day).label)
- }
- if(day>=0)routeBox(box,routeDays[day],routeDays[day].indexOf(current),mode==='away'?'第 '+(day+1)+' 天 · ':'',null,hop);intercity(box)
+ if(mode==='local'&&day>=0)routeBox(box,routeDays[day],routeDays[day].indexOf(current),'',null,hop);intercity(box)
+
+
+
+
+
+
+
+
+
+
  const itinerary=node('article','');itinerary.append(node('h2','出发清单'))
- itinerary.append(node('p','点击下方站点切换目的地。仅在打开高德时发送所选城市和地点。'))
+ if(mode==='local')itinerary.append(node('p','点击下方站点切换目的地。仅在打开高德时发送所选城市和地点。'))
  let k=0
  routeDays.forEach((group,i)=>{
   const date=firstDay?new Date(Date.parse(firstDay)+i*86400000).toISOString().slice(0,10):''
   if(mode==='away')itinerary.append(node('h3','第 '+(i+1)+' 天 · '+cityDays39[i]+'  '+date))
   const strip=node('div','');strip.className='stops'
-  group.forEach((s,j)=>{
+  const itineraryStops=mode==='away'?path53(i):group;itineraryStops.forEach((s,j)=>{
+   if(mode==='away'){
+    if(j)strip.append(node('span','→'))
+    const link=mapLink(s,(hotel53(s)?'🏠 ':'')+placeName(s)+' ↗')
+    if(getPin(s))link.href=amap('marker',{markers:packed(getPin(s)),callnative:'0'})
+    link.className='list53';strip.append(link);return
+   }
    const idx=k++,b=node('button',(j+1)+'  '+placeName(s));b.className=selected===idx?'active':''
    b.onclick=()=>{selected=idx;finish();saveTrip();window.scrollTo(0,0)}
    if(j)strip.append(node('span','→'));strip.append(b)
   })
   itinerary.append(strip);for(const k of group)if(room.addresses?.[k])itinerary.append(node('p',placeName(k)+' · '+room.addresses[k]))
     if(mode==='away'){
-   const stats=total39(group)
+   const stats=total39(itineraryStops)
    el39(itinerary,'strong',stats.label+' · '+stats.parts).id='brief39-'+i
-   el39(itinerary,'p',night39(i).label)
+   if(!group.length)el39(itinerary,'p','自由安排')
   }
  })
-  itinerary.append(node('small',mode==='away'?'各日合计含景点停留与站间交通，不含住宿往返、城际交通及额外休息。':'游玩时间合计 '+fmt39(all.length*(room.pauseMinutes??60))+'，不含交通。'))
+  itinerary.append(node('small',mode==='away'?'各日合计含景点停留及已定位的市内交通（含已订住宿往返），不含城际交通及额外休息。':'游玩时间合计 '+fmt39(all.length*(room.pauseMinutes??60))+'，不含交通。'))
  box.append(itinerary)
 }
 $('confirm').onclick=()=>act(()=>{
@@ -2890,14 +3078,15 @@ let visualSig='',variant=0,focusStop=0,tripDays=0,hotel='',arrival='',leave='',f
 
 const day39=i=>firstDay?new Date(Date.parse(firstDay)+86400000*i).toISOString().slice(0,10):''
 const fmt39=n=>!n?'0 分钟':(n>=60?Math.floor(n/60)+' 小时':'')+(n%60?' '+n%60+' 分钟':'')
-const stay39=k=>room.dwell39?.[k]??(/博物馆|美术馆|古镇|景区|动物园|乐园/.test(placeName(k))?120:/园|湖|山|街/.test(placeName(k))?90:60)
+const stay39=k=>hotel53(k)?0:room.dwell39?.[k]??(/博物馆|美术馆|古镇|景区|动物园|乐园/.test(placeName(k))?120:/园|湖|山|街/.test(placeName(k))?90:60)
 const method39=(a,b)=>room.segmentModes?.[JSON.stringify([null,a,b])]||room.travelMode||(coords(a)&&coords(b)&&distance(coords(a),coords(b))>2?'bus':'walk')
 function total39(g){
  const play=g.reduce((s,k)=>s+stay39(k),0)
  let travel=0,estimated=0,missing=0
  const requests=[]
  for(let i=1;i<g.length;i++){
-  const start=g[i-1],end=g[i],t=travelTime({start,end},method39(start,end))
+  const start=g[i-1],end=g[i];if(cityOf(start)!==cityOf(end))continue;const t=travelTime({start,end},method39(start,end))
+
   if(!Number.isFinite(t.min)){missing++;continue}
   travel+=t.min
   if(t.data){estimated++;requests.push(t.data)}
@@ -2953,7 +3142,7 @@ function distribute39(list,n){
 }
 function night39(i){
  const date=day39(i),booked=room.hotels39?.find(b=>date&&date>=b.start&&date<b.end)
- if(booked)return {label:'当晚已订 · '+booked.name,why:booked.start+' 入住，'+booked.end+' 退房',booked}
+ if(booked)return {label:'D'+(i+1)+' 晚 · 已订 · '+booked.name,why:booked.start+' 入住，'+booked.end+' 退房',booked}
  if(i===routeDays.length-1)return {label:'返程日',why:'如需过夜，仍可填写住宿。'}
  const city=cityDays39[i],today=routeDays[i],tomorrow=routeDays[i+1],same=city===cityDays39[i+1]
  const pool=(same?[...today,...tomorrow]:today).filter(coords)
@@ -2967,6 +3156,7 @@ function validate39(list){
  const sorted=list.slice().sort((a,b)=>a.start.localeCompare(b.start))
  for(const [i,b] of sorted.entries()){
   if(!firstDay||!b.name.trim()||!b.start||!b.end)return '请填写出发日期、住宿位置和入住、退房日期。'
+  if(b.name.includes('｜'))return '住宿名称请勿使用分隔符｜。'
   if(b.end<=b.start)return '退房日期需晚于入住日期。'
   if(b.end<=firstDay||b.start>=day39(routeDays.length))return '住宿日期与行程没有重叠，请修改或移除该预订。'
   if(i&&sorted[i-1].end>b.start)return '两笔预订的住宿日期重叠，请检查。'
@@ -2993,6 +3183,12 @@ function booking39(i,idx=-1){
  const name=field('酒店名或大概位置','text',old?.name||'')
  name.maxLength=60;name.placeholder='例如 平江路附近'
  const start=field('入住日期','date',old?.start||day39(i)),end=field('退房日期','date',old?.end||day39(i+1))
+  const city=el39(el39(dlg,'label','住宿城市'),'select')
+  for(const c of new Set(cityDays39))city.add(new Option(c,c))
+  city.value=old?.city||cityDays39[Math.max(0,old?cityDays39.findIndex((_,j)=>day39(j)>=old.start):i)]
+  const hint=el39(dlg,'small','保存后加入当晚和次日路线，可点酒店修订定位。')
+  const infer=()=>{const j=cityDays39.findIndex((_,j)=>day39(j)===start.value);if(j>=0)city.value=cityDays39[j]}
+  start.addEventListener('change',infer)
  startTrip?.addEventListener('change',()=>{
   if(!startTrip.value)return
   start.value=new Date(Date.parse(startTrip.value)+86400000*i).toISOString().slice(0,10)
@@ -3005,10 +3201,11 @@ function booking39(i,idx=-1){
  el39(actions,'button','保存住宿','primary').onclick=()=>{
   const next=room.hotels39.slice(),previous=firstDay
   if(startTrip)firstDay=startTrip.value
-  next[idx<0?next.length:idx]={name:name.value.trim(),start:start.value,end:end.value}
+  next[idx<0?next.length:idx]={city:city.value,name:name.value.trim(),start:start.value,end:end.value}
   const problem=validate39(next)
   if(problem){firstDay=previous;error.textContent=problem;return}
-  room.hotels39=next.sort((a,b)=>a.start.localeCompare(b.start));dlg.close();render()
+  room.hotels39=next.sort((a,b)=>a.start.localeCompare(b.start));variant=Math.max(0,cityDays39.findIndex((_,j)=>day39(j)>=start.value&&day39(j)<end.value))
+  focusStop=0;currentLeg=null;mapsOn=location.protocol!=='file:';dlg.close();render()
  }
  dlg.showModal()
 }
@@ -3050,24 +3247,24 @@ function replace39(i,key){
  dlg.showModal()
 }
 function summary39(host,i){
- const g=routeDays[i],t=total39(g)
+ const g=path53(i),t=total39(g)
  host.replaceChildren()
  el39(host,'strong',t.label)
  el39(host,'span',t.parts)
- el39(host,'small','不含城际交通、酒店往返及额外休息。')
- if(!t.requests.length)return
- const check=el39(host,'button','高德核对站间用时','link39')
- check.onclick=async()=>{
-  check.disabled=true;check.textContent='正在核对…'
-  for(const d of t.requests.slice(0,5)){
-   if(!host.isConnected)break
-   try{await refreshDuration(d)}catch{}
-  }
-  if(host.isConnected){
-   const after=total39(g);render()
-   if(after.estimated)txt('notice',after.estimated+' 段仍为估算，可稍后再次核对。')
-  }
- }
+ el39(host,'small','含已定位的市内住宿往返，不含城际交通及额外休息。')
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 function panel39(vis,i){
  const g=routeDays[i],night=night39(i);byDay51(vis,i)
@@ -3079,17 +3276,17 @@ function panel39(vis,i){
  if(night.url)bed.append(external('高德看附近酒店 ↗',night.url))
  el39(bed,'button',night.booked?'修改住宿':'已订住宿','link39').onclick=()=>booking39(i,room.hotels39.indexOf(night.booked))
  const stays=room.hotels39
- if(stays.length){
-  const log=el39(vis,'details','','log39')
-  el39(log,'summary','管理全部住宿 · '+stays.length+' 笔')
-  stays.forEach((b,k)=>el39(log,'button',b.name+' · '+b.start+' 至 '+b.end,'choice39').onclick=()=>booking39(i,k))
-  el39(log,'button','＋ 添加另一笔','link39').onclick=()=>booking39(i)
+ {
+  const log=el39(vis,'details','','log39');const bar=vis.querySelector('.bar53');bar.after(log)
+  const toggle=el39(bar,'button','管理住宿'+(stays.length?' · '+stays.length:''),'manage53');log.hidden=true;toggle.onclick=()=>{log.hidden=!log.hidden;log.open=!log.hidden;toggle.setAttribute('aria-expanded',String(log.open))};el39(log,'summary','全部住宿 · '+stays.length+' 笔').hidden=true
+  stays.forEach((b,k)=>el39(log,'button',nightRange53(b),'choice39').onclick=()=>booking39(i,k))
+  el39(log,'button',stays.length?'＋ 添加另一笔':'＋ 添加住宿','link39').onclick=()=>booking39(i)
   const msg=validate39(stays)
-  if(msg){el39(vis,'p',msg,'error39');log.open=true}
+  if(msg){el39(vis,'p',msg,'error39');log.hidden=false;log.open=true}
  }
- if(!g.length)el39(vis,'p','今天留白。可从同城其他日期移入景点，或在同行资料里增加地点。')
+ if(!path53(i).length)el39(vis,'p','今天留白。可从同城其他日期移入景点，或在同行资料里增加地点。')
 }
-function controls50(holder,k){
+function controls50(holder,k,dlg){
  holder.replaceChildren()
  const i=routeDays.findIndex(g=>g.includes(k));if(i<0)return
  const label=el39(holder,'label','预计玩'),dwell=el39(label,'input')
@@ -3100,16 +3297,18 @@ function controls50(holder,k){
  dwell.onchange=()=>{
   const v=Number(dwell.value);if(!Number.isInteger(v)||v<1||v>1440){dwell.value=String(stay39(k));txt('notice','停留时间可填 1 至 1440 分钟。');return}
   room.dwell39??={};room.dwell39[k]=v;room.days39=routeDays.map(a=>a.slice());room.cityDays39=cityDays39.slice();sync39(routeDays[i]);saveTrip()
+  const q=$('visual').querySelector('.quick53');if(q)q.textContent='✎ '+v+' 分钟'
+  if(dlg){const f=$('visual').querySelector('.edit50 input');if(f)f.value=v}
  }
  const days=cityDays39.map((c,j)=>c===cityOf(k)?j:-1).filter(j=>j>=0)
  if(days.length>1){
   const move=el39(holder,'select');move.setAttribute('aria-label',placeName(k)+' 移动日期')
   for(const j of days)move.add(new Option('第 '+(j+1)+' 天',j))
   move.value=String(i);move.onchange=()=>{
-   const target=+move.value,groups=routeDays.map(a=>a.filter(x=>x!==k));groups[target].push(k);setDays39(groups,target);saveTrip()
+   const target=+move.value,groups=routeDays.map(a=>a.filter(x=>x!==k));groups[target].push(k);dlg?.close();setDays39(groups,target);saveTrip()
   }
  }
- el39(holder,'button','替换','link39').onclick=()=>replace39(i,k)
+ el39(holder,'button','替换','link39').onclick=()=>{dlg?.close();replace39(i,k)}
 }
 function sync39(stops){
  if(mode!=='away')return
@@ -3117,7 +3316,7 @@ function sync39(stops){
  if(i<0)return
  for(const h of document.querySelectorAll('[data-day39="'+i+'"]'))summary39(h,i)
  const row=document.getElementById('brief39-'+i)
- if(row)row.textContent=total39(stops).label+' · '+total39(stops).parts
+ if(row)row.textContent=total39(path53(i)).label+' · '+total39(path53(i)).parts
 }
 
 
@@ -3157,7 +3356,7 @@ function drawTrip(d,list,force=false){
   const change=(label,type,value,fn,box=dateRow)=>{const l=add('label',label,'',box),i=add('input','','',l);i.type=type;i.value=value;i.onchange=()=>{fn(i.value);redraw()};return i}
   change('出发日期','date',firstDay,v=>firstDay=v)
   const inp=change('游玩天数','number',tripDays,v=>{tripDays=Math.floor(+v);variant=focusStop=0;delete room.days39});inp.min=cities.length;inp.max=14
-  const options=add('div','','switch days39',vis)
+  const bar=add('div','','bar53',vis),options=add('div','','switch days39',bar)
   days.forEach((g,i)=>{
    const b=add('button','第 '+(i+1)+' 天 · '+cityDays39[i],variant===i?'active':'',options)
    b.setAttribute('aria-pressed',String(variant===i))
@@ -3170,25 +3369,30 @@ function drawTrip(d,list,force=false){
   reverse.title=variant?'恢复原顺序':'反向游玩';reverse.onclick=()=>{variant=variant?0:1;focusStop=0;redraw()}
  }
  if(!away&&variant)stops.reverse()
- routeDays=away?days:[stops];if(focusStop>=stops.length)focusStop=0
+ routeDays=away?days:[stops]
+ if(away){
+  stops=path53(variant)
+  $('progress53').textContent=progress53(all53())
+ }
+ if(focusStop>=stops.length)focusStop=0
  if(finalized)return
  if(away){panel39(vis,variant);if(!stops.length)return}
  const hop=node('span','');hop.className='hopJump'
- routeBox(vis,stops,focusStop,'',i=>{focusStop=i;updateSheet();saveTrip()},hop)
- function updateSheet(){
- vis.querySelector('.sheet')?.remove()
- if(!away)return
- const sheet=add('div','','sheet'),now=stops[focusStop]
- if(firstDay)add('small',dateAt(variant),'',sheet)
- if(room.addresses?.[now])add('p',room.addresses[now],'street',sheet)
- const note=add('p','','',sheet)
- function refreshNote(){
-  note.className='night'
-    note.textContent=night39(variant).label
- }
- refreshNote()
- }
- updateSheet()
+ routeBox(vis,stops,focusStop,'',i=>{focusStop=i;saveTrip()},hop)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 // Locally drawn travel print. Each canvas keeps its own stable seed.
 function lakeside(canvas,scene=0){
@@ -3350,7 +3554,7 @@ function check40(ok,msg='链接内容不完整，请让对方重新复制。'){i
 function pack40(obj){
  const data=btoa(Array.from(new TextEncoder().encode(JSON.stringify(obj)),n=>String.fromCharCode(n)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
  check40(data.length<=24000,'地点过多，请精简后再生成。')
- return base40()+'?v=5.0.2#tg40='+data
+ return base40()+'?v=5.1.0#tg40='+data
 }
 function parse40(url){
  const u=new URL(url.trim()),str=u.hash.slice(6)
@@ -3573,7 +3777,7 @@ function data41(){
 function invite41(d){
  if(location.protocol==='file:'){
   el39(d,'p','本地版可直接帮好友填写。跨设备协作请使用在线版。')
-  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.2'))
+  d.append(external('打开在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.1.0'))
   const block=el39(d,'div');block.hidden=true;return block
  }
  const box=el39(d,'div')
@@ -3592,7 +3796,7 @@ function invite41(d){
   const note=el39(out,'p','连接中…')
   l.ready=()=>{
    if(!d.open)return
-   out.replaceChildren();share40(out,base40()+'?v=5.0.2#join41='+trip,'复制共享链接')
+   out.replaceChildren();share40(out,base40()+'?v=5.1.0#join41='+trip,'复制共享链接')
   }
   if(l.state&&!l.ch.blocked)l.ready()
   else {l.onReport=m=>note.textContent=m;l.ch.tick()}
@@ -3731,7 +3935,7 @@ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#join41='
 if(location.protocol==='file:'){
  const note=node('p','本地版支持示例与手动编排。搜索和同步请用')
  note.style.cssText='font-size:13px;color:#35645a;text-align:center;padding:8px'
- note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.0.2'))
+ note.append(external(' 在线版 ↗','https://zyttaro6-png.github.io/TogetherGo/competition.html?v=5.1.0'))
  $('start').before(note)
 }
 function check50(x){
